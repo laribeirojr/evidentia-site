@@ -1,0 +1,56 @@
+{
+  "parts": [
+    {
+      "title": {
+        "pt": "Primeiros passos"
+      },
+      "pages": [
+        "como-usar-este-guia",
+        "o-que-e-o-evidentia",
+        "a-lei-do-bem-em-cinco-minutos",
+        "instalacao-e-primeiro-acesso",
+        "conceitos-basicos",
+        "a-janela-do-evidentia",
+        "agenda-e-prazos"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O ciclo da Lei do Bem"
+      },
+      "pages": [
+        "etapa-1-planejamento-e-identificacao",
+        "etapa-2-execucao-e-gestao-continua",
+        "etapa-3-enquadramento-e-apuracao",
+        "etapa-4-prestacao-de-informacoes-formp-d",
+        "etapa-5-parecer-e-contestacao"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Inteligência e governança"
+      },
+      "pages": [
+        "copiloto-de-ia-e-propostas",
+        "governanca",
+        "busca-armazenamento-e-backup",
+        "relatorios-e-exportacoes"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Referência"
+      },
+      "pages": [
+        "formatos-de-importacao",
+        "linha-de-comando",
+        "a-memoria-de-calculo-explicada",
+        "atalhos-de-teclado",
+        "aparencia",
+        "perguntas-frequentes",
+        "glossario",
+        "fontes"
+      ]
+    }
+  ]
+}

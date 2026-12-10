@@ -1,0 +1,11 @@
+# Evidentia website settings (read by scripts/build_site.py).
+
+[site]
+origin = "https://laribeirojr.github.io"
+base_path = "/evidentia-site"
+
+[evidentia]
+# the version whose guide is published (the guide pages and pictures come from that version)
+version = "1.8.0"
+# the commercial contact (a form or a mailto: link); empty until the owner defines it
+contact_url = ""
