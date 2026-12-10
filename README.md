@@ -26,5 +26,5 @@ The commercial contact is set in `site.toml` (`contact_url`); while it is empty 
 prepared.
 
 Design: the RockFace Suite site template, adapted from [MDraft](https://bgeneto.github.io/MDraft/) (MIT,
-`LICENSE-MDraft.txt`), in the UnB palette (white, green and blue). EB Garamond and IBM Plex Mono under the SIL Open
-Font License (`site/assets/fonts/`). Every screenshot shows ILLUSTRATIVE data.
+`LICENSE-MDraft.txt`), in the visual identity of the LCCMat laboratory (UnB): near-black green, emerald and mint, hexagons, mono labels;
+dark by default, with a light theme. Space Grotesk and JetBrains Mono under the SIL Open Font License (`site/assets/fonts/`). Every screenshot shows ILLUSTRATIVE data.

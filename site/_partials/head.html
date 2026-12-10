@@ -6,7 +6,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#071a33" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#07110e" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="{{CANONICAL}}" />
 
     <meta property="og:type" content="website" />
@@ -26,13 +26,14 @@
 
     <link rel="icon" href="{{AROOT}}assets/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="{{AROOT}}assets/apple-touch-icon.png" />
-    <link rel="preload" href="{{AROOT}}assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{AROOT}}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{AROOT}}styles.css" />
     <script>
       try {
         const theme = localStorage.getItem("evidentia-theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
       } catch {
-        // Storage can be unavailable in a private window; follow the OS theme.
+        // Storage can be unavailable in a private window; the lab identity is dark by default.
+        document.documentElement.dataset.theme = "dark";
       }
     </script>
