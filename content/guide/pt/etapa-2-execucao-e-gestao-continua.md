@@ -2,6 +2,21 @@
 
 Objetivo: registrar, de janeiro a dezembro, quem trabalhou, quanto se gastou e as provas do trabalho.
 
+<div class="callout callout-learn" markdown="1">
+
+<p class="callout-title">Neste capítulo você vai aprender a</p>
+
+- lançar dispêndios e saber quais entram na exclusão adicional;
+- cadastrar a equipe e as alocações em cada projeto;
+- registrar evidências com prova de integridade e manter o caderno de laboratório;
+- dar data certificada a documentos com o carimbo do tempo;
+- trazer dados de outros sistemas (ERP, folha, git, tickets, NF-e) sem digitar;
+- registrar a maturidade tecnológica dos projetos.
+
+</div>
+Esta é a etapa mais longa e a que mais pesa no parecer: um projeto bem documentado ao longo do ano dificilmente é
+glosado. A regra de ouro é **registrar no dia**, não em julho do ano seguinte.
+
 ## Dispêndios
 
 ![A página Dispêndios.](../../assets/guide/pt/dispendios.webp){width="1576" height="920" loading="lazy" decoding="async"}
@@ -203,3 +218,16 @@ O programa confere a avaliação:
 
 A coluna **Mediana dos pares** compara o avanço do projeto no ano com o dos projetos da mesma natureza do espaço de
 trabalho. Os avisos de maturidade também aparecem no **revisor do MCTI**.
+
+<div class="callout callout-recap" markdown="1">
+
+<p class="callout-title">Confira antes de seguir</p>
+
+- ☐ Todo dispêndio tem **projeto**, **categoria** e, acima de R$ 10.000, um **comprovante** ligado.
+- ☐ Nenhum dispêndio ficou em "Outros".
+- ☐ Cada pessoa tem custo mensal e alocações com a **atividade** descrita.
+- ☐ Cada projeto tem evidências técnicas do ano e entradas **assinadas** no caderno.
+- ☐ A trilha de auditoria foi carimbada no fim de cada mês.
+- ☐ A maturidade (TRL/MRL) de início e de fim de ano foi registrada.
+
+</div>

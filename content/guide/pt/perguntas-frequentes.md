@@ -34,3 +34,12 @@ mudá-lo, informe o prazo prorrogado no ano-base; para tirá-lo das pendências,
 concluído.
 
 **Esqueci a senha.** Peça a um administrador para usar **Redefinir senha…**.
+
+**Posso experimentar sem medo de estragar algo?** Sim. **Abrir o exemplo ilustrativo** cria uma cópia só para você,
+com empresas e valores fictícios. Siga o [Tutorial](../tutorial-o-evidentia-em-30-minutos/#tutorial-o-evidentia-em-30-minutos).
+
+**A lei mudou. Preciso de uma versão nova do programa?** Nem sempre. Percentuais, alíquotas e prazos ficam na
+[Base normativa](../governanca/#base-normativa), que o administrador ajusta; cada mudança fica registrada na auditoria.
+
+**O Evidentia garante que o MCTI vai aprovar os projetos?** Não. Ele organiza a prova, mede o risco e aponta o que
+melhorar, mas a análise oficial compete ao MCTI.

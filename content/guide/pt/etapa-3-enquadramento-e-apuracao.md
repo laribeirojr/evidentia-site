@@ -2,6 +2,18 @@
 
 Objetivo: decidir quais projetos são PD&I e calcular o benefício.
 
+<div class="callout callout-learn" markdown="1">
+
+<p class="callout-title">Neste capítulo você vai aprender a</p>
+
+- conferir se a empresa cumpre os requisitos do ano;
+- usar a análise preliminar e decidir a elegibilidade de cada projeto;
+- ler a memória de cálculo do benefício;
+- medir o risco de glosa e simular o parecer do MCTI antes do envio;
+- fortalecer o argumento de novidade e ver a rede de conhecimento da empresa;
+- simular os cenários do ano e escolher as ações que mais aumentam o benefício.
+
+</div>
 ## Elegibilidade da empresa
 
 O Painel e o relatório do ano mostram o **checklist da empresa**: regime de lucro real, regularidade fiscal, lucro
@@ -38,7 +50,7 @@ cada passo do motor fiscal, com o valor e a regra aplicada. Por exemplo, no ano-
 | Dispêndios de PD&I lançados | R$ 1.192.320,00 |
 | Dispêndios elegíveis à exclusão adicional (custeio) | R$ 1.006.320,00 |
 | Bens de capital | R$ 186.000,00 |
-| Percentual de exclusão (pesquisadores +acima de 5 %) | 80 % |
+| Percentual de exclusão (pesquisadores: aumento acima de 5 %) | 80 % |
 | Exclusão adicional calculada | R$ 805.056,00 |
 | Economia de IRPJ (15 %) | R$ 120.758,40 |
 | Economia do adicional de IRPJ (10 %) | R$ 80.505,60 |
@@ -81,7 +93,7 @@ pareceres registrados no espaço de trabalho e, se a consultoria mantiver uma, u
 CSV (uma coluna por fator, com valores de 0 a 1, e a coluna `glosa` com 0 ou 1). São precisos pelo menos oito casos,
 com projetos glosados e não glosados. A página mostra de onde vêm os pesos e o acerto nos casos conhecidos.
 
-<div class="callout callout-warning" markdown="1">
+<div class="callout callout-warn" markdown="1">
 
 **Atenção.** Use na base de casos apenas dados anonimizados ou ILUSTRATIVOS. O risco é uma estimativa para priorizar o trabalho;
 ele não prevê a decisão do MCTI.
@@ -163,3 +175,15 @@ do calculado, a chance de o lucro limitar a exclusão, a **distribuição** e a 
 fim, as **alavancas**, da que mais aumenta o benefício esperado para a que menos: reduzir o risco de glosa de um
 projeto (completar textos, ligar comprovantes, assinar o caderno) ou contratar os pesquisadores que faltam para a
 exclusão de 80 %. Nada aqui altera o espaço de trabalho; o benefício oficial é o da Apuração.
+
+<div class="callout callout-recap" markdown="1">
+
+<p class="callout-title">Confira antes de seguir</p>
+
+- ☐ O checklist da empresa está todo **atendido**.
+- ☐ Cada projeto tem a decisão do especialista (**validado** ou **não elegível**), com justificativa.
+- ☐ O lucro real e a base da CSLL do ano foram informados, e a memória de cálculo foi conferida.
+- ☐ Os projetos de risco alto foram corrigidos ou têm o motivo registrado.
+- ☐ O revisor do MCTI foi rodado nos projetos mais importantes.
+
+</div>

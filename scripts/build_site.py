@@ -227,7 +227,9 @@ def render_guide_index(items: list, lang: str) -> tuple[str, str]:
         parts.append(f'<li><a href="{rel}guide/{g["slug"]}/">{html.escape(g["title"])}</a></li>')
     parts.append("</ol></section>")
     body = (f"<h1>{html.escape(S['T_GUIDE'])} — Evidentia {VERSION}</h1>\n<p class=\"lead\">{html.escape(S['T_GUIDE_INTRO'])}"
-            f"</p>\n<p><a class=\"btn btn-ghost\" href=\"{aroot}downloads/{pdf_name(glang)}\">{S['T_GUIDE_PDF']}</a></p>\n"
+            f"</p>\n<p class=\"actions\"><a class=\"btn btn-primary\" href=\"{rel}guide/{S['T_GUIDE_START_SLUG']}/\">"
+            f"{S['T_GUIDE_START']}</a> <a class=\"btn btn-ghost\" href=\"{aroot}downloads/{pdf_name(glang)}\">"
+            f"{S['T_GUIDE_PDF']}</a></p>\n<div class=\"callout callout-tip\"><p>{S['T_GUIDE_PATHS']}</p></div>\n"
             f'<div class="guide-parts">{"".join(parts)}</div>')
     nav = nav_links([(lbl, rel + h) for lbl, h in S["NAV"]])
     page = fill(partial("doc"), {

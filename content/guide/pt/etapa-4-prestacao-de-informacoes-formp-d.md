@@ -2,6 +2,15 @@
 
 Objetivo: preencher, revisar, validar e enviar o FORMP&D até 31 de julho do ano seguinte.
 
+<div class="callout callout-learn" markdown="1">
+
+<p class="callout-title">Neste capítulo você vai aprender a</p>
+
+- preencher os textos do formulário a partir do cadastro dos projetos;
+- levar cada texto de rascunho a validado;
+- gerar a prévia para conferência e registrar o envio com o protocolo.
+
+</div>
 ![A página FORMP&D.](../../assets/guide/pt/formpd.webp){width="1576" height="920" loading="lazy" decoding="async"}
 
 A página **FORMP&D** (Ctrl+6) mostra, para cada projeto elegível do ano-base, os campos do formulário: os da
@@ -28,5 +37,15 @@ Quando o formulário for enviado pelo sistema do MCTI, o especialista usa **Regi
 
 **Atenção.** O Evidentia **não envia** o formulário ao MCTI: ele prepara, confere e registra. O envio é feito pela empresa no
 sistema oficial.
+
+</div>
+<div class="callout callout-recap" markdown="1">
+
+<p class="callout-title">Confira antes de seguir</p>
+
+- ☐ Todos os projetos elegíveis têm os textos **validados** pelo especialista.
+- ☐ A prévia não mostra nenhum [COMPLETAR: …] nem pendência.
+- ☐ O formulário foi enviado no sistema do MCTI e o **protocolo** foi registrado.
+- ☐ A trilha de auditoria foi carimbada no dia do envio.
 
 </div>

@@ -33,7 +33,7 @@ pode remover os órfãos.
 por senha**. O conteúdo é cifrado com AES-256-GCM, com a chave derivada da senha (scrypt): sem a senha ninguém lê o
 arquivo, e qualquer alteração nele é detectada.
 
-<div class="callout callout-warning" markdown="1">
+<div class="callout callout-warn" markdown="1">
 
 **Atenção.** Guarde a senha do backup em lugar seguro. Sem ela não há como recuperar o conteúdo, nem pelo suporte.
 

@@ -2234,3 +2234,10 @@ body.lightbox-open {
 .callout > :last-child { margin-bottom: 0; }
 .callout-warn, .callout-warning { border-left-color: #d99a00; }
 .prose img { height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.callout .callout-title { margin: 0 0 .5rem; font-weight: 700; letter-spacing: .02em; color: var(--cyan-strong); }
+.callout-learn { border-left-color: var(--cyan-strong); }
+.callout-recap { border-left-color: var(--navy, #002050); background: var(--surface-2); }
+.callout-recap ul { list-style: none; padding-left: .2rem; }
+.callout-recap li { margin: .25rem 0; }
+.manual-list a > span { display: flex; flex-direction: column; gap: .15rem; }
+.manual-list small { color: var(--muted, inherit); opacity: .8; font-size: .85rem; line-height: 1.35; }

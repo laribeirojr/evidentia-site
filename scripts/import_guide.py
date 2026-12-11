@@ -6,7 +6,7 @@ is built from). This script cuts it at each level-1 heading into one page per ch
 (``content/guide/pt/<slug>.md``), writes ``content/guide/contents.json`` (parts and order), converts the
 screenshots to WebP (``site/assets/guide/pt/``) and copies the PDF to ``site/downloads/``. Run it at each version:
 
-    python scripts/import_guide.py ../evidentia [path/to/Evidentia-guia-do-usuario.pdf]
+    python scripts/import_guide.py ../evidentia ../evidentia/docs/materials/out
 
 Nothing here is edited by hand: the guide is written in the Evidentia repository.
 """
@@ -19,6 +19,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from markdown.extensions.toc import slugify as md_slugify
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,16 +30,21 @@ SHOTS = ROOT / "site" / "assets" / "guide" / "pt"
 PARTS = [
     ("Primeiros passos", ["Como usar este guia", "O que é o Evidentia", "A Lei do Bem em cinco minutos",
                           "Instalação e primeiro acesso", "Conceitos básicos", "A janela do Evidentia",
-                          "Agenda e prazos"]),
+                          "Tutorial: o Evidentia em 30 minutos", "Agenda e prazos"]),
     ("O ciclo da Lei do Bem", ["Etapa 1 · Planejamento e identificação", "Etapa 2 · Execução e gestão contínua",
                                "Etapa 3 · Enquadramento e apuração",
-                               "Etapa 4 · Prestação de informações (FORMP&D)", "Etapa 5 · Parecer e contestação"]),
+                               "Etapa 4 · Prestação de informações (FORMP&D)", "Etapa 5 · Parecer e contestação",
+                               "O ano em uma página"]),
     ("Inteligência e governança", ["Copiloto de IA e propostas", "Governança", "Busca, armazenamento e backup",
                                    "Relatórios e exportações"]),
     ("Referência", ["Formatos de importação", "Linha de comando", "A memória de cálculo explicada",
                     "Atalhos de teclado", "Aparência", "Perguntas frequentes", "Glossário", "Fontes"]),
 ]
-CALLOUT = {"tip": "Dica", "note": "Nota", "warn": "Atenção", "warning": "Atenção"}
+CALLOUT = {"tip": "Dica", "note": "Nota", "warn": "Atenção", "warning": "Atenção",
+           "learn": "Neste capítulo você vai aprender a", "recap": "Confira antes de seguir"}
+# the printed materials published with the guide (built in the Evidentia repository by tools/build_materials.py)
+MATERIALS = ["Evidentia-guia-do-usuario.pdf", "Evidentia-teaser.pdf", "Evidentia-slides.pdf",
+             "Evidentia-compilado-de-relatorios.pdf"]
 
 
 def slugify(text: str) -> str:
@@ -47,6 +53,7 @@ def slugify(text: str) -> str:
 
 
 def main(src_repo: Path, pdf: Path | None) -> int:
+    """``pdf``: the guide PDF, or the folder with all the printed materials (``docs/materials/out``)."""
     md = (src_repo / "docs" / "guide" / "pt" / "guia-do-usuario.md").read_text(encoding="utf-8")
     md = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)
     chapters = re.split(r"(?m)^(?=# )", md)
@@ -62,7 +69,7 @@ def main(src_repo: Path, pdf: Path | None) -> int:
     anchor_page = {}
     for t, c in zip(titles, chapters):
         for h in re.findall(r"(?m)^#{1,3} (.+)$", c):
-            anchor_page[slugify(h)] = slug_of[t]
+            anchor_page[md_slugify(h, "-")] = slug_of[t]
     shutil.rmtree(GUIDE / "pt", ignore_errors=True)
     (GUIDE / "pt").mkdir(parents=True)
     shutil.rmtree(SHOTS, ignore_errors=True)
@@ -87,7 +94,10 @@ def main(src_repo: Path, pdf: Path | None) -> int:
     def callouts(text: str) -> str:
         def repl(m):
             kind = m.group(1)
-            body = m.group(2).strip()
+            body = re.sub(r"(?m)^- \[ \] ", "- ☐ ", m.group(2).strip())
+            if kind in ("learn", "recap"):
+                return (f'<div class="callout callout-{kind}" markdown="1">\n\n'
+                        f'<p class="callout-title">{CALLOUT[kind]}</p>\n\n{body}\n\n</div>')
             return (f'<div class="callout callout-{kind}" markdown="1">\n\n**{CALLOUT[kind]}.** {body}\n\n</div>')
         return re.sub(r"(?ms)^::: (\w+)\n(.*?)\n:::\s*$", repl, text)
 
@@ -107,7 +117,11 @@ def main(src_repo: Path, pdf: Path | None) -> int:
                         (src_repo / "src" / "evidentia" / "__init__.py").read_text(encoding="utf-8")).group(1)
     if pdf:
         (ROOT / "site" / "downloads").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(pdf, ROOT / "site" / "downloads" / "Evidentia-guia-do-usuario.pdf")
+        if pdf.is_dir():
+            for name in MATERIALS:
+                shutil.copy2(pdf / name, ROOT / "site" / "downloads" / name)
+        else:
+            shutil.copy2(pdf, ROOT / "site" / "downloads" / "Evidentia-guia-do-usuario.pdf")
     print(f"{len(titles)} chapters, {len(sizes)} pictures, Evidentia {version}")
     return 0
 

@@ -2,6 +2,15 @@
 
 Objetivo: verificar se a empresa pode usar o incentivo e cadastrar os projetos de PD&I do ano.
 
+<div class="callout callout-learn" markdown="1">
+
+<p class="callout-title">Neste capítulo você vai aprender a</p>
+
+- cadastrar a empresa e conferir o regime de tributação;
+- abrir o ano-base e informar os dados que o cálculo usa;
+- cadastrar um projeto e escrever a caracterização técnica que o MCTI vai ler.
+
+</div>
 ## Cadastrar a empresa
 
 **Início ▸ Nova empresa** (somente o administrador).
@@ -52,3 +61,14 @@ alerta.
 responde com base nos fatos do projeto.
 
 Clique em **Salvar projeto**. Para excluir: **Projetos ▸ Excluir projeto** (o histórico fica na auditoria).
+
+<div class="callout callout-recap" markdown="1">
+
+<p class="callout-title">Confira antes de seguir</p>
+
+- ☐ A empresa está no **lucro real** e com a regularidade fiscal em dia.
+- ☐ O ano-base está aberto, com o número de pesquisadores do ano anterior.
+- ☐ Cada projeto tem código, natureza, coordenação e a caracterização técnica começada.
+- ☐ Os usuários da equipe foram criados e veem a empresa ([Usuários e acessos](../governanca/#usuarios-e-acessos)).
+
+</div>
