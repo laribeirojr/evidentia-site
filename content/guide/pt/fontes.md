@@ -8,7 +8,7 @@
 
 <div class="callout callout-note" markdown="1">
 
-**Nota.** Evidentia 1.8.1 · © Luiz Ribeiro. Exemplos com dados ILUSTRATIVOS. A responsabilidade legal permanece com a empresa e
+**Nota.** Evidentia 1.8.2 · © Luiz Ribeiro. Exemplos com dados ILUSTRATIVOS. A responsabilidade legal permanece com a empresa e
 a análise oficial compete ao MCTI.
 
 </div>
