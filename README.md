@@ -1,30 +1,57 @@
-# Evidentia — website and user guide
+# Site do Evidentia
 
-The public site of **Evidentia** (management of PD&I for the Brazilian Lei do Bem), published with GitHub Pages at
-<https://laribeirojr.github.io/evidentia-site/>, in Brazilian Portuguese only.
+O site público do Evidentia (Fase 4): a linha **Evidentia Plus**, **Evidentia Pro** e **Evidentia Lab** (em breve),
+em português do Brasil, estático, sem cookies e sem recurso de terceiros.
 
-| Folder | What it holds |
+| Pasta ou arquivo | O que guarda |
 |---|---|
-| `site/` | The home page template (`index.html`), the partials, styles, script, fonts, logo and the PDF guide (`downloads/`) |
-| `content/strings.toml` | The words of the home page, header, footer and guide pages |
-| `content/guide/` | The user guide, one Markdown page per chapter in `pt/`, and `contents.json` (parts and order) |
-| `site/assets/guide/pt/` | The screenshots of the guide, taken from the real program on the ILLUSTRATIVE example |
-| `scripts/import_guide.py` | Imports the guide, its screenshots and the PDF from the Evidentia source at each version |
-| `scripts/build_site.py` | Builds `_site/` and checks it (links, images and their sizes, no third-party resources, size budget) |
+| `src/` | Os modelos das páginas (`index.html`, `plus.html`, `pro.html`, `guias.html`, `404.html`), os trechos comuns (`_partials/`), estilos, script e imagens |
+| `src/assets/guias/` | O guia do usuário do Evidentia Plus em PDF (publicado em `guias/`; páginas e tamanho lidos do arquivo na montagem). O guia do Pro (rascunho em `guias/_pro/`) não entra no site, e a montagem falha se ele aparecer em `_site/` |
+| `src/assets/videos/` | Os vídeos narrados (`.mp4`, legenda `.vtt`, pôster `.jpg` de 1280×720, transcrição `.md`) e `videos.json`, de onde a montagem gera os cartões de `guias/` na mesma ordem. `posters/` tem os pôsteres reduzidos (640×360, WebP), que contam no orçamento da página |
+| `guias/`, `videos/` | As fontes do guia e dos vídeos (roteiros, capturas, narração). Não são publicadas |
+| `src/assets/telas/` | Capturas reais da interface web, com dados ILUSTRATIVOS (`tests/web/test_site_screens.py`) |
+| `brand/` | Arquivos de marca que não são publicados (`logo-512.png`, lido pela captura do `og.png`) |
+| `scripts/build_site.py` | Monta `_site/` e confere (a 404 também): links (inclui `poster`, `<source>` e `<track>`), imagens (tamanho e `alt`), JSON-LD, recursos de terceiros (HTML e CSS), orçamento de tamanho, lista de confidencialidade, e os vídeos (`videos.json` igual à pasta, `.mp4` até 25 MB, `.vtt` WebVTT) |
+| `scripts/make_posters.py` | Refaz `src/assets/videos/posters/` a partir dos `.jpg` (rode depois de trocar um vídeo) |
+| `scripts/pack_publish.py` | Monta `_publish/`, a árvore do repositório público (sem `guias/`, `videos/`, `banned.txt` e scripts privados) |
+| `scripts/banned.txt` | Lista de confidencialidade (uma expressão regular por linha). Fica fora do git; sem ela a conferência é pulada (aparece como SKIP) |
+| `site.toml` | Endereço de publicação e o canal comercial (`contact_url`). Vazio, os botões de contato viram "Comparar as versões" (tabela comparativa); definido, "Agendar uma demonstração" |
 
-The guide pages, `contents.json` and the screenshots are **not edited here**: they come from the Evidentia repository
-(`docs/guide/pt/guia-do-usuario.md`, the same text as the PDF).
+    python site/scripts/build_site.py              # monta e confere
+    python site/scripts/build_site.py --serve      # ... e serve em http://localhost:8000/
+    .venv/bin/python -m pytest -q tests/site       # testes: texto, CPF, preços, Chrome em 375 e 1280 px, links
 
-    python -m pip install -r requirements.txt
-    python scripts/import_guide.py ../evidentia ../evidentia/docs/materials/out/Evidentia-guia-do-usuario.pdf
-    python scripts/build_site.py        # build and check; --serve shows it on http://localhost:8000/
+Para refazer as telas depois de mudar a interface web:
 
-GitHub Pages must be enabled once in the repository settings with "Source: GitHub Actions"; the workflow
-`.github/workflows/pages.yml` then builds and publishes the site at every push to `main`.
+    EVIDENTIA_SITE_SHOTS=1 .venv/bin/python -m pytest -q tests/web/test_site_screens.py
 
-The commercial contact is set in `site.toml` (`contact_url`); while it is empty the site says the channel is being
-prepared.
+Origem: gerador e logo do site anterior (`laribeirojr/evidentia-site` @ `4bc1f4b`), sem o guia, as telas e os PDFs do
+programa de desktop; os estilos foram refeitos e não há mais arquivos de fonte. Para publicar no lugar do site anterior,
+copie `site/` para a raiz daquele repositório (o fluxo de publicação do GitHub Pages de lá monta `_site/`; ajuste o
+caminho do script no workflow).
 
-Design: the RockFace Suite site template, adapted from [MDraft](https://bgeneto.github.io/MDraft/) (MIT,
-`LICENSE-MDraft.txt`), in the same visual identity as the RockFace and SciVelyx sites. EB Garamond and IBM Plex Mono under the SIL Open
-Font License (`site/assets/fonts/`). Every screenshot shows ILLUSTRATIVE data.
+Visual: reprodução do modelo "AI Agency Website" (Figma Make, publicado em `uneven-minus-58741385.figma.site`), com as
+mesmas medidas (raiz de 14 px, contêiner de 1120 px, seções de 70 px) e as cores azuis do Evidentia no lugar do
+verde-água: ciano `#0bbaf4` no destaque e azul-marinho `#002050` na profundidade. Tema escuro por padrão (qualquer que
+seja o tema do sistema; só quem escolhe o claro no botão do cabeçalho o vê), fonte do sistema e nenhuma animação de
+entrada. Os ícones são `<svg>` inline gerados pela montagem (`ICONS` em `scripts/build_site.py`, usados nos modelos como
+`{{ICON_NOME}}`), com cor e traço como atributos. A ampliação das telas e as perguntas frequentes vêm do
+[MDraft](https://bgeneto.github.io/MDraft/) (MIT, `LICENSE-MDraft.txt`).
+
+## Guias e vídeos
+A página `guias/` publica o guia do usuário do Evidentia Plus (PDF) e os vídeos do Plus, com legendas em português e a
+transcrição completa em cada cartão (funciona sem JS). Os vídeos usam `preload="none"`: só o pôster reduzido baixa ao
+abrir a página; o vídeo baixa quando a pessoa clica em reproduzir. A narração é uma voz sintetizada, gerada localmente
+(Kokoro), e o site diz isso. O guia e os vídeos do Pro entram depois, quando o copiloto estiver revisado.
+
+## Versão piloto: campos XXX
+Todo campo sem dado real aparece no site como um selo amarelo **XXX**, para os colegas verem o que falta. Hoje:
+o canal de contato (seção "Contato" do início; defina `contact_url` em `site.toml`) e o responsável pelo produto
+(rodapé de todas as páginas; defina `owner` em `site.toml`). A montagem lista os XXX que sobram
+(`AVISO ...: n campo(s) XXX`). Um XXX novo entra por `XXX` em `scripts/build_site.py`. Não invente dado para tirar o selo.
+
+## Publicar no lugar do site anterior (GitHub Pages)
+O endereço é o mesmo do site anterior (`https://laribeirojr.github.io/evidentia-site/`, `site.toml`). No clone de
+`laribeirojr/evidentia-site`: substitua o conteúdo pela pasta `site/` deste repositório, ajuste o caminho do script no
+workflow de publicação, confira com `python scripts/build_site.py` e envie. O modo autônomo não escreve naquele
+repositório: o envio é manual.

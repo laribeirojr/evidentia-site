@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "propaganda-evidentia-em-60-segundos",
+    "titulo": "Evidentia em 60 segundos",
+    "descricao": "Um minuto sobre o Evidentia Plus: projetos, dispêndios e evidências de PD&I da Lei do Bem num só lugar, com SHA-256, trilha de auditoria e exportação em seis formatos.",
+    "tipo": "propaganda",
+    "duracao_s": 67.5,
+    "tamanho_bytes": 3052182,
+    "arquivos": {
+      "mp4": "propaganda-evidentia-em-60-segundos.mp4",
+      "vtt": "propaganda-evidentia-em-60-segundos.vtt",
+      "jpg": "propaganda-evidentia-em-60-segundos.jpg",
+      "md": "propaganda-evidentia-em-60-segundos.md"
+    }
+  },
+  {
+    "slug": "tutorial-01-primeiros-passos",
+    "titulo": "Primeiros passos no Evidentia Plus",
+    "descricao": "Como entrar, escolher a empresa e o ano-base, ler o painel e sair.",
+    "tipo": "tutorial",
+    "duracao_s": 124.2,
+    "tamanho_bytes": 5070893,
+    "arquivos": {
+      "mp4": "tutorial-01-primeiros-passos.mp4",
+      "vtt": "tutorial-01-primeiros-passos.vtt",
+      "jpg": "tutorial-01-primeiros-passos.jpg",
+      "md": "tutorial-01-primeiros-passos.md"
+    }
+  },
+  {
+    "slug": "tutorial-02-projetos-e-dispendios",
+    "titulo": "Cadastrar projetos e dispêndios",
+    "descricao": "Como cadastrar um projeto, pedir a análise preliminar, decidir a proposta e lançar um dispêndio.",
+    "tipo": "tutorial",
+    "duracao_s": 129.6,
+    "tamanho_bytes": 5504643,
+    "arquivos": {
+      "mp4": "tutorial-02-projetos-e-dispendios.mp4",
+      "vtt": "tutorial-02-projetos-e-dispendios.vtt",
+      "jpg": "tutorial-02-projetos-e-dispendios.jpg",
+      "md": "tutorial-02-projetos-e-dispendios.md"
+    }
+  },
+  {
+    "slug": "tutorial-03-evidencias-e-integridade",
+    "titulo": "Evidências e integridade com SHA-256",
+    "descricao": "Como enviar uma evidência, guardar uma nova versão, baixar e conferir a integridade dos arquivos.",
+    "tipo": "tutorial",
+    "duracao_s": 102.0,
+    "tamanho_bytes": 4224630,
+    "arquivos": {
+      "mp4": "tutorial-03-evidencias-e-integridade.mp4",
+      "vtt": "tutorial-03-evidencias-e-integridade.vtt",
+      "jpg": "tutorial-03-evidencias-e-integridade.jpg",
+      "md": "tutorial-03-evidencias-e-integridade.md"
+    }
+  },
+  {
+    "slug": "tutorial-04-importar-planilhas",
+    "titulo": "Importar planilhas CSV e notas fiscais",
+    "descricao": "Como importar dispêndios de uma planilha CSV e onde entram pessoas, alocações e notas fiscais em XML.",
+    "tipo": "tutorial",
+    "duracao_s": 126.0,
+    "tamanho_bytes": 5279711,
+    "arquivos": {
+      "mp4": "tutorial-04-importar-planilhas.mp4",
+      "vtt": "tutorial-04-importar-planilhas.vtt",
+      "jpg": "tutorial-04-importar-planilhas.jpg",
+      "md": "tutorial-04-importar-planilhas.md"
+    }
+  },
+  {
+    "slug": "tutorial-05-busca",
+    "titulo": "Buscar nos dados da empresa",
+    "descricao": "Como encontrar projetos, textos do FORMP&D, evidências, dispêndios e eventos da agenda pela busca.",
+    "tipo": "tutorial",
+    "duracao_s": 106.4,
+    "tamanho_bytes": 3656119,
+    "arquivos": {
+      "mp4": "tutorial-05-busca.mp4",
+      "vtt": "tutorial-05-busca.vtt",
+      "jpg": "tutorial-05-busca.jpg",
+      "md": "tutorial-05-busca.md"
+    }
+  },
+  {
+    "slug": "tutorial-06-exportar-relatorios",
+    "titulo": "Exportar relatórios em seis formatos",
+    "descricao": "Como gerar os arquivos do ano-base em CSV, JSON, XLSX, DOCX, PDF ou PPTX, e o que traz o relatório em PDF.",
+    "tipo": "tutorial",
+    "duracao_s": 95.7,
+    "tamanho_bytes": 4818332,
+    "arquivos": {
+      "mp4": "tutorial-06-exportar-relatorios.mp4",
+      "vtt": "tutorial-06-exportar-relatorios.vtt",
+      "jpg": "tutorial-06-exportar-relatorios.jpg",
+      "md": "tutorial-06-exportar-relatorios.md"
+    }
+  }
+]

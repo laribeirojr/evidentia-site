@@ -1,0 +1,1816 @@
+/* ==========================================================================
+   Evidentia — site estático
+   Visual: reprodução do modelo "AI Agency Website" (Figma Make, publicado em uneven-minus-58741385.figma.site),
+   escolhido pelo usuário em 14/12/2026, trocando o verde-água do modelo pelas cores do Evidentia: ciano #0bbaf4 no
+   destaque e azul-marinho #002050 na profundidade. As medidas vêm do modelo medido no navegador: a raiz dele é de
+   14 px (1rem = 14 px; py-20 = 70 px; contêiner de 1120 px com 28 px de folga).
+   Lightbox e perguntas frequentes vêm do site anterior (MDraft, MIT: LICENSE-MDraft.txt).
+   Uma folha de estilos, sem framework, sem fonte nem pedido de terceiros.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tokens. O escuro é o padrão em qualquer sistema: só o botão do cabeçalho
+   grava o claro (data-theme="light"); o tema do SO não decide nada.
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --bg: #020612; /* o preto do modelo, puxado para o azul */
+  --fg: #f5f8fc;
+  --card: #0a1328; /* #111 do modelo */
+  --border: #1c2b4d; /* #333 do modelo */
+  --muted: #9fb0c8; /* #a1a1aa do modelo: 8:1 sobre o fundo, 7:1 sobre o cartão */
+  --primary: #0bbaf4; /* preenchimento: botões, marcadores, selos */
+  --on-primary: #001a2e; /* texto escuro sobre o ciano (8:1) */
+  --accent: #0bbaf4; /* o ciano como TEXTO (no claro vira um azul mais fundo) */
+  --accent-2: #60a5fa; /* fim do degradê dos títulos (o emerald-400 do modelo, em azul) */
+  --tint: rgba(11, 186, 244, 0.1); /* primary/10 do modelo: quadrado do ícone, chip, selo */
+  --tint-2: rgba(11, 186, 244, 0.2); /* primary/20: borda do selo, número dos passos */
+  --primary-50: rgba(11, 186, 244, 0.5);
+  --alt: rgba(0, 32, 80, 0.3); /* seção alternada (bg-secondary/30 do modelo), em azul-marinho */
+  --panel: rgba(0, 32, 80, 0.22); /* caixa larga (bg-secondary/50 do modelo) */
+  --footer-bg: rgba(0, 32, 80, 0.2);
+  --header-bg: rgba(2, 6, 18, 0.8);
+  --pill-base: rgba(2, 6, 18, 0.75);
+  --focus: #0bbaf4;
+  --shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+
+  /* brilhos do hero (gradient-mesh do modelo): ciano no alto, azul-marinho fundo à direita, ciano fraco à esquerda */
+  --mesh-1: rgba(11, 186, 244, 0.3);
+  --mesh-2: rgba(0, 32, 80, 0.95);
+  --mesh-3: rgba(11, 186, 244, 0.1);
+  --blob: rgba(11, 186, 244, 0.15);
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 0.625rem; /* 8,75 px: o --radius do modelo */
+  --header-h: 57px; /* 56 px de linha + 1 px de borda */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f8fc;
+  --fg: #0b1b2f;
+  --card: #ffffff;
+  --border: #d2deec;
+  --muted: #43556d;
+  --accent: #005c82; /* 6,9:1 sobre o fundo claro; o ciano daria ~2:1 */
+  --accent-2: #002050;
+  --tint: rgba(0, 92, 130, 0.09);
+  --tint-2: rgba(0, 92, 130, 0.2);
+  --primary-50: rgba(0, 92, 130, 0.45);
+  --alt: rgba(0, 32, 80, 0.05);
+  --panel: rgba(0, 32, 80, 0.04);
+  --footer-bg: rgba(0, 32, 80, 0.06);
+  --header-bg: rgba(245, 248, 252, 0.85);
+  --pill-base: rgba(245, 248, 252, 0.8);
+  --focus: #005c82;
+  --shadow: 0 30px 70px rgba(0, 32, 80, 0.18);
+
+  --mesh-1: rgba(11, 186, 244, 0.22);
+  --mesh-2: rgba(0, 32, 80, 0.1);
+  --mesh-3: rgba(11, 186, 244, 0.1);
+  --blob: rgba(11, 186, 244, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 87.5%; /* 14 px, como no modelo, e ainda acompanha o tamanho de letra escolhido no navegador */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 14px); /* a âncora não fica sob o cabeçalho fixo */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* nada decorativo pode abrir rolagem lateral */
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 14px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 14px;
+  color: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ícones: <svg> inline com traço na cor do texto (os atributos já trazem cor e espessura; aqui só o tamanho) */
+.ic {
+  display: block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* contêiner do modelo (Tailwind com raiz de 14 px): 560 / 672 / 896 / 1120 px, folga de 14, 21 e 28 px */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 40rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 48rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 64rem;
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 80rem;
+  }
+}
+
+/* título com a cauda em degradê (a assinatura do modelo); sem background-clip, fica na cor de destaque */
+.accent {
+  color: var(--accent);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .accent {
+    background: linear-gradient(to right, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cabeçalho fixo: preto a 80%, desfoque de 16 px e borda inferior
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem; /* h-16 do modelo: 56 px */
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  min-height: 44px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand span {
+    background: linear-gradient(to right, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem; /* space-x-8 */
+  margin-left: auto;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--primary-50);
+  color: var(--accent);
+}
+
+.icon-button .ic {
+  width: 18px;
+  height: 18px;
+}
+
+/* no escuro aparece o sol (vai para o claro); no claro, a lua */
+.icon-moon,
+:root[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .icon-moon {
+  display: block;
+}
+
+/* tablet: uma linha só, sem o botão cheio (o hero tem o mesmo logo abaixo) e com os links mais juntos */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .header-actions .header-cta {
+    display: none;
+  }
+
+  .nav {
+    gap: 1.5rem;
+  }
+}
+
+/* celular: a marca e o tema na primeira linha, os seis links numa segunda linha, sempre à vista (sem menu
+   escondido); o botão cheio do cabeçalho sai, porque o hero tem o mesmo botão logo abaixo */
+@media (max-width: 767.98px) {
+  :root {
+    --header-h: 101px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    min-height: 0;
+    padding-top: 6px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .nav a {
+    padding-inline: 3px;
+  }
+
+  .header-actions .header-cta {
+    display: none; /* seletor mais forte que .btn, que vem depois */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Botões (rounded-md, texto 12,25 px peso 500). O modelo tem 32 a 41 px de
+   altura; aqui o mínimo é 44 px, o alvo de toque pedido.
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn .ic {
+  width: 1rem;
+  height: 1rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: #39c7ff;
+  color: var(--on-primary);
+}
+
+.btn-outline {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* a seta do botão cheio: desenhada por máscara (data: URI), na cor do texto; o link continua só com texto */
+.btn-arrow::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.actions-center {
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Hero: tela inteira, centralizado, com os brilhos radiais do modelo
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 2.5rem) 0 4rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 8rem);
+    padding-bottom: 5rem;
+  }
+}
+
+/* os brilhos cobrem a primeira tela (não o hero inteiro, que é mais alto por causa da captura) */
+.hero-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  max-height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(600px at 0 0, var(--mesh-1) 0%, var(--mesh-3) 50%, transparent 70%),
+    radial-gradient(at 40% 20%, var(--mesh-1) 0, transparent 50%),
+    radial-gradient(at 80% 0, var(--mesh-2) 0, transparent 50%),
+    radial-gradient(at 0% 50%, var(--mesh-3) 0, transparent 50%);
+}
+
+/* as três manchas desfocadas que pulsam no modelo (animate-pulse) */
+.hero-glow i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--blob);
+  filter: blur(24px);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.hero-glow i:nth-child(1) {
+  top: 5rem;
+  left: 2.5rem;
+  width: 5rem;
+  height: 5rem;
+}
+
+.hero-glow i:nth-child(2) {
+  bottom: 5rem;
+  right: 2.5rem;
+  width: 8rem;
+  height: 8rem;
+  animation-delay: 1s;
+}
+
+.hero-glow i:nth-child(3) {
+  top: 50%;
+  left: 25%;
+  width: 4rem;
+  height: 4rem;
+  animation-delay: 0.5s;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.hero-inner {
+  position: relative;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--tint-2);
+  border-radius: 999px;
+  /* tinta sobre uma base quase opaca: sobre o brilho ciano do hero, só a tinta translúcida ficava abaixo de 4,5:1 */
+  background: linear-gradient(var(--tint), var(--tint)), var(--pill-base);
+  color: var(--accent);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.pill .ic {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hero h1 {
+  max-width: 56rem;
+  margin: 0 auto 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* duas linhas, a segunda em destaque, como no modelo */
+.hero h1 .accent {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero h1 {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero h1 {
+    font-size: 4.5rem; /* 63 px */
+  }
+}
+
+.hero-lead {
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 640px) {
+  .hero-lead {
+    font-size: 1.25rem;
+  }
+}
+
+.hero .actions {
+  margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 2rem;
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.stat strong {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.hero-stats li > p:last-child {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* a tela do produto num quadro de janela, com brilho ciano e azul-marinho atrás */
+.hero-visual {
+  position: relative;
+  max-width: 64rem;
+  margin: 4.5rem auto 0;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6% 10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 50% 45%, rgba(11, 186, 244, 0.28), transparent),
+    radial-gradient(closest-side at 50% 70%, rgba(0, 32, 80, 0.9), transparent);
+  filter: blur(30px);
+}
+
+.window {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.window-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.window-bar i:first-child {
+  background: var(--primary);
+}
+
+.window-bar span {
+  margin-left: 10px;
+}
+
+.shot {
+  display: block;
+  cursor: zoom-in;
+}
+
+.shot img {
+  width: 100%;
+  background: #ffffff; /* as telas são claras; enquanto a imagem carrega, o quadro não pisca em preto */
+}
+
+.zoom-hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.hero-short {
+  min-height: 100vh;
+  padding-bottom: 8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Seções (py-20 do modelo: 70 px) e cabeçalho de seção centralizado
+   -------------------------------------------------------------------------- */
+.section {
+  position: relative;
+  padding: 5rem 0;
+}
+
+.section-alt {
+  background: var(--alt);
+}
+
+.section-mesh {
+  overflow: hidden;
+}
+
+/* o gradient-mesh a 30% atrás dos planos, como no modelo */
+.section-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  background:
+    radial-gradient(at 40% 20%, var(--mesh-1) 0, transparent 50%),
+    radial-gradient(at 80% 0, var(--mesh-2) 0, transparent 50%),
+    radial-gradient(at 0% 50%, var(--mesh-3) 0, transparent 50%);
+}
+
+.section-mesh > .container {
+  position: relative;
+}
+
+.section-head {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  h2 {
+    font-size: 2.25rem;
+    line-height: 1.12;
+  }
+}
+
+@media (min-width: 1024px) {
+  h2 {
+    font-size: 3rem; /* 42 px */
+    line-height: 1.1;
+  }
+}
+
+.section-head > p:not(.tag) {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* o selo pequeno acima do título (badge do modelo) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--tint-2);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cartões e grades
+   -------------------------------------------------------------------------- */
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px); /* 12,75 px */
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--primary-50);
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.icon-box {
+  display: inline-grid;
+  place-items: center;
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--accent);
+  transition: background-color 0.2s;
+}
+
+.icon-box .ic {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.card:hover .icon-box,
+.benefit:hover .icon-box {
+  background: var(--tint-2);
+}
+
+.feature-card h3 {
+  margin: 0.375rem 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.feature-card > p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* lista com marcador redondo (w-1.5 h-1.5 bg-primary) */
+.dots {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dots li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.dots li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4375rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.dots-lg {
+  gap: 1rem;
+}
+
+.dots-lg li {
+  padding-left: 1.5rem;
+  color: var(--fg);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.dots-lg li::before {
+  top: 0.5rem;
+  width: 8px;
+  height: 8px;
+}
+
+.dots-lg strong {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Versões (pricing do modelo): dois cartões grandes, selo sobre a borda
+   -------------------------------------------------------------------------- */
+.plans {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.plan-featured {
+  border-color: var(--primary-50);
+  background: linear-gradient(to bottom right, var(--card), var(--alt));
+}
+
+.plan-featured:hover {
+  border-color: var(--primary);
+}
+
+.plan-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.plan-badge .ic {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.plan-head {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.plan-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.plan-icon .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.plan-head h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.plan-head > p:not([class]) {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* no lugar do preço do modelo: o que a versão é, no mesmo tamanho e peso */
+.plan-kind {
+  color: var(--accent);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 2.5rem;
+}
+
+.plan-sub {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.plan-shot {
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.checks {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.checks .ic {
+  color: var(--accent);
+}
+
+.plan-actions {
+  margin-top: auto;
+}
+
+.plan-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* a caixa larga do modelo ("caminho recomendado"): aqui o Lab e os três passos */
+.lab-strip,
+.path-box {
+  max-width: 56rem;
+  margin: 4rem auto 0;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.lab-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.lab-strip .plan-icon {
+  margin: 0;
+}
+
+.lab-strip .tag {
+  margin-bottom: 0.5rem;
+}
+
+.lab-strip h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.lab-strip p:not(.tag) {
+  color: var(--muted);
+}
+
+@media (max-width: 639.98px) {
+  .lab-strip {
+    flex-direction: column;
+  }
+}
+
+.path-box {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.path-box h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.path-steps {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .path-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: var(--tint-2);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.path-steps h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.path-steps p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.cta-box {
+  margin-top: 0;
+}
+
+.cta-box > p {
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Benefícios (benefits do modelo): itens centralizados, chip e pílula
+   -------------------------------------------------------------------------- */
+.benefits {
+  gap: 2rem;
+}
+
+.benefit {
+  text-align: center;
+}
+
+.icon-box-lg {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  padding: 0;
+  border-radius: 1rem;
+}
+
+.benefit .icon-box {
+  display: grid;
+}
+
+.icon-box-lg .ic {
+  width: 2rem;
+  height: 2rem;
+}
+
+.benefit h3 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.benefit p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  line-height: 1.625;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.highlight-wrap {
+  margin-top: 5rem;
+  text-align: center;
+}
+
+.highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--tint-2);
+  border-radius: 1rem;
+  background: linear-gradient(to right, var(--tint), var(--alt));
+  font-size: 1.125rem;
+  text-align: left;
+}
+
+.highlight .ic {
+  color: var(--accent);
+}
+
+.highlight strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Tabela comparativa num cartão
+   -------------------------------------------------------------------------- */
+.table-card {
+  max-width: 64rem;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.compare th,
+.compare td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.compare thead th {
+  background: var(--alt);
+  font-weight: 600;
+}
+
+.compare thead th:nth-child(2),
+.compare thead th:nth-child(3) {
+  color: var(--accent);
+}
+
+.compare tbody th,
+.compare thead th:first-child {
+  text-align: left;
+}
+
+.compare tbody th {
+  font-weight: 400;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare td span[aria-hidden] {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.compare .lab-cell {
+  max-width: 200px;
+  border-left: 1px solid var(--border);
+  background: var(--alt);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* celular: a tabela cabe na tela (as colunas Plus e Pro ficam à vista, sem depender de rolar de lado) */
+@media (max-width: 639.98px) {
+  .compare {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.625rem 0.5rem;
+  }
+
+  .compare .lab-cell {
+    width: 6.5rem;
+    max-width: none;
+    font-size: 0.8125rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Perguntas frequentes (MDraft), em cartões
+   -------------------------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+}
+
+.faq details[open] {
+  border-color: var(--primary-50);
+}
+
+.faq summary {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  padding: 1rem 3.5rem 1rem 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  padding: 0 1.5rem 1.25rem;
+  color: var(--muted);
+  line-height: 1.625;
+}
+
+/* --------------------------------------------------------------------------
+   Duas colunas (contact do modelo; e as funções no Plus e no Pro)
+   -------------------------------------------------------------------------- */
+.split {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split-reverse .split-copy {
+    order: 2;
+  }
+}
+
+.split-copy .tag {
+  margin-bottom: 1rem;
+}
+
+.split-lead {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.facts .ic {
+  color: var(--accent);
+}
+
+.contact-card {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.contact-card h3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  text-align: center;
+}
+
+.shot-card {
+  padding: 0.75rem;
+}
+
+.shot-card .window {
+  box-shadow: none;
+}
+
+.shot-card figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Campo sem dado real (versão piloto): amarelo de propósito, para os colegas acharem o que falta preencher.
+   Texto escuro sobre #fbbf24: contraste ~11:1 nos dois temas. */
+.xxx {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #fbbf24;
+  color: #1a1200;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* o aviso em caixa tingida (a faixa "Limited Time" do modelo, aqui só com o que falta definir) */
+.notice {
+  padding: 1rem;
+  border: 1px solid var(--tint-2);
+  border-radius: var(--radius);
+  background: var(--tint);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Guias e vídeos (guias/): os dois cartões dos guias, o vídeo em destaque e a
+   grade dos tutoriais. Cores só por variáveis: vale nos dois temas.
+   -------------------------------------------------------------------------- */
+.guides {
+  align-items: stretch; /* os dois cartões com a mesma altura, lado a lado */
+}
+
+.guides .actions {
+  margin-top: auto;
+}
+
+.guide-chapters {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* o vídeo segue os cantos arredondados do cartão */
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.video-body h3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.video-body > p,
+.video-meta {
+  color: var(--muted);
+}
+
+.video-meta {
+  font-size: 0.875rem;
+}
+
+.video-meta a {
+  color: var(--accent);
+}
+
+.video-featured {
+  margin-bottom: 3rem;
+}
+
+.videos-grid {
+  align-items: start; /* abrir a transcrição de um cartão não estica os vizinhos da mesma linha */
+}
+
+@media (min-width: 1024px) {
+  .video-featured {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+.transcript {
+  max-width: none;
+  margin: 0;
+}
+
+.transcript summary {
+  font-size: 1rem;
+}
+
+.faq.transcript details p {
+  padding-bottom: 0.75rem;
+}
+
+.transcript h4 {
+  margin: 0.5rem 0 0.25rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+.videos-note {
+  margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Rodapé: marca e descrição em duas colunas, colunas de links, faixa e direitos
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--footer-bg);
+}
+
+.site-footer > .container {
+  padding-block: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-about-col {
+    grid-column: span 2;
+  }
+}
+
+.footer-brand {
+  margin-bottom: 1rem;
+}
+
+.footer-about {
+  max-width: 28rem;
+  color: var(--muted);
+}
+
+.footer-col h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+.footer-owner {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-owner-title {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.footer-owner p:not(.footer-owner-title),
+.footer-bottom {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+/* --------------------------------------------------------------------------
+   Ampliação das telas (MDraft): sempre escura, nos dois temas
+   -------------------------------------------------------------------------- */
+.lightbox {
+  --focus: #0bbaf4; /* o contorno de foco sobre o fundo sempre escuro precisa do ciano, também no tema claro */
+  width: auto;
+  max-width: min(1240px, 94vw);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(2, 6, 18, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: 82vh;
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: 0 34px 110px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-caption {
+  max-width: 84ch;
+  padding: 0 54px;
+  color: #cfe3f5;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(2, 6, 18, 0.88);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 10px;
+  right: 10px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 12px;
+}
+
+.lightbox-next {
+  right: 12px;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  border-color: #0bbaf4;
+  color: #0bbaf4;
+}
+
+.lightbox [hidden] {
+  display: none;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Movimento: só o pulso das manchas do hero e as transições de cor. Nenhuma
+   animação de entrada: nada começa invisível.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-glow i {
+    animation: none;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* dentro dos quadros com overflow hidden (telas, tabela), o contorno vai para dentro para não ser cortado */
+.shot:focus-visible,
+.table-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+@media print {
+  /* papel: tokens claros em qualquer tema (o navegador não imprime fundos, e o texto claro do escuro sumiria) */
+  :root[data-theme],
+  :root {
+    --bg: #ffffff;
+    --fg: #0b1b2f;
+    --card: #ffffff;
+    --border: #d2deec;
+    --muted: #43556d;
+    --accent: #005c82;
+    --accent-2: #002050;
+  }
+
+  /* o degradê recortado no texto não sai sem fundo impresso: os destaques viram texto na cor de destaque */
+  .accent,
+  .brand span {
+    background: none !important;
+    color: var(--accent) !important;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .btn-primary {
+    border-color: var(--accent); /* sem o fundo impresso, o botão cheio continua com contorno */
+  }
+
+  .window {
+    box-shadow: none;
+  }
+
+  .hero-glow,
+  .section-glow,
+  .hero-visual::before,
+  .skip-link,
+  .icon-button {
+    display: none;
+  }
+
+  * {
+    opacity: 1 !important; /* nada sai em branco no papel */
+    animation: none !important;
+  }
+
+  .hero {
+    padding-top: 2rem;
+  }
+}

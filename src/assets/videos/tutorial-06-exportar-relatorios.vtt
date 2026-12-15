@@ -1,0 +1,119 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.631
+Neste tutorial, você vai gerar os arquivos
+do ano-base e abrir o relatório em PDF.
+
+2
+00:00:06.450 --> 00:00:08.090
+Abra a aba Exportar.
+
+3
+00:00:08.240 --> 00:00:12.589
+Ela gera os arquivos do ano-base e da
+empresa escolhidos no alto da tela.
+
+4
+00:00:13.617 --> 00:00:15.235
+São seis formatos.
+
+5
+00:00:15.385 --> 00:00:20.820
+CSV, JSON e XLSX levam os dados para
+planilhas e outros sistemas.
+
+6
+00:00:20.970 --> 00:00:24.367
+DOCX e PDF trazem o relatório do ano-base.
+
+7
+00:00:24.517 --> 00:00:27.413
+E PPTX gera slides para a reunião.
+
+8
+00:00:28.417 --> 00:00:33.391
+No CSV, escolha a tabela: projetos,
+dispêndios, pessoal ou memória de cálculo.
+
+9
+00:00:34.417 --> 00:00:38.062
+Nos slides, marque os indicadores que vão
+para a apresentação.
+
+10
+00:00:39.083 --> 00:00:42.992
+Agora, o PDF. Escolha o formato e clique
+em Gerar arquivo.
+
+11
+00:00:43.143 --> 00:00:47.688
+O arquivo é baixado, e a exportação fica
+registrada na trilha de auditoria, com
+
+12
+00:00:47.688 --> 00:00:48.736
+autor e data.
+
+13
+00:00:49.750 --> 00:00:52.045
+Este é o relatório em PDF.
+
+14
+00:00:52.195 --> 00:00:55.922
+No alto, os quatro indicadores do ano-base
+e a etapa do ciclo.
+
+15
+00:00:56.072 --> 00:00:59.886
+Depois, os requisitos da empresa, com a
+situação de cada um.
+
+16
+00:01:00.036 --> 00:01:05.330
+A tabela de projetos traz a natureza, a
+decisão do especialista e os dispêndios.
+
+17
+00:01:05.480 --> 00:01:10.002
+Mais abaixo, os dispêndios por categoria e
+a memória de cálculo do benefício
+
+18
+00:01:10.002 --> 00:01:11.849
+estimado, etapa por etapa.
+
+19
+00:01:11.999 --> 00:01:14.974
+No fim, a base normativa e as pendências.
+
+20
+00:01:15.124 --> 00:01:18.325
+E os números são os mesmos em todos os
+formatos.
+
+21
+00:01:19.150 --> 00:01:20.619
+Recapitulando:
+
+22
+00:01:20.769 --> 00:01:22.262
+escolha o formato,
+
+23
+00:01:22.412 --> 00:01:24.245
+no CSV, a tabela,
+
+24
+00:01:24.395 --> 00:01:26.600
+nos slides, os indicadores,
+
+25
+00:01:26.750 --> 00:01:30.985
+e lembre que cada exportação fica
+registrada na trilha de auditoria.
+
+26
+00:01:31.135 --> 00:01:35.167
+Com isso, você conhece as funções
+principais do Evidentia Plus.

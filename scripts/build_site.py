@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""Assemble the Evidentia website into ``_site/`` and check it.
+"""Monta o site do Evidentia em ``site/_site/`` e o confere.
 
-The site is in Brazilian Portuguese only. The home page is ``site/index.html`` filled with the texts of
-``content/strings.toml``. The user guide is Markdown in ``content/guide/pt/``, in the order and parts of
-``content/guide/contents.json``, with the screenshots of ``site/assets/guide/pt/``; both come from the Evidentia
-source (``scripts/import_guide.py``) and are not edited here.
+O site é só em português do Brasil. Cada página é um modelo HTML de ``site/src/`` (com os trechos comuns de
+``site/src/_partials/``) preenchido com os valores de :data:`PAGES` e de ``site/site.toml``. As telas de
+``site/src/assets/telas/`` são capturas reais da interface web do Evidentia, com dados ILUSTRATIVOS
+(``tests/web/test_site_screens.py``).
 
-The build fails on a broken local link, a missing image, an image whose width/height attributes do not match the
-file, invalid JSON-LD, a third-party resource, a page above the size budget, or
-a word of the confidentiality list (``scripts/banned.txt``, if present, one regular expression per line).
+Origem: o gerador do site anterior (``laribeirojr/evidentia-site`` @ 4bc1f4b, ``scripts/build_site.py``), sem o
+guia do programa de desktop (Markdown, PDF e telas), que não descreve mais o produto (ADR da Fase 4 em
+``.dev-senior/state.json``, decisões de 13/12/2026).
 
-    python scripts/build_site.py            # build and check
-    python scripts/build_site.py --serve    # … then serve _site/ on http://localhost:8000/
+A página ``guias/`` publica o guia do usuário do Evidentia Plus (``src/assets/guias/*.pdf``; páginas e tamanho lidos
+do arquivo na montagem) e os vídeos narrados de ``src/assets/videos/`` (cartões gerados de ``videos.json``, com a
+transcrição de cada ``.md``; pôsteres reduzidos de ``scripts/make_posters.py``). O guia do Evidentia Pro ainda não é
+publicado.
 
-Environment (optional outside CI):
+A montagem falha com: link local quebrado (inclui ``poster``, ``<source>`` e ``<track>``), imagem ausente, imagem sem
+``alt`` ou com ``width``/``height`` diferentes do arquivo, JSON-LD inválido, recurso de terceiros (script, folha de
+estilo, imagem, vídeo, legenda), página acima do orçamento de tamanho (os pôsteres contam; a 404 também é conferida,
+numa cópia com caminhos relativos), vídeo de ``videos.json`` sem ``.mp4``/``.vtt``/``.jpg``/``.md``, ``.mp4`` acima de
+25 MB, ``.vtt`` que não começa por ``WEBVTT``, ``videos.json`` e a pasta divergentes, guia do Pro em ``_site/``, ou
+trecho da lista de confidencialidade (``site/scripts/banned.txt``, uma expressão regular por linha, fora do git; sem
+ele a conferência é pulada e o resumo diz isso). Os testes em ``tests/site/`` rodam esta montagem e conferem a página
+num Chrome real.
+
+    python site/scripts/build_site.py            # monta e confere
+    python site/scripts/build_site.py --serve    # ... e serve _site/ em http://localhost:8000/
+
+Ambiente (opcional, fora da publicação):
     SITE_ORIGIN     https://laribeirojr.github.io
-    SITE_BASE_PATH  /evidentia   (empty for a custom domain)
+    SITE_BASE_PATH  /evidentia-site   (vazio para domínio próprio)
 
-Design adapted from MDraft (MIT, LICENSE-MDraft.txt), through the RockFace Suite site template.
+Componentes da ampliação das telas e das perguntas adaptados do MDraft (MIT, ``site/LICENSE-MDraft.txt``); o visual
+(tema escuro, fonte do sistema, cartões) é o do modelo de agência de IA escolhido em 14/12/2026, em azul do Evidentia.
 """
 from __future__ import annotations
 
@@ -30,35 +45,100 @@ import re
 import shutil
 import sys
 import tomllib
+import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
-import markdown
-from PIL import Image
+from PIL import Image  # só para ler o tamanho real das imagens (width/height sem salto de layout)
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-CONTENT = ROOT / "content"
-GUIDE = CONTENT / "guide"
+SRC = ROOT / "src"
 OUT = ROOT / "_site"
 CONFIG = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
-STRINGS = tomllib.loads((CONTENT / "strings.toml").read_text(encoding="utf-8"))
 
-ORIGIN = os.environ.get("SITE_ORIGIN", CONFIG["site"]["origin"]).rstrip("/")
-BASE = os.environ.get("SITE_BASE_PATH", CONFIG["site"]["base_path"]).strip()
+ORIGIN = str(os.environ.get("SITE_ORIGIN") or CONFIG["site"]["origin"]).rstrip("/")
+BASE = str(os.environ.get("SITE_BASE_PATH", CONFIG["site"]["base_path"])).strip()
 BASE = "" if BASE in ("", "/") else "/" + BASE.strip("/")
 SITE_URL = f"{ORIGIN}{BASE}/"
-PAGE_BUDGET = 450_000            # bytes of HTML + CSS + JS + images referenced by one page (lazy images excluded)
-VERSION = CONFIG["evidentia"]["version"]
+PAGE_BUDGET = 450_000  # bytes de HTML + CSS + JS + imagens carregadas de imediato (as de loading="lazy" não contam)
 CONTACT_URL = CONFIG["evidentia"].get("contact_url", "").strip()
-DOWNLOADS_URL = CONFIG["evidentia"].get("downloads_url", "").strip()
+OWNER = CONFIG["evidentia"].get("owner", "").strip()
+PHONE = re.sub(r"\D", "", CONFIG["evidentia"].get("contact_phone", ""))  # só dígitos, com DDD
+#: campo sem dado real (versão piloto): selo visível para os colegas; a montagem conta e lista os que sobram
+XXX = '<span class="xxx">XXX</span>'
 
-# site language → (URL prefix, html lang, og locale, guide folder)
-LANGS = {
-    "pt-br": ("", "pt-BR", "pt_BR", "pt"),
+#: modelo → (destino, título, descrição). O destino define a rota: ``plus/index.html`` é servido em ``/plus/``.
+PAGES = {
+    "index.html": ("index.html",
+                   "Evidentia: dados da Lei do Bem organizados, auditados e prontos para entregar",
+                   "Evidentia Plus e Evidentia Pro: coleta, evidências, trilha de auditoria e exportação dos dados "
+                   "da Lei do Bem, na web, para empresas e consultorias. Evidentia Lab em breve."),
+    "plus.html": ("plus/index.html",
+                  "Evidentia Plus: gestão dos dados da Lei do Bem na web",
+                  "Projetos, dispêndios, evidências com versões e SHA-256, importação de planilhas e NF-e, trilha "
+                  "de auditoria e exportação em seis formatos, com cada empresa isolada no banco de dados."),
+    "pro.html": ("pro/index.html",
+                 "Evidentia Pro: o Evidentia Plus com copiloto de IA",
+                 "Tudo do Evidentia Plus e um copiloto de IA que responde sobre o ano-base e rascunha os textos do "
+                 "FORMP&D como propostas, com aceite da empresa e cota mensal de uso."),
+    "guias.html": ("guias/index.html",
+                   "Guias e vídeos do Evidentia Plus",
+                   "O guia do usuário do Evidentia Plus em PDF e vídeos narrados com legendas e transcrição: primeiros "
+                   "passos, projetos e dispêndios, evidências, importação, busca e exportação."),
+}
+GUIDE = SRC / "assets" / "guias" / "Evidentia-Plus-guia-do-usuario.pdf"
+VIDEOS = SRC / "assets" / "videos"
+MAX_MP4 = 25_000_000  # bytes: cada vídeo baixa sob demanda, mas um arquivo grande assim indica codificação errada
+
+ROBOTS = "index, follow, max-image-preview:large"
+#: rótulo e destino dos botões "de contato": com canal comercial definido, a demonstração; sem ele, a tabela comparativa
+#: (nenhum botão aponta para uma seção que só diz "em preparação")
+CTA_HREF = html.escape(CONTACT_URL) if CONTACT_URL else "{{ROOT}}#comparar"
+CTA_LABEL = "Agendar uma demonstração" if CONTACT_URL else "Comparar as versões"
+
+#: ícones de traço (estilo lucide, desenhados à mão; ISC), em grade de 24×24. Cada um vira um <svg> inline com a cor,
+#: a espessura e o tamanho como ATRIBUTOS do próprio elemento: mesmo se o CSS não carregar, o ícone é um contorno na
+#: cor do texto, nunca uma mancha preta (o problema do sprite <use> do visual anterior). Nos modelos: {{ICON_NOME}}.
+ICONS = {
+    "shield": '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+    "file_check": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'
+                  '<path d="m9 15 2 2 4-4"/>',
+    "upload": '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/>',
+    "download": '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "clipboard": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="m9 14 2 2 4-4"/>',
+    "database": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/>'
+                '<path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    "hash": '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+    "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/>'
+             '<path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+    "chat": '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
+    "sparkles": '<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/>',
+    "layers": '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+    "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "gauge": '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/>',
+    "flask": '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+    "check": '<path d="m5 12.5 4.5 4.5L19 7"/>',
+    "check_circle": '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',
+    "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/>'
+              '<path d="M7 7.5h.01M7 16.5h.01"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2'
+           'M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "moon": '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>',
 }
 
+
+def icon(name: str) -> str:
+    return ('<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+            f"{ICONS[name]}</svg>")
+
+
 failures: list[str] = []
+skipped: list[str] = []
 
 
 def check(ok: bool, msg: str, quiet: bool = False) -> bool:
@@ -69,16 +149,12 @@ def check(ok: bool, msg: str, quiet: bool = False) -> bool:
     return ok
 
 
-def pdf_name(lang: str) -> str:
-    return "Evidentia-guia-do-usuario.pdf"
-
-
 def partial(name: str) -> str:
-    return (SITE / "_partials" / f"{name}.html").read_text(encoding="utf-8")
+    return (SRC / "_partials" / f"{name}.html").read_text(encoding="utf-8")
 
 
 def fill(text: str, values: dict) -> str:
-    """{{> partial}} includes, then {{KEY}} values (repeated until stable, so partials may use values)."""
+    """Inclui os ``{{> trecho}}`` e depois os ``{{CHAVE}}`` (repetido até estabilizar: trechos usam valores)."""
     for _ in range(5):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
         new = re.sub(r"\{\{([A-Z_0-9]+)\}\}", lambda m: str(values.get(m.group(1), m.group(0))), text)
@@ -86,184 +162,199 @@ def fill(text: str, values: dict) -> str:
             break
         text = new
     left = sorted(set(re.findall(r"\{\{[^}]+\}\}", text)))
-    check(not left, f"no unfilled placeholder {left}" if left else "placeholders filled", quiet=not left)
+    check(not left, f"placeholders não preenchidos {left}" if left else "placeholders preenchidos", quiet=not left)
     return text
 
 
-def common_values(lang: str, rel_root: str, url_path: str, title: str, description: str, nav: str,
-                  aroot: str) -> dict:
-    """``rel_root``: from the page to the root of its language; ``aroot``: to the site root (assets)."""
-    prefix, html_lang, locale, glang = LANGS[lang]
-    S = STRINGS[lang]
-    return {
-        **{k: v for k, v in S.items() if isinstance(v, str)},
-        "AROOT": aroot, "ROOT": rel_root, "HTML_LANG": html_lang, "OG_LOCALE": locale, "IMG_LANG": glang,
-        "GUIDE_PDF": pdf_name(glang), "VERSION": VERSION, "DOWNLOADS_URL": DOWNLOADS_URL,
-        "ABS_PT": SITE_URL + url_path,
-        "SITE_URL": SITE_URL, "CANONICAL": SITE_URL + prefix + url_path,
-        "TITLE": html.escape(title), "DESCRIPTION": html.escape(description),
-        "OG_IMAGE": SITE_URL + "assets/og.png", "YEAR": str(_dt.date.today().year), "NAV": nav,
-    }
+def contact_block() -> str:
+    """O canal comercial vem de ``site.toml``; vazio, a seção diz que ele está sendo preparado (nada inventado)."""
+    if CONTACT_URL:
+        lines = []
+        if CONTACT_URL.startswith("mailto:"):
+            addr = CONTACT_URL.removeprefix("mailto:")
+            lines.append(f'<li>{icon("mail")}E-mail: <a href="{html.escape(CONTACT_URL)}">{html.escape(addr)}</a></li>')
+        if len(PHONE) in (10, 11):  # (DD) 9XXXX-XXXX ou (DD) XXXX-XXXX
+            shown = f"({PHONE[:2]}) {PHONE[2:-4]}-{PHONE[-4:]}"
+            lines.append(f'<li>{icon("phone")}Telefone: <a href="tel:+55{PHONE}">{shown}</a></li>')
+        facts = ('          <ul class="facts">' + "".join(lines) + "</ul>\n") if lines else ""
+        return (f'{facts}          <div class="actions actions-center"><a class="btn btn-primary btn-arrow" href="{CTA_HREF}">'
+                f"{CTA_LABEL}</a></div>")
+    return (f'          <p class="notice">{XXX} Canal de contato (formulário ou e-mail) a definir. Quando existir, ele aparece '
+            "aqui.</p>")
 
 
-def nav_links(items) -> str:
-    return "\n".join(f'          <a href="{href}">{html.escape(label)}</a>' for label, href in items)
+def contact_lead() -> str:
+    """Só promete demonstração quando existe canal para pedi-la."""
+    if CONTACT_URL:
+        return "Uma demonstração para empresas, consultorias e especialistas em Lei do Bem."
+    return "Para empresas, consultorias e especialistas em Lei do Bem."
 
 
-# ------------------------------------------------------------------ the guide
-def contents() -> list[dict]:
-    return json.loads((GUIDE / "contents.json").read_text(encoding="utf-8"))["parts"]
+def contact_footer() -> str:
+    """Link \"Contato\" do rodapé só existe com canal comercial (sem ele, a seção não tem para onde levar)."""
+    return '              <li><a href="{{ROOT}}#contato">Contato</a></li>' if CONTACT_URL else ""
 
 
-def guide_pages(glang: str) -> list[dict]:
-    """The pages of one language in the order of contents.json, each with its part."""
+def values(dst: str, title: str, description: str) -> dict[str, object]:
+    depth = dst.count("/")
+    rel = "../" * depth or "./"
+    url_path = dst.removesuffix("index.html")
+    v: dict[str, object] = {"ROOT": rel, "AROOT": rel, "TITLE": html.escape(title), "DESCRIPTION": html.escape(description),
+         "SITE_URL": SITE_URL, "CANONICAL": SITE_URL + url_path, "ROBOTS": ROBOTS,
+         "CANONICAL_LINK": f'<link rel="canonical" href="{SITE_URL + url_path}" />',
+         "CTA_HREF": CTA_HREF, "CTA_LABEL": CTA_LABEL, "OG_IMAGE": SITE_URL + "assets/og.png",
+         "YEAR": str(_dt.date.today().year), "CONTACT_BLOCK": contact_block(), "CONTACT_LEAD": contact_lead(),
+         "CONTACT_FOOTER": contact_footer(), "OWNER": html.escape(OWNER) if OWNER else XXX,
+         "OWNER_NOTE": "" if OWNER else " (razão social e CNPJ)",
+         # células da tabela comparativa: o símbolo para quem vê, a palavra para o leitor de tela
+         "YES": '<span aria-hidden="true">✓</span><span class="sr-only">Incluído</span>',
+         "NO": '<span aria-hidden="true">–</span><span class="sr-only">Não incluído</span>'}
+    v.update({f"ICON_{k.upper()}": icon(k) for k in ICONS})
+    for f in sorted((SRC / "assets" / "telas").glob("*.webp")):  # IW_PAINEL, IH_PAINEL, ...
+        with Image.open(f) as pic:
+            key = f.stem.upper().replace("-", "_")
+            v[f"IW_{key}"], v[f"IH_{key}"] = pic.size
+    return v
+
+
+# ------------------------------------------------------------------ guias e vídeos
+def _inflate(raw: bytes) -> bytes:
+    try:
+        return zlib.decompressobj().decompress(raw)
+    except zlib.error:
+        return b""
+
+
+def pdf_pages(path: Path) -> int:
+    """Páginas do PDF sem dependência nova (o runner do GitHub não tem ``pdfinfo``): conta os objetos ``/Type /Page``
+    soltos e dentro dos fluxos de objetos compactados (o WeasyPrint grava as páginas neles). 0 = não achou: a página
+    omite a contagem em vez de mostrar um número errado."""
+    data = path.read_bytes()
+    chunks = [data] + [_inflate(m.group(1))
+                       for m in re.finditer(rb"/Type\s*/ObjStm\b.*?stream\r?\n(.*?)endstream", data, re.S)]
+    return sum(len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", c)) for c in chunks)
+
+
+def mb(n: int) -> str:
+    return f"{n / 1e6:.1f} MB".replace(".", ",")
+
+
+def duration(seconds: float) -> str:
+    m, s = divmod(round(seconds), 60)
+    return f"{m} min {s:02d} s" if m else f"{s} s"
+
+
+def transcript(md: str, description: str) -> str:
+    """O ``.md`` do vídeo em HTML, sem o preâmbulo (título, descrição e duração, que o cartão já mostra). Cada bloco é
+    escapado; ``## Seção`` vira ``<h4>`` (abaixo do ``<h3>`` do vídeo, sem salto de nível)."""
     out = []
-    for part in contents():
-        for slug in part["pages"]:
-            src = GUIDE / glang / f"{slug}.md"
-            if not check(src.exists(), f"{glang}: guide page {slug}.md exists", quiet=True):
-                continue
-            text = src.read_text(encoding="utf-8")
-            m = re.match(r"^# (.+)$", text, re.M)
-            out.append({"slug": slug, "title": m.group(1).strip() if m else slug, "text": text,
-                        "part": part["title"][glang]})
-    return out
-
-
-def doc_nav(items, current: str, rel_root: str) -> str:
-    """The parts of the guide, each with its pages."""
-    out, part = [], None
-    for g in items:
-        if g["part"] != part:
-            if part is not None:
-                out.append("        </ol>")
-            part = g["part"]
-            out.append(f"        <h3>{html.escape(part)}</h3>\n        <ol class=\"part\">")
-        cur = ' aria-current="page"' if g["slug"] == current else ""
-        out.append(f'          <li><a href="{rel_root}guide/{g["slug"]}/"{cur}>{html.escape(g["title"])}</a></li>')
-    out.append("        </ol>")
+    for block in (b.strip() for b in md.split("\n\n")):
+        if not block or block.startswith(("# ", "Duração:")) or block == description:
+            continue
+        if block.startswith("## "):
+            out.append(f"<h4>{html.escape(block[3:].strip())}</h4>")
+        else:
+            out.append(f"<p>{html.escape(' '.join(block.split()))}</p>")
     return "\n".join(out)
 
 
-def shot_html(glang: str, slug: str, title: str, aroot: str, lang: str) -> str:
-    f = SITE / "assets" / "guide" / glang / f"{slug}.webp"
-    if not f.exists():
-        return ""
-    with Image.open(f) as pic:
-        w, h = pic.size
-    src = f"{aroot}assets/guide/{glang}/{slug}.webp"
-    S = STRINGS[lang]
-    alt = html.escape(f"{S['T_SCREENSHOT']}: {title}")
-    cap = html.escape(title)
-    return (f'<figure class="manual-figure"><a class="shot" href="{src}" data-full="{src}" data-caption="{cap}" '
-            f'data-gallery="guide"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" '
-            f'alt="{alt}" /></a><figcaption>{S["T_IN_PROGRAM"]} {cap}</figcaption></figure>')
+def video_card(v: dict, mp4_size: int, md: str, featured: bool) -> str:
+    """Um vídeo: ``preload="none"`` (nada do vídeo baixa antes do clique), sem autoplay nem loop, legenda pt-BR ligada,
+    pôster reduzido (``make_posters.py``) e a transcrição completa num ``<details>``, que funciona sem JS."""
+    slug, title = v["slug"], html.escape(v["titulo"])
+    base = "{{AROOT}}assets/videos/"
+    mp4 = base + html.escape(v["arquivos"]["mp4"])
+    return f"""<article class="card video-card{' video-featured' if featured else ''}" id="{slug}">
+            <video controls preload="none" playsinline poster="{base}posters/{slug}.webp" width="1280" height="720"
+                   aria-labelledby="{slug}-title">
+              <source src="{mp4}" type="video/mp4" />
+              <track kind="captions" srclang="pt-BR" label="Português" src="{base}{html.escape(v['arquivos']['vtt'])}" default />
+              <p>Este navegador não toca o vídeo. <a href="{mp4}">Baixe o arquivo MP4</a>.</p>
+            </video>
+            <div class="video-body">
+              <h3 id="{slug}-title">{title}</h3>
+              <p>{html.escape(v['descricao'])}</p>
+              <p class="video-meta">{duration(v['duracao_s'])} · {mb(mp4_size)} · <a href="{mp4}" download>Baixar o MP4</a></p>
+              <div class="faq transcript">
+                <details>
+                  <summary>Transcrição completa</summary>
+{transcript(md, v['descricao'])}
+                </details>
+              </div>
+            </div>
+          </article>"""
 
 
-def nested_lists(text: str) -> str:
-    """The guide is CommonMark (sub-items indented by 2–3 spaces); Python-Markdown wants 4 for a nested list."""
-    out, in_list, fence = [], False, False
-    for ln in text.split("\n"):
-        if ln.startswith("```"):
-            fence = not fence
-        if not fence:
-            m = re.match(r"^( {1,3})([*+-]|\d+\.) ", ln)
-            if m and in_list:
-                ln = "    " + ln[len(m.group(1)):]
-            if re.match(r"^([*+-]|\d+\.) ", ln):
-                in_list = True
-            elif not ln.strip():
-                pass
-            elif not ln.startswith(" "):
-                in_list = False
-        out.append(ln)
-    return "\n".join(out)
+def media() -> dict[str, str]:
+    """Valores da página ``guias/``: o guia do Plus (tamanho e páginas lidos do arquivo) e os cartões dos vídeos, na
+    ordem de ``videos.json``. Confere aqui o que o navegador só descobriria tarde: arquivos faltando ou sobrando,
+    ``.mp4`` grande demais e ``.vtt`` que não é WebVTT."""
+    entries = json.loads((VIDEOS / "videos.json").read_text(encoding="utf-8"))
+    listed = {f for v in entries for f in v["arquivos"].values()}
+    present = {p.name for p in VIDEOS.iterdir() if p.is_file() and p.name != "videos.json"}  # posters/ é pasta
+    check(listed == present, "videos.json e a pasta de vídeos têm os mesmos arquivos"
+          + (f" — sem entrada {sorted(present - listed)}, sem arquivo {sorted(listed - present)}"
+             if listed != present else ""))
+    problems, featured, cards = [], [], []
+    for v in entries:
+        files = {k: v["arquivos"].get(k, "") for k in ("mp4", "vtt", "jpg", "md")}
+        missing = [k for k, name in files.items() if not name or not (VIDEOS / name).is_file()]
+        if missing:
+            problems.append(f"{v['slug']} sem {missing}")
+            continue
+        size = (VIDEOS / files["mp4"]).stat().st_size
+        if size > MAX_MP4:
+            problems.append(f"{files['mp4']} tem {mb(size)} (máximo {mb(MAX_MP4)})")
+        if not (VIDEOS / files["vtt"]).read_text(encoding="utf-8").lstrip("﻿").startswith("WEBVTT"):
+            problems.append(f"{files['vtt']} não começa por WEBVTT")
+        card = video_card(v, size, (VIDEOS / files["md"]).read_text(encoding="utf-8"), v.get("tipo") == "propaganda")
+        (featured if v.get("tipo") == "propaganda" else cards).append(card)
+    check(not problems, f"{len(entries)} vídeos: mp4 (até {mb(MAX_MP4)}), vtt (WEBVTT), jpg e md presentes"
+          + (f" — {problems}" if problems else ""))
+    pages = pdf_pages(GUIDE)
+    meta = " · ".join(["PDF"] + ([f"{pages} páginas"] if pages else []) + [mb(GUIDE.stat().st_size)])
+    return {"VIDEO_FEATURED": "\n".join(featured), "VIDEO_CARDS": "\n".join(cards),
+            "GUIDE_HREF": "{{AROOT}}assets/guias/" + GUIDE.name, "GUIDE_META": meta}
 
 
-def render_guide(g: dict, items: list, k: int, lang: str) -> tuple[str, str]:
-    prefix, _, _, glang = LANGS[lang]
-    rel = "../../"
-    aroot = rel
-    url = f"guide/{g['slug']}/"
-    text = nested_lists(g["text"])
-    text = re.sub(r"\]\(([a-z0-9_-]+)\.md(#[^)]*)?\)", lambda m: f"](../{m.group(1)}/{m.group(2) or ''})", text)
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists", "md_in_html"],
-                           extension_configs={"toc": {"permalink": False}})
-    body = md.convert(text)
-    fig = shot_html(glang, g["slug"], g["title"], aroot, lang)
-    if fig:                        # the picture after the first paragraph of "What it is for"
-        m = re.search(r"</h2>\s*<p>.*?</p>", body, re.S)
-        body = body[:m.end()] + "\n" + fig + body[m.end():] if m else fig + body
-    first = re.search(r"\n## [^\n]+\n\n(.+?)(\n\n|$)", g["text"], re.S)
-    desc = re.sub(r"\s+", " ", re.sub(r"[*`]|\[([^\]]*)\]\([^)]*\)", r"\1", first.group(1)))[:180] if first else ""
-    prev_ = items[k - 1] if k > 0 else None
-    next_ = items[k + 1] if k + 1 < len(items) else None
-    S = STRINGS[lang]
-
-    def link(it, label):
-        if it is None:
-            return "<span></span>"
-        return f'<a class="text-link" href="{rel}guide/{it["slug"]}/">{label}: {html.escape(it["title"])}</a>'
-    nav = nav_links([(lbl, rel + h) for lbl, h in S["NAV"]])
-    page = fill(partial("doc"), {
-        **common_values(lang, rel, url, f"{g['title']} — {S['T_GUIDE']} · Evidentia", desc, nav, aroot),
-        "DOC_NAV": doc_nav(items, g["slug"], rel), "DOC_BODY": body,
-        "DOC_PAGER": link(prev_, S["T_PREV"]) + link(next_, S["T_NEXT"])})
-    return prefix + url + "index.html", page
+# ------------------------------------------------------------------ conferências
+#: ``url(http...)``, ``url(//...)`` ou ``@import`` de endereço absoluto (``url(data:...)`` não casa)
+REMOTE_URL = re.compile(r"""(?:url\(\s*|@import\s+)["']?(?:https?:)?//""", re.I)
 
 
-def render_guide_index(items: list, lang: str) -> tuple[str, str]:
-    prefix, _, _, glang = LANGS[lang]
-    rel = "../"
-    aroot = rel
-    S = STRINGS[lang]
-    parts, part = [], None
-    for g in items:
-        if g["part"] != part:
-            if part is not None:
-                parts.append("</ol></section>")
-            part = g["part"]
-            parts.append(f'<section class="guide-part"><h2>{html.escape(part)}</h2><ol>')
-        parts.append(f'<li><a href="{rel}guide/{g["slug"]}/">{html.escape(g["title"])}</a></li>')
-    parts.append("</ol></section>")
-    body = (f"<h1>{html.escape(S['T_GUIDE'])} — Evidentia {VERSION}</h1>\n<p class=\"lead\">{html.escape(S['T_GUIDE_INTRO'])}"
-            f"</p>\n<p class=\"actions\"><a class=\"btn btn-primary\" href=\"{rel}guide/{S['T_GUIDE_START_SLUG']}/\">"
-            f"{S['T_GUIDE_START']}</a> <a class=\"btn btn-ghost\" href=\"{aroot}downloads/{pdf_name(glang)}\">"
-            f"{S['T_GUIDE_PDF']}</a></p>\n<div class=\"callout callout-tip\"><p>{S['T_GUIDE_PATHS']}</p></div>\n"
-            f'<div class="guide-parts">{"".join(parts)}</div>')
-    nav = nav_links([(lbl, rel + h) for lbl, h in S["NAV"]])
-    page = fill(partial("doc"), {
-        **common_values(lang, rel, "guide/", f"{S['T_GUIDE']} — Evidentia", S["T_GUIDE_INTRO"][:180], nav,
-                        aroot),
-        "DOC_NAV": doc_nav(items, "", rel), "DOC_BODY": body, "DOC_PAGER": "<span></span>"})
-    return prefix + "guide/index.html", page
-
-
-# ------------------------------------------------------------------ checks
 class Scan(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.refs, self.imgs, self.scripts, self.jsonld, self._json = [], [], [], [], None
+        self.refs, self.imgs, self.remote, self.jsonld, self._json = [], [], [], [], None
+        self.posters: list[str] = []  # o navegador baixa o pôster ao abrir a página, mesmo com preload="none"
 
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
+        a = {k: v or "" for k, v in attrs}  # atributo sem valor (ex.: defer) vira ""
+        # srcset puxa imagens: URL absoluta ou sem protocolo é terceiro (url() em style/<style> e nos .css: validate)
+        if re.search(r"(^|,)\s*(https?:)?//", a.get("srcset", "")):
+            self.remote.append(f"<{tag}> srcset")
         if tag == "a" and a.get("href"):
             self.refs.append(a["href"])
         if tag == "link" and a.get("href") and a.get("rel") not in ("canonical", "alternate"):
             self.refs.append(a["href"])
-            if a.get("rel") == "stylesheet" and a["href"].startswith("http"):
-                self.scripts.append(a["href"])
+            if a["href"].startswith(("http", "//")):
+                self.remote.append(a["href"])
         if tag == "img":
             self.imgs.append(a)
             if a.get("src"):
                 self.refs.append(a["src"])
-        if tag == "script":
-            if a.get("src"):
-                self.refs.append(a["src"])
-                if a["src"].startswith("http"):
-                    self.scripts.append(a["src"])
-            if a.get("type") == "application/ld+json":
-                self._json = []
+        if tag in ("script", "iframe", "source", "video", "audio", "track") and a.get("src"):
+            self.refs.append(a["src"])
+            if a["src"].startswith(("http", "//")):
+                self.remote.append(a["src"])
+        if tag == "video" and a.get("poster"):
+            self.refs.append(a["poster"])
+            if a["poster"].startswith(("http", "//")):
+                self.remote.append(a["poster"])
+            else:
+                self.posters.append(a["poster"])
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._json = []
 
     def handle_data(self, data):
         if self._json is not None:
@@ -284,7 +375,7 @@ def validate(pages: dict[str, str]) -> None:
         here = (OUT / rel).parent
         broken = []
         for ref in s.refs:
-            if not ref or ref.startswith(("http://", "https://", "mailto:")):
+            if not ref or ref.startswith(("http://", "https://", "mailto:", "tel:")):
                 continue
             path, _, frag = ref.partition("#")
             path = path.split("?")[0]
@@ -295,129 +386,107 @@ def validate(pages: dict[str, str]) -> None:
             target = (here / path).resolve()
             if target.is_dir():
                 target = target / "index.html"
-            if not target.exists():
+            if not target.is_relative_to(OUT.resolve()) or not target.exists():  # sair de _site/ é link quebrado
                 broken.append(ref)
             elif frag:
                 key = str(target.relative_to(OUT.resolve()))
                 if key in ids and frag not in ids[key]:
                     broken.append(ref)
-        ok1 = check(not broken, f"{rel}: local links resolve" + (f" — broken {broken}" if broken else ""), quiet=True)
+        ok1 = check(not broken, f"{rel}: links locais resolvem" + (f" — quebrados {broken}" if broken else ""),
+                    quiet=True)
         bad = []
         size = len(text.encode())
         for im in s.imgs:
             src = im.get("src", "")
             if not src:
-                continue
-            if src.startswith("http"):
-                bad.append(f"{src} (remote)")
+                continue  # a imagem da ampliação (lightbox) recebe o src pelo site.js
+            if src.startswith(("http", "//")):
+                bad.append(f"{src} (remota)")
                 continue
             f = (here / src.split("?")[0]).resolve()
             if not f.exists():
-                continue
+                continue  # já contado como link quebrado
             if im.get("loading") != "lazy":
                 size += f.stat().st_size
+            if "alt" not in im:
+                bad.append(f"{src} sem alt")
             if "width" not in im or "height" not in im:
-                bad.append(f"{src} without width/height")
+                bad.append(f"{src} sem width/height")
                 continue
             with Image.open(f) as pic:
                 if (int(im["width"]), int(im["height"])) != pic.size:
-                    bad.append(f"{src} is {pic.size}, attributes say {im['width']}×{im['height']}")
-            if "alt" not in im:
-                bad.append(f"{src} without alt")
-        ok2 = check(not bad, f"{rel}: images exist with true sizes and alt text" + (f" — {bad}" if bad else ""),
-                    quiet=True)
-        ok3 = check(not s.scripts, f"{rel}: no third-party script or stylesheet {s.scripts}", quiet=True)
+                    bad.append(f"{src} tem {pic.size}, os atributos dizem {im['width']}×{im['height']}")
+        for poster in s.posters:  # sem conferir width/height: o <video> diz 1280×720 e o pôster reduzido tem 640×360
+            f = (here / poster.split("?")[0]).resolve()
+            if f.exists():  # o ausente já é link quebrado
+                size += f.stat().st_size
+        ok2 = check(not bad, f"{rel}: imagens com tamanho real e alt" + (f" — {bad}" if bad else ""), quiet=True)
+        s.remote += [m.group(0) for m in REMOTE_URL.finditer(text)]  # url() em style="" e em <style>
+        ok3 = check(not s.remote, f"{rel}: nenhum recurso de terceiros {s.remote}", quiet=True)
         ok4 = True
         for block in s.jsonld:
             try:
                 json.loads(block)
             except json.JSONDecodeError:
-                ok4 = check(False, f"{rel}: JSON-LD is valid JSON")
+                ok4 = check(False, f"{rel}: JSON-LD é JSON válido")
         for asset in ("styles.css", "site.js"):
             if asset in text:
                 size += (OUT / asset).stat().st_size
-        ok5 = check(size <= PAGE_BUDGET, f"{rel}: {size / 1000:.0f} kB within the {PAGE_BUDGET // 1000} kB budget",
-                    quiet=True)
+        ok5 = check(size <= PAGE_BUDGET, f"{rel}: {size / 1000:.0f} kB dentro do orçamento de "
+                    f"{PAGE_BUDGET // 1000} kB", quiet=True)
         n_ok += all((ok1, ok2, ok3, ok4, ok5))
-    check(n_ok == len(pages), f"{n_ok} of {len(pages)} pages: links, images, scripts, JSON-LD and size budget")
+    check(n_ok == len(pages), f"{n_ok} de {len(pages)} páginas: links, imagens, terceiros, JSON-LD e tamanho")
+    css_remote = [f"{f.relative_to(OUT)}: {m.group(0)}" for f in sorted(OUT.rglob("*.css"))
+                  for m in REMOTE_URL.finditer(f.read_text(encoding="utf-8"))]
+    check(not css_remote, f"nenhum recurso de terceiros nos .css {css_remote}", quiet=not css_remote)
 
 
 def confidentiality(pages: dict[str, str]) -> None:
-    """Nothing of the confidential lists ever goes into the public site."""
+    """Nada da lista de confidencialidade (nomes de clientes, por exemplo) entra no site público. A lista fica fora
+    do git (``.gitignore``) porque contém nomes reais: sem o arquivo a conferência é PULADA, e o resumo diz isso, em
+    vez de aparecer como aprovada. Varre o HTML inteiro, com os valores de todos os atributos e o JSON-LD."""
     banned = ROOT / "scripts" / "banned.txt"
     pats = [ln.strip() for ln in banned.read_text(encoding="utf-8").splitlines()
             if ln.strip() and not ln.startswith("#")] if banned.exists() else []
-    rx = re.compile("|".join(pats), re.I) if pats else None
-    hits = []
-    if rx:
-        for rel, text in pages.items():
-            plain = re.sub(r"<[^>]+>", " ", text)
-            if rx.search(plain):
-                hits.append(f"{rel}: {rx.search(plain).group(0)}")
-        for md in GUIDE.rglob("*.md"):
-            m = rx.search(md.read_text(encoding="utf-8"))
-            if m:
-                hits.append(f"{md.relative_to(ROOT)}: {m.group(0)}")
-    check(not hits, f"confidentiality list: {len(pats)} patterns, no page matches" + (f" — {hits}" if hits else ""))
+    if not pats:
+        msg = "lista de confidencialidade: scripts/banned.txt ausente ou vazio, conferência não feita"
+        print("  SKIP  " + msg)
+        skipped.append(msg)
+        return
+    rx = re.compile("|".join(f"(?:{p})" for p in pats), re.I)
+    hits = [f"{rel}: {m.group(0)}" for rel, text in pages.items() if (m := rx.search(html.unescape(text)))]
+    check(not hits, f"lista de confidencialidade: {len(pats)} padrões, nenhuma página casa"
+          + (f" — {hits}" if hits else ""))
 
 
-def same_pages() -> None:
-    names = {g: sorted(p.stem for p in (GUIDE / g).glob("*.md")) for _, _, _, g in LANGS.values()}
-    listed = sorted(p for part in contents() for p in part["pages"])
-    check(all(n == listed for n in names.values()),
-          f"every guide page in contents.json ({len(listed)} pages)")
-
-
-# ------------------------------------------------------------------ build
-def contact_block(lang: str) -> str:
-    S = STRINGS[lang]
-    if CONTACT_URL:
-        return (f'          <div class="actions"><a class="btn btn-primary" href="{html.escape(CONTACT_URL)}">'
-                f'{S["H_FB_BUTTON"]}</a></div>')
-    return f'          <p class="notice">{S["H_FB_PENDING"]}</p>'
-
-
+# ------------------------------------------------------------------ montagem
 def build() -> int:
+    failures.clear()
+    skipped.clear()
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    for item in SITE.iterdir():
+    for item in SRC.iterdir():  # arquivos estáticos; os modelos (.html) e os trechos (_partials) não são copiados
         if item.name.startswith("_") or item.suffix == ".html":
             continue
         (shutil.copytree if item.is_dir() else shutil.copy2)(item, OUT / item.name)
     shutil.copy2(ROOT / "LICENSE-MDraft.txt", OUT / "assets" / "LICENSE-MDraft.txt")
-    same_pages()
+    # o guia do Pro é rascunho (site/guias/_pro/, fora de src/): se um dia for copiado para cá por engano, a montagem para
+    leak = [str(p.relative_to(OUT)) for p in OUT.rglob("*") if "Pro-guia" in p.name or p.name == "_pro"
+            or (p.suffix.lower() == ".pdf" and p.name != GUIDE.name)]
+    check(not leak, "nenhum guia do Evidentia Pro em _site/" + (f" — {leak}" if leak else ""))
+    extra = media()  # uma vez só: confere os vídeos e gera os cartões (só guias.html usa)
     pages: dict[str, str] = {}
-    n_pages = len([p for part in contents() for p in part["pages"]])
-    home_title = {"pt-br": ("Evidentia — gestão inteligente de PD&I para a Lei do Bem",
-                            "Evidentia: o ciclo inteiro da Lei do Bem num só programa, com evidências protegidas, "
-                            "inteligência artificial que antecipa glosas e o benefício calculado com memória de "
-                            "cálculo.")}
-    for lang, (prefix, *_r) in LANGS.items():
-        S = STRINGS[lang]
-        aroot = "./"
-        vals = common_values(lang, "./", "", *home_title[lang],
-                             nav_links([(lbl, h) for lbl, h in S["NAV"]]), aroot)
-        vals.update({"CONTACT_BLOCK": contact_block(lang), "PAGES": str(n_pages)})
-        for f in sorted((SITE / "assets" / "guide" / LANGS[lang][3]).glob("*.webp")):
-            with Image.open(f) as pic:
-                key = f.stem.upper().replace("-", "_")
-                vals[f"IW_{key}"], vals[f"IH_{key}"] = pic.size
-        for key, name in (("HERO", "painel-2026"), ("DASH", "risco"), ("NIGHT", "painel-escuro")):
-            with Image.open(SITE / "assets" / "guide" / LANGS[lang][3] / f"{name}.webp") as pic:
-                vals[f"{key}_W"], vals[f"{key}_H"] = pic.size
-        pages[prefix + "index.html"] = fill((SITE / "index.html").read_text(encoding="utf-8"), vals)
-        items = guide_pages(LANGS[lang][3])
-        dst, text = render_guide_index(items, lang)
-        pages[dst] = text
-        for k, g in enumerate(items):
-            dst, text = render_guide(g, items, k, lang)
-            pages[dst] = text
-    # 404: served from any depth, so absolute paths under the base
-    S = STRINGS["pt-br"]
+    for tpl, (dst, title, desc) in PAGES.items():
+        pages[dst] = fill((SRC / tpl).read_text(encoding="utf-8"), {**values(dst, title, desc), **extra})
+    # 404: servida em qualquer profundidade, então caminhos absolutos sob a base
     r = f"{BASE}/"
-    vals = common_values("pt-br", r, "404.html", "Página não encontrada — Evidentia", "Esta página não existe.",
-                         nav_links([(lbl, r + h) for lbl, h in S["NAV"]]), r)
-    pages["404.html"] = fill((SITE / "404.html").read_text(encoding="utf-8"), vals)
+    v404 = values("404.html", "Página não encontrada · Evidentia", "Esta página não existe.")
+    # sem canonical (não é uma página a indexar) e com noindex; og:url aponta para o início
+    v404.update(ROOT=r, AROOT=r, ROBOTS="noindex", CANONICAL=SITE_URL, CANONICAL_LINK="")
+    tpl404 = (SRC / "404.html").read_text(encoding="utf-8")
+    pages["404.html"] = fill(tpl404, v404)
+    # os caminhos absolutos da 404 não resolvem em disco: a conferência usa uma cópia com caminhos relativos (não gravada)
+    check_404 = fill(tpl404, {**v404, "ROOT": "./", "AROOT": "./"})
     for dst, text in pages.items():
         (OUT / dst).parent.mkdir(parents=True, exist_ok=True)
         (OUT / dst).write_text(text, encoding="utf-8")
@@ -427,15 +496,17 @@ def build() -> int:
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
-    print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/ for {SITE_URL}")
-    for _, _, _, g in LANGS.values():
-        check((OUT / "downloads" / pdf_name(g)).exists(), f"downloads/{pdf_name(g)} exists")
-    validate({k: v for k, v in pages.items() if k != "404.html"})
+    print(f"{len(pages)} páginas montadas em {OUT.relative_to(ROOT.parent)}/ para {SITE_URL}")
+    validate({**{k: v for k, v in pages.items() if k != "404.html"}, "404.html": check_404})
     confidentiality(pages)
+    for dst, text in pages.items():  # só informa: o piloto sai com XXX de propósito
+        n = text.count('class="xxx"')
+        if n:
+            print(f"  AVISO {dst}: {n} campo(s) XXX a preencher com dado real")
     if failures:
-        print(f"\n{len(failures)} check(s) failed")
+        print(f"\n{len(failures)} conferência(s) falharam")
         return 1
-    print("\nall checks passed")
+    print("\ntodas as conferências feitas passaram" + (f" ({len(skipped)} pulada(s): {'; '.join(skipped)})" if skipped else ""))
     return 0
 
 
@@ -443,8 +514,8 @@ def serve() -> None:
     import functools
     import http.server
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
-    print("Serving _site/ on http://localhost:8000/ (Ctrl+C stops)")
-    http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()
+    print("Servindo _site/ em http://localhost:8000/ (Ctrl+C para)")
+    http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
 
 
 if __name__ == "__main__":

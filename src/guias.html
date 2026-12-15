@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+
+  <body>
+{{> header}}
+
+    <!-- Guias e vídeos. O PDF e os vídeos são arquivos deste site (nada de YouTube nem CDN); os cartões dos vídeos, o
+         tamanho e as páginas do PDF são gerados pela montagem (media() em scripts/build_site.py), não escritos aqui. -->
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_FILE_CHECK}}<span>Evidentia Plus · guia e tutoriais</span></p>
+          <h1 id="hero-title">Guias e <span class="accent">vídeos.</span></h1>
+          <p class="hero-lead">O guia do usuário do Evidentia Plus em PDF e vídeos curtos, com legendas e transcrição, que mostram o uso passo a passo. Tudo neste site, para ler ou baixar.</p>
+        </div>
+      </section>
+
+      <section id="guia" class="section section-alt" aria-labelledby="guia-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Guia em PDF</p>
+            <h2 id="guia-title">O Evidentia Plus, <span class="accent">do primeiro acesso à exportação.</span></h2>
+          </div>
+          <div class="split guides">
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do usuário do Evidentia Plus</h3>
+              <p class="video-meta">{{GUIDE_META}}</p>
+              <p>O que ele cobre:</p>
+              <ul class="dots guide-chapters">
+                <li>como usar o guia e os conceitos em linguagem simples (ano-base, projeto, dispêndio, evidência, proposta);</li>
+                <li>primeiro acesso e como conhecer a tela; o painel e as pendências;</li>
+                <li>projetos e a análise preliminar; dispêndios e importação de arquivos (CSV e NF-e);</li>
+                <li>evidências com versões e SHA-256; busca; propostas; exportar;</li>
+                <li>roteiros por papel (empresa, consultoria, especialista, administrador);</li>
+                <li>segurança e privacidade; perguntas frequentes; solução de problemas; glossário e consulta rápida.</li>
+              </ul>
+              <p>As figuras do guia mostram dados ILUSTRATIVOS.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_CHAT}}</span>
+              <h3>Guia do Evidentia Pro</h3>
+              <p>O guia do Pro está em preparação e será publicado quando o copiloto de IA estiver configurado e revisado. Até lá, o guia do Plus vale para o Pro em tudo o que não é o copiloto: o Pro tem todas as funções do Plus.</p>
+              <div class="actions">
+                <a class="btn btn-outline" href="{{ROOT}}pro/">Conhecer o Pro</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="section" aria-labelledby="videos-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Vídeos</p>
+            <h2 id="videos-title">O Evidentia Plus <span class="accent">em uso.</span></h2>
+            <p>Cada vídeo tem legendas em português e a transcrição completa logo abaixo. O vídeo só começa a baixar quando você clica em reproduzir.</p>
+          </div>
+          {{VIDEO_FEATURED}}
+          <p class="tag videos-label">Tutoriais</p>
+          <div class="grid-3 videos-grid">
+          {{VIDEO_CARDS}}
+          </div>
+          <p class="notice videos-note">A narração é uma voz sintetizada por computador (gerada localmente); as telas são de uma instalação ILUSTRATIVA do Evidentia Plus.</p>
+        </div>
+      </section>
+
+      <section class="section final" aria-labelledby="final-title">
+        <div class="container">
+          <div class="path-box cta-box">
+            <h2 id="final-title">Quer ver <span class="accent">com os seus projetos?</span></h2>
+            <p>{{CONTACT_LEAD}}</p>
+            <div class="actions actions-center">
+              <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+              <a class="btn btn-outline" href="{{ROOT}}plus/">Conhecer o Plus</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

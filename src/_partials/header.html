@@ -1,0 +1,26 @@
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <!-- Cabeçalho fixo do modelo: marca à esquerda, links e botão cheio à direita. No celular os links descem para
+         uma segunda linha, sempre visíveis (nenhum menu escondido que dependa de JS). -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ROOT}}" aria-label="Início do Evidentia">
+          <img src="{{AROOT}}assets/apple-touch-icon.png" width="180" height="180" alt="" />
+          <span>Evidentia</span>
+        </a>
+        <nav class="nav" aria-label="Seções">
+          <a href="{{ROOT}}#funcoes">Funções</a>
+          <a href="{{ROOT}}plus/">Plus</a>
+          <a href="{{ROOT}}pro/">Pro</a>
+          <a href="{{ROOT}}#comparar">Comparar</a>
+          <a href="{{ROOT}}guias/">Guias</a>
+          <a href="{{ROOT}}#perguntas">Perguntas</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary header-cta" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Tema escuro" aria-pressed="true">
+            <span class="icon-sun">{{ICON_SUN}}</span><span class="icon-moon">{{ICON_MOON}}</span>
+          </button>
+        </div>
+      </div>
+    </header>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": "{{SITE_URL}}plus/#app",
+        "name": "Evidentia Plus",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "{{SITE_URL}}plus/",
+        "inLanguage": "pt-BR",
+        "description": "Coleta, evidências, trilha de auditoria e exportação dos dados da Lei do Bem, na web."
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_LAYERS}}<span>Evidentia Plus · gestão dos dados da Lei do Bem</span></p>
+          <h1 id="hero-title">O ano-base inteiro, <span class="accent">organizado.</span></h1>
+          <p class="hero-lead">Projetos, dispêndios, pessoas e evidências de PD&amp;I num só lugar, com a trilha de auditoria de cada mudança e a exportação em seis formatos. Para a empresa que usa a Lei do Bem e para a consultoria que a acompanha.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+            <a class="btn btn-outline" href="{{ROOT}}pro/">{{ICON_CHAT}}Conhecer o Pro</a>
+          </div>
+          <ul class="hero-stats">
+            <li><p class="stat">{{ICON_DOWNLOAD}}<strong>6</strong></p><p>formatos de exportação</p></li>
+            <li><p class="stat">{{ICON_HASH}}<strong>SHA-256</strong></p><p>em cada versão de evidência</p></li>
+            <li><p class="stat">{{ICON_DATABASE}}<strong>RLS</strong></p><p>isolamento por empresa no banco</p></li>
+          </ul>
+          <div class="hero-visual">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Evidências do projeto</span></div>
+              <a class="shot hero-shot" href="{{AROOT}}assets/telas/evidencias.webp" data-full="{{AROOT}}assets/telas/evidencias.webp"
+                 data-caption="Evidências de um projeto, com as versões de cada arquivo (empresa ILUSTRATIVA)." data-gallery="plus">
+                <img src="{{AROOT}}assets/telas/evidencias.webp" width="{{IW_EVIDENCIAS}}" height="{{IH_EVIDENCIAS}}" fetchpriority="high"
+                     decoding="async" alt="Página de evidências do Evidentia com arquivos de um projeto ILUSTRATIVO." />
+              </a>
+            </div>
+            <p class="zoom-hint">Clique na imagem para ampliar (dados ILUSTRATIVOS).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="coleta" class="section section-alt" aria-labelledby="coleta-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Coleta e importação</p>
+            <h2 id="coleta-title">Os dados entram <span class="accent">do jeito que já existem.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>Cadastro na tela</strong> de projetos e de dispêndios (um a um) e envio de evidências, pela própria empresa ou pela consultoria. <strong>Pessoas e alocações</strong> entram por planilha CSV.</li>
+              <li><strong>Planilhas CSV</strong> de dispêndios, pessoas e alocações, e <strong>NF-e em XML</strong> com a nota guardada como evidência.</li>
+              <li><strong>Linha com erro, arquivo recusado:</strong> o arquivo todo é recusado, com a mensagem do problema, e nada é gravado. Linhas sem valor ou sem data são puladas, e a tela mostra quantos registros entraram.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/painel.webp" data-full="{{AROOT}}assets/telas/painel.webp"
+                 data-caption="O painel do ano-base (empresa ILUSTRATIVA)." data-gallery="plus">
+                <img src="{{AROOT}}assets/telas/painel.webp" width="{{IW_PAINEL}}" height="{{IH_PAINEL}}" loading="lazy"
+                     decoding="async" alt="Painel do Evidentia com os indicadores do ano-base de uma empresa ILUSTRATIVA." />
+              </a>
+            </div>
+            <figcaption>O painel do ano-base, com os dispêndios e as pendências da empresa.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="evidencias" class="section" aria-labelledby="evidencias-title">
+        <div class="container split split-reverse">
+          <div class="split-copy">
+            <p class="tag">Evidências e auditoria</p>
+            <h2 id="evidencias-title">Cada arquivo tem versão, autor <span class="accent">e impressão digital.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>Versões:</strong> enviar um arquivo novo para a mesma evidência guarda o anterior.</li>
+              <li><strong>SHA-256</strong> calculado no envio e conferido no download. A conferência de integridade percorre todos os arquivos da empresa.</li>
+              <li><strong>Trilha de auditoria</strong> com quem inseriu, alterou ou exportou cada dado, e quando.</li>
+              <li><strong>Propostas:</strong> a análise preliminar de um projeto sugere uma decisão, e o especialista (ou o administrador) aceita ou recusa.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/propostas.webp" data-full="{{AROOT}}assets/telas/propostas.webp"
+                 data-caption="A fila de propostas, vista pelo especialista (empresa ILUSTRATIVA)." data-gallery="plus">
+                <img src="{{AROOT}}assets/telas/propostas.webp" width="{{IW_PROPOSTAS}}" height="{{IH_PROPOSTAS}}" loading="lazy"
+                     decoding="async" alt="Fila de propostas do Evidentia com os botões Aceitar e Rejeitar." />
+              </a>
+            </div>
+            <figcaption>A fila de propostas: nada entra nos dados sem o aceite de um especialista (ou do administrador).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="exportacao" class="section section-alt" aria-labelledby="exportacao-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Exportação</p>
+            <h2 id="exportacao-title">Da reunião ao relatório, <span class="accent">sem copiar e colar.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>xlsx, csv e json</strong> para a contabilidade e para outros sistemas.</li>
+              <li><strong>docx e pdf</strong> com o relatório do ano-base.</li>
+              <li><strong>pptx</strong> com os indicadores que o consultor escolher para a reunião de acompanhamento.</li>
+              <li>Os números são os mesmos em todos os formatos, e cada exportação fica na trilha de auditoria.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/exportar.webp" data-full="{{AROOT}}assets/telas/exportar.webp"
+                 data-caption="A exportação, com a escolha do formato e dos indicadores (empresa ILUSTRATIVA)." data-gallery="plus">
+                <img src="{{AROOT}}assets/telas/exportar.webp" width="{{IW_EXPORTAR}}" height="{{IH_EXPORTAR}}" loading="lazy"
+                     decoding="async" alt="Página de exportação do Evidentia com os seis formatos e a escolha de indicadores." />
+              </a>
+            </div>
+            <figcaption>A exportação: o formato e, para os slides, os indicadores da reunião.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section final" aria-labelledby="final-title">
+        <div class="container">
+          <div class="path-box cta-box">
+            <h2 id="final-title">Precisa de ajuda <span class="accent">para escrever?</span></h2>
+            <p>O Evidentia Pro traz tudo do Plus e um copiloto de IA que rascunha os textos do FORMP&amp;D como propostas.</p>
+            <div class="actions actions-center">
+              <a class="btn btn-primary btn-arrow" href="{{ROOT}}pro/">Conhecer o Pro</a>
+              <a class="btn btn-outline" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+              <a class="btn btn-outline" href="{{ROOT}}guias/">Ver o guia e os vídeos</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

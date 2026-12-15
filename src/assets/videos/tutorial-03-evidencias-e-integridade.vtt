@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.523
+Neste tutorial, você vai enviar uma
+evidência, guardar uma nova versão e
+
+2
+00:00:04.523 --> 00:00:06.910
+conferir a integridade dos arquivos.
+
+3
+00:00:07.717 --> 00:00:12.785
+A aba Evidências guarda os documentos que
+comprovam o PD&I: relatórios, resultados
+
+4
+00:00:12.785 --> 00:00:15.434
+de ensaios, contratos e notas fiscais.
+
+5
+00:00:15.584 --> 00:00:19.261
+Cada linha mostra o tipo, o projeto, a
+versão e quem enviou.
+
+6
+00:00:20.283 --> 00:00:23.325
+Para enviar um arquivo, desça até Enviar
+evidência.
+
+7
+00:00:23.475 --> 00:00:25.641
+Escolha o arquivo e dê um título.
+
+8
+00:00:27.933 --> 00:00:31.059
+Depois, o tipo e o projeto a que ele se
+refere.
+
+9
+00:00:31.883 --> 00:00:33.242
+Clique em Enviar.
+
+10
+00:00:33.433 --> 00:00:39.167
+Ao receber o arquivo, o Evidentia calcula
+a impressão digital dele: o SHA-256.
+
+11
+00:00:39.317 --> 00:00:43.704
+Qualquer mudança no arquivo, por menor que
+seja, muda essa impressão digital.
+
+12
+00:00:44.717 --> 00:00:47.410
+Se o documento mudar, envie a nova versão.
+
+13
+00:00:47.560 --> 00:00:51.560
+Escolha o arquivo novo e, em Nova versão
+de, o documento original.
+
+14
+00:00:55.767 --> 00:01:00.807
+A versão anterior fica guardada, e a
+tabela mostra a mais nova, agora na versão
+
+15
+00:01:00.807 --> 00:01:01.235
+2.
+
+16
+00:01:02.250 --> 00:01:04.270
+Para baixar, clique em Baixar.
+
+17
+00:01:04.420 --> 00:01:09.466
+Antes de entregar o arquivo, o Evidentia
+confere o SHA-256 de novo.
+
+18
+00:01:09.616 --> 00:01:14.061
+Se o arquivo tiver sido alterado depois do
+envio, o download é recusado.
+
+19
+00:01:15.083 --> 00:01:19.967
+E o botão Conferir integridade confere
+todos os arquivos da empresa de uma vez.
+
+20
+00:01:20.117 --> 00:01:23.891
+Se algum tiver mudado, ele aparece na
+mensagem, com o estado.
+
+21
+00:01:24.917 --> 00:01:26.385
+Recapitulando:
+
+22
+00:01:26.535 --> 00:01:29.719
+envie cada evidência com título, tipo e
+projeto,
+
+23
+00:01:29.869 --> 00:01:32.724
+use Nova versão de quando o documento
+mudar,
+
+24
+00:01:32.874 --> 00:01:38.372
+e lembre que o SHA-256 é conferido a cada
+download, e sempre que você pedir.
+
+25
+00:01:38.522 --> 00:01:41.452
+No próximo tutorial: importar planilhas.

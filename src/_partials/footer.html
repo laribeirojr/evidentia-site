@@ -1,0 +1,58 @@
+    <!-- Rodapé do modelo: marca e descrição (duas colunas), colunas de links, uma faixa no lugar da inscrição
+         (aqui, o responsável pelo produto) e a linha de direitos. Sem redes sociais nem newsletter. -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about-col">
+            <a class="brand footer-brand" href="{{ROOT}}">
+              <img src="{{AROOT}}assets/apple-touch-icon.png" width="180" height="180" alt="" />
+              <span>Evidentia</span>
+            </a>
+            <p class="footer-about">Gestão dos dados da Lei do Bem na web: coleta, evidências, trilha de auditoria e exportação, para empresas e consultorias.</p>
+          </div>
+          <div class="footer-col">
+            <h2>Versões</h2>
+            <ul>
+              <li><a href="{{ROOT}}plus/">Evidentia Plus</a></li>
+              <li><a href="{{ROOT}}pro/">Evidentia Pro</a></li>
+              <li><a href="{{ROOT}}#lab">Evidentia Lab (em breve)</a></li>
+              <li><a href="{{ROOT}}#comparar">Comparar as versões</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Evidentia</h2>
+            <ul>
+              <li><a href="{{ROOT}}#funcoes">Funções</a></li>
+              <li><a href="{{ROOT}}#como-funciona">Como funciona</a></li>
+              <li><a href="{{ROOT}}#seguranca">Segurança e auditoria</a></li>
+              <li><a href="{{ROOT}}#perguntas">Perguntas</a></li>
+              <li><a href="{{ROOT}}guias/">Guias e vídeos</a></li>
+{{CONTACT_FOOTER}}
+            </ul>
+          </div>
+        </div>
+        <div class="footer-owner">
+          <div>
+            <p class="footer-owner-title">Responsável pelo produto: {{OWNER}}{{OWNER_NOTE}}.</p>
+            <p>Este site não grava cookies e não carrega nada de terceiros. As telas mostram dados ILUSTRATIVOS.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {{YEAR}} Evidentia.</p>
+          <p>Alguns componentes (ampliação das telas e perguntas) vêm do
+            <a href="https://bgeneto.github.io/MDraft/">MDraft</a> (MIT, <a href="{{AROOT}}assets/LICENSE-MDraft.txt">licença</a>).</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Fechar a imagem">×</button>
+        <button class="lightbox-prev" type="button" data-lightbox-prev aria-label="Anterior" hidden>‹</button>
+        <img data-lightbox-image alt="" />
+        <button class="lightbox-next" type="button" data-lightbox-next aria-label="Próxima" hidden>›</button>
+        <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
+
+    <script src="{{AROOT}}site.js" defer></script>

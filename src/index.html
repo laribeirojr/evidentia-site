@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{SITE_URL}}#site",
+            "url": "{{SITE_URL}}",
+            "name": "Evidentia",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}plus/#app",
+            "name": "Evidentia Plus",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "{{SITE_URL}}plus/",
+            "description": "Coleta, evidências, trilha de auditoria e exportação dos dados da Lei do Bem, na web."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}pro/#app",
+            "name": "Evidentia Pro",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "{{SITE_URL}}pro/",
+            "description": "O Evidentia Plus com um copiloto de IA restrito aos dados de cada empresa."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}#perguntas",
+            "mainEntity": [
+              {"@type": "Question", "name": "Preciso instalar alguma coisa?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Não. O Evidentia Plus e o Evidentia Pro funcionam no navegador. A empresa e a consultoria entram com o próprio login."}},
+              {"@type": "Question", "name": "Qual é a diferença entre o Plus e o Pro?",
+               "acceptedAnswer": {"@type": "Answer", "text": "O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA. O servidor confere o plano da empresa a cada pedido ao copiloto."}},
+              {"@type": "Question", "name": "O Evidentia substitui o especialista em Lei do Bem?",
+               "acceptedAnswer": {"@type": "Answer", "text": "Não. A análise preliminar de um projeto e os rascunhos do copiloto chegam como propostas. Um especialista (ou o administrador) aceita ou recusa, e a decisão fica na trilha de auditoria."}}
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <!-- (1) Hero do modelo: tela inteira, centralizado, brilho radial; aqui com a tela real do produto abaixo dos números. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_SHIELD}}<span>Gestão de dados da Lei do Bem, na web</span></p>
+          <h1 id="hero-title">Seu PD&amp;I, <span class="accent">com prova.</span></h1>
+          <p class="hero-lead">O Evidentia reúne os projetos, os dispêndios e as evidências de PD&amp;I da empresa num só lugar. A empresa registra, a consultoria acompanha e audita, e cada inserção, alteração ou exportação fica na trilha de auditoria.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+            <a class="btn btn-outline" href="plus/">{{ICON_LAYERS}}Conhecer o Plus</a>
+          </div>
+          <ul class="hero-stats">
+            <li><p class="stat">{{ICON_DOWNLOAD}}<strong>6</strong></p><p>formatos de exportação</p></li>
+            <li><p class="stat">{{ICON_HASH}}<strong>SHA-256</strong></p><p>em cada versão de evidência</p></li>
+            <li><p class="stat">{{ICON_DATABASE}}<strong>RLS</strong></p><p>isolamento por empresa no banco</p></li>
+          </ul>
+          <div class="hero-visual">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Painel do ano-base</span></div>
+              <a class="shot hero-shot" href="{{AROOT}}assets/telas/painel.webp" data-full="{{AROOT}}assets/telas/painel.webp"
+                 data-caption="O painel do ano-base, visto pela consultoria (empresa ILUSTRATIVA)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/painel.webp" width="{{IW_PAINEL}}" height="{{IH_PAINEL}}" fetchpriority="high"
+                     decoding="async" alt="Painel do Evidentia com os indicadores do ano-base de uma empresa ILUSTRATIVA." />
+              </a>
+            </div>
+            <p class="zoom-hint">Funciona no navegador, sem instalação. Clique na imagem para ampliar (dados ILUSTRATIVOS).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- (2) "Services" do modelo: grade 3×2 de cartões com ícone, título, descrição e lista. -->
+      <section id="funcoes" class="section section-alt" aria-labelledby="funcoes-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="funcoes-title">Da coleta à entrega, <span class="accent">no mesmo lugar.</span></h2>
+            <p>A empresa e a consultoria trabalham sobre os mesmos dados, cada uma com o seu perfil de acesso.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_UPLOAD}}</div>
+              <h3>Cadastro e importação</h3>
+              <p>Projetos e dispêndios são cadastrados na tela. Pessoas e alocações entram por planilha CSV, e as notas fiscais eletrônicas pelo XML.</p>
+              <ul class="dots">
+                <li>Cadastro de projetos e de dispêndios por formulário</li>
+                <li>Planilhas CSV de dispêndios, pessoas e alocações</li>
+                <li>Linha com erro: o arquivo todo é recusado</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_FILE_CHECK}}</div>
+              <h3>Evidências com SHA-256</h3>
+              <p>Enviar um arquivo novo para a mesma evidência guarda o anterior. A impressão digital de cada versão é conferida no download.</p>
+              <ul class="dots">
+                <li>Versões de cada arquivo</li>
+                <li>SHA-256 calculado no envio e conferido no download</li>
+                <li>Cada evidência pode ser ligada a um projeto</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_CLOCK}}</div>
+              <h3>Trilha de auditoria</h3>
+              <p>Quem inseriu, alterou ou exportou cada dado, e quando. As decisões sobre as propostas também ficam registradas.</p>
+              <ul class="dots">
+                <li>Inserções e alterações com autor e data</li>
+                <li>Cada exportação registrada</li>
+                <li>Aceite ou recusa de cada proposta</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_DOWNLOAD}}</div>
+              <h3>Exportação em seis formatos</h3>
+              <p>Planilha, CSV, JSON, Word, PDF ou slides de reunião. Os números são os mesmos em todos os formatos.</p>
+              <ul class="dots">
+                <li>xlsx, csv e json para outros sistemas</li>
+                <li>docx e pdf com o relatório do ano-base</li>
+                <li>pptx com os indicadores escolhidos</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_USERS}}</div>
+              <h3>Painel, busca e perfis</h3>
+              <p>O painel mostra cada empresa e ano-base. A busca encontra o que foi registrado.</p>
+              <ul class="dots">
+                <li>Perfis da empresa, da consultoria e do especialista</li>
+                <li>Busca nos dados da empresa</li>
+                <li>A consultoria vê as empresas que atende</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_SPARKLES}}</div>
+              <h3>Copiloto de IA (Pro)</h3>
+              <p>No Evidentia Pro, um copiloto de IA responde sobre o ano-base e rascunha os textos do FORMP&amp;D.</p>
+              <ul class="dots">
+                <li>Restrito aos dados de uma empresa por vez</li>
+                <li>Rascunhos chegam como proposta</li>
+                <li>Aceite da empresa (ou do administrador da plataforma) e cota mensal</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- (3) "Pricing" do modelo: dois cartões grandes com selo na borda. Sem preço: no lugar dele, o que cada versão é. -->
+      <section id="versoes" class="section section-mesh" aria-labelledby="versoes-title">
+        <div class="section-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Versões</p>
+            <h2 id="versoes-title">Três versões, <span class="accent">um mesmo núcleo.</span></h2>
+            <p>O Plus e o Pro compartilham a coleta, as evidências, a auditoria e a exportação. O Pro acrescenta o copiloto de IA. O Lab guarda a camada científica para a próxima fase.</p>
+          </div>
+          <div class="plans">
+            <article class="card plan">
+              <p class="plan-badge">{{ICON_LAYERS}}Gestão</p>
+              <div class="plan-head">
+                <div class="plan-icon">{{ICON_LAYERS}}</div>
+                <h3>Evidentia Plus</h3>
+                <p>Coleta, organização, armazenamento, auditoria e exportação dos dados da Lei do Bem. Sem IA.</p>
+                <p class="plan-kind">Gestão de dados</p>
+                <p class="plan-sub">Para a empresa e para a consultoria que a acompanha</p>
+              </div>
+              <a class="shot plan-shot" href="{{AROOT}}assets/telas/evidencias.webp" data-full="{{AROOT}}assets/telas/evidencias.webp"
+                 data-caption="Evidências de um projeto, com as versões de cada arquivo (empresa ILUSTRATIVA)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/evidencias.webp" width="{{IW_EVIDENCIAS}}" height="{{IH_EVIDENCIAS}}" loading="lazy"
+                     decoding="async" alt="Página de evidências do Evidentia com arquivos de um projeto ILUSTRATIVO." />
+              </a>
+              <ul class="checks">
+                <li>{{ICON_CHECK}}Cadastro por formulário e planilha</li>
+                <li>{{ICON_CHECK}}Importação de planilhas CSV e de NF-e (XML)</li>
+                <li>{{ICON_CHECK}}Evidências conferidas por SHA-256</li>
+                <li>{{ICON_CHECK}}Trilha de auditoria</li>
+                <li>{{ICON_CHECK}}Perfis da empresa, da consultoria e do especialista</li>
+                <li>{{ICON_CHECK}}Exportação em seis formatos</li>
+              </ul>
+              <div class="actions plan-actions"><a class="btn btn-primary btn-arrow btn-block" href="plus/">Conhecer o Plus</a></div>
+              <p class="plan-note">Funciona no navegador, sem instalação.</p>
+            </article>
+            <article class="card plan plan-featured">
+              <p class="plan-badge">{{ICON_SPARKLES}}Gestão + IA</p>
+              <div class="plan-head">
+                <div class="plan-icon">{{ICON_CHAT}}</div>
+                <h3>Evidentia Pro</h3>
+                <p>Tudo do Plus, com um copiloto de IA que responde sobre o ano-base e rascunha os textos do FORMP&amp;D.</p>
+                <p class="plan-kind">Gestão + IA</p>
+                <p class="plan-sub">O Plus com copiloto de IA</p>
+              </div>
+              <a class="shot plan-shot" href="{{AROOT}}assets/telas/copiloto.webp" data-full="{{AROOT}}assets/telas/copiloto.webp"
+                 data-caption="O copiloto do Evidentia Pro, com uma resposta de exemplo (empresa ILUSTRATIVA)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/copiloto.webp" width="{{IW_COPILOTO}}" height="{{IH_COPILOTO}}" loading="lazy"
+                     decoding="async" alt="Página do copiloto do Evidentia Pro com uma pergunta e uma resposta ILUSTRATIVAS." />
+              </a>
+              <ul class="checks">
+                <li>{{ICON_CHECK}}Tudo do Plus</li>
+                <li>{{ICON_CHECK}}Copiloto restrito aos dados da empresa</li>
+                <li>{{ICON_CHECK}}Rascunhos chegam como proposta</li>
+                <li>{{ICON_CHECK}}Aceite da empresa (ou do administrador da plataforma) e cota mensal</li>
+                <li>{{ICON_CHECK}}Plano conferido no servidor a cada pedido</li>
+              </ul>
+              <div class="actions plan-actions"><a class="btn btn-primary btn-arrow btn-block" href="pro/">Conhecer o Pro</a></div>
+              <p class="plan-note">O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+            </article>
+          </div>
+
+          <!-- a caixa "caminho recomendado" do modelo: aqui, o Lab (em breve) e os três passos do trabalho -->
+          <div id="lab" class="lab-strip">
+            <div class="plan-icon">{{ICON_FLASK}}</div>
+            <div>
+              <p class="tag tag-soft">Evidentia Lab · em breve</p>
+              <h3>A camada científica fica para a próxima fase.</h3>
+              <p>Os modelos de pesquisa das versões anteriores do Evidentia saíram do Plus e do Pro e estão preservados para o Lab. A data e a lista de recursos ainda não foram definidas.</p>
+            </div>
+          </div>
+
+          <div id="como-funciona" class="path-box">
+            <h3>Como o trabalho anda no Evidentia</h3>
+            <ol class="path-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <h4>A empresa registra</h4>
+                <p>Projetos e dispêndios são cadastrados na tela. Pessoas e alocações entram por planilha CSV, assim como dispêndios em lote, e as notas fiscais eletrônicas (XML) por importação. Cada arquivo de evidência pode ser ligado a um projeto.</p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <h4>A consultoria acompanha</h4>
+                <p>O painel mostra cada empresa e ano-base. A busca encontra o que foi registrado. A análise preliminar de um projeto vira uma proposta, e o especialista (ou o administrador) decide.</p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <h4>A entrega sai pronta</h4>
+                <p>Planilha, CSV, JSON, Word, PDF ou slides de reunião com os indicadores que você escolher. Cada exportação fica registrada na trilha de auditoria.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- (4) "Benefits" do modelo: 3×2 itens centralizados (ícone em quadrado, título, texto, chip) e uma pílula de destaque. -->
+      <section id="seguranca" class="section" aria-labelledby="seguranca-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="seguranca-title">Feito para passar <span class="accent">por auditoria.</span></h2>
+            <p>Cada número tem origem, cada mudança tem autor e data, e os dados de uma empresa não aparecem para outra.</p>
+          </div>
+          <div class="grid-3 benefits">
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_DATABASE}}</div>
+              <h3>RLS</h3>
+              <p>Isolamento por empresa no próprio banco de dados (PostgreSQL), em toda consulta.</p>
+              <span class="chip">Segurança por linha</span>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_HASH}}</div>
+              <h3>SHA-256</h3>
+              <p>Impressão digital de cada versão de evidência, conferida a cada download.</p>
+              <span class="chip">Integridade</span>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_CLOCK}}</div>
+              <h3>Trilha</h3>
+              <p>Inserções, alterações e exportações registradas com autor e data.</p>
+              <span class="chip">Autor e data</span>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_CLIPBOARD}}</div>
+              <h3>Propostas</h3>
+              <p>Análises e textos de IA só entram nos dados depois do aceite de um especialista (ou do administrador).</p>
+              <span class="chip">Aceite do especialista</span>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_CHECK_CIRCLE}}</div>
+              <h3>Importação inteira</h3>
+              <p>Uma linha com erro recusa o arquivo todo, e nada é gravado.</p>
+              <span class="chip">CSV e NF-e (XML)</span>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_SERVER}}</div>
+              <h3>Plano no servidor</h3>
+              <p>O plano é conferido no servidor: esconder um botão na tela não libera nem bloqueia nada.</p>
+              <span class="chip">Plus e Pro</span>
+            </div>
+          </div>
+          <div class="highlight-wrap">
+            <p class="highlight">{{ICON_LOCK}}<span><strong>Cada empresa</strong> enxerga só os próprios dados.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- tabela comparativa completa, num cartão (no lugar da faixa de depoimentos do modelo, que aqui não existe) -->
+      <section id="comparar" class="section section-alt" aria-labelledby="comparar-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="comparar-title">Compare <span class="accent">as versões.</span></h2>
+            <p>O Pro inclui tudo o que o Plus faz. O plano é conferido no servidor: esconder um botão na tela não libera nem bloqueia nada.</p>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll" role="region" aria-labelledby="comparar-title" tabindex="0">
+              <table class="compare">
+                <thead>
+                  <tr><th scope="col">Recurso</th><th scope="col">Plus</th><th scope="col">Pro</th><th scope="col">Lab</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Cadastro de projetos e de dispêndios por formulário (pessoas e alocações, por CSV)</th><td>{{YES}}</td><td>{{YES}}</td>
+                    <td rowspan="11" class="lab-cell">Em breve. A camada científica do Evidentia, com recursos a anunciar.</td></tr>
+                  <tr><th scope="row">Importação de planilhas CSV e de NF-e (XML)</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Evidências com versões, conferidas pelo SHA-256 no download</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Trilha de auditoria: quem inseriu, alterou ou exportou, e quando</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Perfis da empresa, da consultoria e do especialista</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Busca nos dados da empresa</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Exportação em xlsx, csv, json, docx, pdf e pptx</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Slides de reunião com os indicadores escolhidos</th><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Copiloto de IA sobre o ano-base da empresa</th><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Rascunho dos textos do FORMP&amp;D como proposta ao especialista</th><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Aceite da empresa (ou do administrador da plataforma) antes do envio ao fornecedor de IA, e cota mensal de uso</th><td>{{NO}}</td><td>{{YES}}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- perguntas frequentes no lugar dos depoimentos do modelo (nada de depoimento inventado) -->
+      <section id="perguntas" class="section section-alt" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="faq-title">Perguntas <span class="accent">frequentes.</span></h2>
+            <p>O que costuma aparecer antes de começar.</p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Preciso instalar alguma coisa?</summary>
+              <p>Não. O Evidentia Plus e o Evidentia Pro funcionam no navegador. A empresa e a consultoria entram com o próprio login.</p>
+            </details>
+            <details>
+              <summary>Qual é a diferença entre o Plus e o Pro?</summary>
+              <p>O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA. O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+            </details>
+            <details>
+              <summary>O Evidentia substitui o especialista em Lei do Bem?</summary>
+              <p>Não. A análise preliminar de um projeto e os rascunhos do copiloto chegam como propostas. Um especialista (ou o administrador) aceita ou recusa, e a decisão fica na trilha de auditoria.</p>
+            </details>
+            <details>
+              <summary>Os dados de uma empresa podem aparecer para outra?</summary>
+              <p>O banco de dados aplica o isolamento por empresa em cada consulta (segurança por linha do PostgreSQL). A consultoria vê as empresas que atende; a empresa vê só a própria.</p>
+            </details>
+            <details>
+              <summary>O que o copiloto do Pro envia ao fornecedor de IA?</summary>
+              <p>Em cada pergunta da conversa, o nome e o setor da empresa, o ano-base, os dispêndios por categoria, o benefício estimado, as pendências e os projetos do ano (código, título e decisão), mais a pergunta e as mensagens anteriores da conversa (no máximo as 10 últimas). Quando o pedido é rascunhar o FORMP&amp;D de um projeto, vão também o registro desse projeto e os títulos das suas evidências, não os arquivos. O Evidentia não envia nome, CPF nem salário por pessoa, e remove do texto qualquer número no formato de CPF antes do envio. O que estiver escrito nos textos dos projetos ou na conversa, como um nome, vai junto. Nada é enviado antes do aceite da empresa (ou do administrador da plataforma).</p>
+            </details>
+            <details>
+              <summary>Posso importar os dados que já tenho?</summary>
+              <p>Sim. Dispêndios, pessoas e alocações entram por planilha CSV, e notas fiscais eletrônicas pelo XML. Se uma linha tiver erro, o arquivo todo é recusado e nada é gravado; linhas sem valor ou sem data são puladas, e a tela mostra quantos registros entraram.</p>
+            </details>
+            <details>
+              <summary>Existe um guia de uso?</summary>
+              <p>Sim. O guia do usuário do Evidentia Plus (PDF) e tutoriais em vídeo, com legendas e transcrição, estão em <a href="{{ROOT}}guias/">Guias e vídeos</a>. O guia do Pro está em preparação e será publicado quando o copiloto estiver configurado e revisado.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- (5) "Contact" do modelo: texto e lista à esquerda, cartão à direita. Sem formulário, telefone ou e-mail inventados. -->
+      <section id="contato" class="section" aria-labelledby="contato-title">
+        <div class="container split">
+          <div class="split-copy">
+            <h2 id="contato-title">Veja o Evidentia <span class="accent">com os seus projetos.</span></h2>
+            <p class="split-lead">{{CONTACT_LEAD}}</p>
+            <ul class="dots dots-lg">
+              <li>Evidentia Plus: gestão dos dados da Lei do Bem</li>
+              <li>Evidentia Pro: o Plus com copiloto de IA</li>
+              <li>Evidentia Lab: em breve</li>
+            </ul>
+            <ul class="facts">
+              <li>{{ICON_GLOBE}}Funciona no navegador, sem instalação.</li>
+              <li>{{ICON_LOCK}}Cada empresa enxerga só os próprios dados.</li>
+            </ul>
+          </div>
+          <div class="card contact-card">
+            <h3>Canal de contato</h3>
+{{CONTACT_BLOCK}}
+            <div class="actions actions-center">
+              <a class="btn btn-outline" href="#comparar">{{ICON_LAYERS}}Comparar as versões</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

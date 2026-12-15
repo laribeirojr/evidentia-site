@@ -1,11 +1,17 @@
-# Evidentia website settings (read by scripts/build_site.py).
+# Configuração do site do Evidentia (lida por scripts/build_site.py).
 
 [site]
+# endereço de publicação do site anterior (GitHub Pages de laribeirojr/evidentia-site); troque ao mudar de domínio
 origin = "https://laribeirojr.github.io"
 base_path = "/evidentia-site"
 
 [evidentia]
-# the version whose guide is published (the guide pages and pictures come from that version)
-version = "1.8.0"
-# the commercial contact (a form or a mailto: link); empty until the owner defines it
-contact_url = ""
+# o canal comercial (um formulário ou um link mailto:); vazio até o responsável defini-lo
+contact_url = "mailto:contato@inovacta.com.br"
+# telefone mostrado junto do e-mail (só dígitos com DDD; vazio, não aparece)
+contact_phone = "61998062116"
+# quem responde pelo produto (razão social e CNPJ); vazio, o rodapé mostra XXX
+owner = "Inovacta Engenharia, Tecnologia e Inovação Ltda, CNPJ 61.492.664/0001-00"
+
+# Piloto: todo campo sem dado real aparece no site como XXX, num selo amarelo, para os colegas verem o que falta.
+# A montagem lista os XXX encontrados. Preencha aqui e monte de novo.

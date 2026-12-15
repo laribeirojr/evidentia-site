@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.594
+Neste tutorial, você vai importar
+dispêndios de uma planilha CSV.
+
+2
+00:00:05.417 --> 00:00:09.892
+Comece pela planilha exportada do sistema
+da empresa, salva em CSV.
+
+3
+00:00:10.042 --> 00:00:14.269
+A primeira linha traz os nomes das
+colunas: data, descrição, valor,
+
+4
+00:00:14.269 --> 00:00:16.587
+categoria, projeto e fornecedor.
+
+5
+00:00:16.737 --> 00:00:19.838
+O separador pode ser ponto e vírgula ou
+vírgula.
+
+6
+00:00:19.988 --> 00:00:27.152
+Escreva os valores com vírgula nos
+centavos, como 12.480,00, e as datas com
+
+7
+00:00:27.152 --> 00:00:30.509
+dia, mês e ano, como 15/09/2025.
+
+8
+00:00:30.659 --> 00:00:34.667
+Os nomes das colunas não precisam de
+acento nem de maiúsculas.
+
+9
+00:00:34.817 --> 00:00:37.890
+Na coluna do projeto, use o código do
+projeto.
+
+10
+00:00:38.040 --> 00:00:42.162
+E, se faltar a categoria, o Evidentia
+sugere uma pela descrição e pelo
+
+11
+00:00:42.162 --> 00:00:43.110
+fornecedor.
+
+12
+00:00:43.917 --> 00:00:46.829
+Na aba Dispêndios, desça até Importar
+arquivo.
+
+13
+00:00:46.979 --> 00:00:49.444
+Escolha o tipo Dispêndios e o arquivo.
+
+14
+00:00:49.594 --> 00:00:51.200
+E clique em Importar.
+
+15
+00:00:52.017 --> 00:00:54.543
+Pronto: quatro registros importados.
+
+16
+00:00:54.693 --> 00:00:59.257
+Se uma linha tiver erro, como um valor
+inválido, o arquivo todo é recusado e nada
+
+17
+00:00:59.257 --> 00:01:00.120
+é gravado.
+
+18
+00:01:00.270 --> 00:01:04.646
+Mas linhas sem valor ou sem data são
+puladas, e uma linha com um projeto que
+
+19
+00:01:04.646 --> 00:01:06.615
+não existe entra sem projeto.
+
+20
+00:01:06.765 --> 00:01:11.659
+Por isso, confira o total importado. Aqui,
+as quatro linhas da planilha entraram.
+
+21
+00:01:12.683 --> 00:01:17.165
+Ao abrir a aba de novo, os dispêndios
+importados estão na tabela do ano-base,
+
+22
+00:01:17.165 --> 00:01:19.968
+com a categoria e o fornecedor da
+planilha.
+
+23
+00:01:20.983 --> 00:01:26.059
+Do mesmo jeito entram as pessoas e as
+alocações das pessoas nos projetos, também
+
+24
+00:01:26.059 --> 00:01:26.803
+em CSV.
+
+25
+00:01:26.953 --> 00:01:31.557
+Nas alocações, a pessoa e o projeto
+precisam já estar cadastrados; senão, a
+
+26
+00:01:31.557 --> 00:01:32.777
+linha é pulada.
+
+27
+00:01:32.928 --> 00:01:38.642
+E as notas fiscais eletrônicas entram pelo
+XML. Para elas, escolha também a categoria
+
+28
+00:01:38.642 --> 00:01:39.749
+e o projeto.
+
+29
+00:01:39.899 --> 00:01:43.174
+Uma nota fiscal já importada não entra
+duas vezes.
+
+30
+00:01:43.324 --> 00:01:48.381
+Já um CSV importado duas vezes duplica os
+registros: importe cada arquivo uma vez
+
+31
+00:01:48.381 --> 00:01:48.868
+só.
+
+32
+00:01:49.883 --> 00:01:51.352
+Recapitulando:
+
+33
+00:01:51.502 --> 00:01:55.726
+salve a planilha em CSV, com os nomes das
+colunas na primeira linha,
+
+34
+00:01:55.876 --> 00:01:58.319
+escolha o tipo e o arquivo, e importe.
+
+35
+00:01:58.469 --> 00:02:00.541
+Confira o total importado.
+
+36
+00:02:00.691 --> 00:02:03.054
+E importe cada arquivo uma vez só.
+
+37
+00:02:03.204 --> 00:02:05.499
+No próximo tutorial: a busca.
