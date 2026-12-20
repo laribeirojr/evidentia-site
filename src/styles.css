@@ -346,7 +346,7 @@ a:hover {
   }
 }
 
-/* celular: a marca e o tema na primeira linha, os seis links numa segunda linha, sempre à vista (sem menu
+/* celular: a marca e o tema na primeira linha, os sete links numa segunda linha, sempre à vista (sem menu
    escondido); o botão cheio do cabeçalho sai, porque o hero tem o mesmo botão logo abaixo */
 @media (max-width: 767.98px) {
   :root {
@@ -375,6 +375,17 @@ a:hover {
 
   .header-actions .header-cta {
     display: none; /* seletor mais forte que .btn, que vem depois */
+  }
+}
+
+/* telas de 320 a 359 px: os sete links só cabem numa linha com letra e espaçamento menores */
+@media (max-width: 359.98px) {
+  .nav {
+    font-size: 12px;
+  }
+
+  .nav a {
+    padding-inline: 1px;
   }
 }
 
