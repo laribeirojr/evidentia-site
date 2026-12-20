@@ -14,8 +14,8 @@ A página ``guias/`` é o índice: os guias em PDF do Evidentia Plus, Pro e Lab 
 tamanho lidos do arquivo na montagem) e a lista dos vídeos de ``src/assets/videos/`` agrupados pelo campo ``plano`` de ``videos.json``
 (sem players). Os players ficam em ``guias/plus/``, ``guias/pro/`` e ``guias/lab/`` (cartões gerados de ``videos.json``,
 com a transcrição de cada ``.md``; pôsteres reduzidos de ``scripts/make_posters.py``): uma página por produto, porque
-os pôsteres dos 19 vídeos juntos estouravam o orçamento de 450 kB de uma página só. Os PDFs do Pro e do Lab são
-versões de teste (as telas com a resposta do modelo de IA ainda serão capturadas no servidor); as fontes e a geração
+os pôsteres dos 19 vídeos juntos estouravam o orçamento de 450 kB de uma página só. Os PDFs do Pro e do Lab estão
+ainda sem as figuras com a resposta do modelo de IA instalado no servidor (serão acrescentadas ao guia); as fontes e a geração
 ficam em ``site/guias/`` (``build_guias.py``), e ``PDFS_ACEITOS`` fixa nome e SHA-256 dos três PDFs publicados.
 
 A montagem falha com: link local quebrado (inclui ``poster``, ``<source>`` e ``<track>``), imagem ausente, imagem sem
@@ -79,8 +79,8 @@ XXX = '<span class="xxx">XXX</span>'
 PAGES = [
     ("index.html", "index.html",
      "Evidentia: dados da Lei do Bem organizados, auditados e prontos para entregar",
-     "Evidentia Plus e Evidentia Pro: coleta, evidências, trilha de auditoria e exportação dos dados "
-     "da Lei do Bem, na web, para empresas e consultorias. Evidentia Lab em testes, sem data.", {}),
+     "Evidentia Plus, Pro e Lab: coleta, evidências, trilha de auditoria e exportação dos dados "
+     "da Lei do Bem, na web, para empresas e consultorias, com copiloto de IA (Pro) e estimativas para a equipe (Lab).", {}),
     ("plus.html", "plus/index.html",
      "Evidentia Plus: gestão dos dados da Lei do Bem na web",
      "Projetos, dispêndios, evidências com versões e SHA-256, importação de planilhas e NF-e, trilha "
@@ -92,23 +92,23 @@ PAGES = [
     ("lab.html", "lab/index.html",
      "Evidentia Lab: o Evidentia Pro com sete abas de estimativa",
      "O Evidentia Pro com sete abas de estimativa: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, "
-     "ingestão e revisor simulado. Em testes, sem data de lançamento.", {}),
+     "ingestão e revisor simulado.", {}),
     ("guias.html", "guias/index.html",
      "Guias e vídeos do Evidentia: Plus, Pro e Lab",
      "Os guias em PDF do Evidentia Plus, Pro e Lab e os vídeos narrados, com legendas e transcrição, agrupados por "
-     "versão. Os guias do Pro e do Lab são versões de teste.", {}),
+     "versão. As figuras com a resposta do modelo de IA instalado no servidor serão acrescentadas aos guias do Pro e do Lab.", {}),
     ("guias-produto.html", "guias/plus/index.html",
      "Guia e vídeos do Evidentia Plus",
      "O guia do usuário do Evidentia Plus em PDF e os vídeos do Plus, com legendas e transcrição: primeiros passos, "
      "projetos e dispêndios, evidências, importação, busca, exportação e FORMP&D.", {"PLANO": "plus"}),
     ("guias-produto.html", "guias/pro/index.html",
      "Guia e vídeos do Evidentia Pro: copiloto, consentimento e propostas",
-     "O guia do Evidentia Pro em PDF (versão de teste) e vídeos narrados, com legendas e transcrição: o consentimento "
+     "O guia do Evidentia Pro em PDF e vídeos narrados, com legendas e transcrição: o consentimento "
      "da empresa, a cota de uso e as propostas.", {"PLANO": "pro"}),
     ("guias-produto.html", "guias/lab/index.html",
      "Guia e vídeos do Evidentia Lab: estimativas para a Lei do Bem",
-     "O guia do Evidentia Lab em PDF (versão de teste) e vídeos narrados, com legendas e transcrição: risco de glosa, "
-     "cenários, novidade, grafo, TRL/MRL, ingestão e revisor simulado. O Lab está em testes, sem data de lançamento.",
+     "O guia do Evidentia Lab em PDF e vídeos narrados, com legendas e transcrição: risco de glosa, "
+     "cenários, novidade, grafo, TRL/MRL, ingestão e revisor simulado.",
      {"PLANO": "lab"}),
 ]
 GUIDE = SRC / "assets" / "guias" / "Evidentia-Plus-guia-do-usuario.pdf"
@@ -351,17 +351,17 @@ PLANO_TEXTO = {
     "pro": {
         "nome": "Evidentia Pro", "icon": "chat",
         "h1": 'Guia e vídeos do <span class="accent">Evidentia Pro.</span>',
-        "lead": "O guia do Pro em PDF (versão de teste) e vídeos curtos, com legendas e transcrição, sobre o que o Pro "
+        "lead": "O guia do Pro em PDF e vídeos curtos, com legendas e transcrição, sobre o que o Pro "
                 "acrescenta ao Plus: o consentimento da empresa, a cota de uso e as propostas.",
         "videos_h2": 'O copiloto, o aceite <span class="accent">e as propostas.</span>',
         "nota": "Nenhum destes vídeos mostra uma resposta do copiloto: a instalação usada na gravação não tem o modelo "
                 "instalado, e uma resposta simulada enganaria você sobre o que esperar.",
         "guia": """<article class="card feature-card">
               <span class="icon-box">{{ICON_DOWNLOAD}}</span>
-              <h3>Guia do Evidentia Pro (versão de teste)</h3>
+              <h3>Guia do Evidentia Pro</h3>
               <p class="video-meta">{{GUIDE_META_PRO}}</p>
               <p>Cobre a aba Copiloto: o consentimento, a cota mensal, as perguntas, os rascunhos do FORMP&amp;D e o que chega ao modelo. As figuras mostram dados ILUSTRATIVOS.</p>
-              <p class="notice videos-note">Versão de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas. Onde elas faltam, o guia traz um quadro &ldquo;Captura a fazer no servidor&rdquo;; nenhuma resposta foi simulada.</p>
+              <p class="notice videos-note">As figuras com a resposta do modelo de IA instalado no servidor serão acrescentadas ao guia. Onde elas faltam, o guia traz um quadro &ldquo;Captura a fazer no servidor&rdquo;; nenhuma resposta foi simulada.</p>
               <p>O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Pro em tudo o que não é o copiloto: o Pro tem todas as funções do Plus.</p>
               <div class="actions">
                 <a class="btn btn-primary" href="{{GUIDE_HREF_PRO}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
@@ -373,18 +373,18 @@ PLANO_TEXTO = {
     "lab": {
         "nome": "Evidentia Lab", "icon": "flask",
         "h1": 'Guia e vídeos do <span class="accent">Evidentia Lab.</span>',
-        "lead": "O guia do Lab em PDF (versão de teste) e vídeos curtos, com legendas e transcrição, sobre as sete abas "
-                "de estimativa. O Lab está em testes, sem data de lançamento.",
+        "lead": "O guia do Lab em PDF e vídeos curtos, com legendas e transcrição, sobre as sete abas "
+                "de estimativa para a equipe.",
         "videos_h2": 'As estimativas, <span class="accent">aba por aba.</span>',
         "nota": "As telas são de uma instalação ILUSTRATIVA, com dados ilustrativos. O revisor simulado aparece no modo "
                 "local, com regras fixas e sem IA; o modo com modelo de IA não foi gravado. Tudo no Lab é estimativa "
                 "para a equipe, e não parecer do MCTI.",
         "guia": """<article class="card feature-card">
               <span class="icon-box">{{ICON_DOWNLOAD}}</span>
-              <h3>Guia do Evidentia Lab (versão de teste)</h3>
+              <h3>Guia do Evidentia Lab</h3>
               <p class="video-meta">{{GUIDE_META_LAB}}</p>
               <p>Aba por aba, o que cada cálculo faz e o que ele não prova. As figuras mostram dados ILUSTRATIVOS.</p>
-              <p class="notice videos-note">Versão de teste: o Lab está em testes, sem data de lançamento, e o guia pode mudar. A captura do revisor com modelo de IA no servidor ainda será acrescentada; nenhuma resposta foi simulada.</p>
+              <p class="notice videos-note">As figuras com a resposta do modelo de IA instalado no servidor serão acrescentadas ao guia, a do revisor com modelo entre elas; nenhuma resposta foi simulada.</p>
               <p>O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Lab em tudo o que não são as abas de estimativa: o Lab tem todas as funções do Plus e do Pro.</p>
               <div class="actions">
                 <a class="btn btn-primary" href="{{GUIDE_HREF_LAB}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>

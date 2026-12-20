@@ -38,18 +38,18 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "url": "{{SITE_URL}}lab/",
-            "description": "O Evidentia Pro com sete abas de estimativa para a Lei do Bem. Em testes, sem data de lançamento."
+            "description": "O Evidentia Pro com sete abas de estimativa para a equipe: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, ingestão de notas fiscais e apontamentos, e revisor simulado. As estimativas não são parecer do MCTI."
           },
           {
             "@type": "FAQPage",
             "@id": "{{SITE_URL}}#perguntas",
             "mainEntity": [
               {"@type": "Question", "name": "Preciso instalar alguma coisa?",
-               "acceptedAnswer": {"@type": "Answer", "text": "Não. O Evidentia Plus e o Evidentia Pro funcionam no navegador. A empresa e a consultoria entram com o próprio login."}},
-              {"@type": "Question", "name": "Qual é a diferença entre o Plus e o Pro?",
-               "acceptedAnswer": {"@type": "Answer", "text": "O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O servidor confere o plano da empresa a cada pedido ao copiloto."}},
+               "acceptedAnswer": {"@type": "Answer", "text": "Não. O Evidentia Plus, o Evidentia Pro e o Evidentia Lab funcionam no navegador. A empresa e a consultoria entram com o próprio login."}},
+              {"@type": "Question", "name": "Qual é a diferença entre o Plus, o Pro e o Lab?",
+               "acceptedAnswer": {"@type": "Answer", "text": "O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O Lab tem tudo o que o Pro tem e acrescenta sete abas de estimativa para a equipe. O servidor confere o plano da empresa a cada pedido."}},
               {"@type": "Question", "name": "O que é o Evidentia Lab?",
-               "acceptedAnswer": {"@type": "Answer", "text": "O Lab é o Pro com sete abas de estimativa para a equipe (o que cada uma faz está na página do Lab). Está em testes, sem data de lançamento, e as estimativas apoiam a equipe: não são parecer do MCTI."}},
+               "acceptedAnswer": {"@type": "Answer", "text": "O Lab é o Pro com sete abas de estimativa para a equipe: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, ingestão de notas fiscais e apontamentos, e revisor simulado. As estimativas apoiam a equipe e não são parecer do MCTI; os pesos são escolhas do projeto e não foram comparados com pareceres reais."}},
               {"@type": "Question", "name": "O Evidentia substitui o especialista em Lei do Bem?",
                "acceptedAnswer": {"@type": "Answer", "text": "Não. A análise preliminar de um projeto e os rascunhos do copiloto chegam como propostas. Um especialista (ou o administrador) aceita ou recusa, e a decisão fica na trilha de auditoria."}}
             ]
@@ -165,14 +165,14 @@
         </div>
       </section>
 
-      <!-- (3) "Pricing" do modelo: dois cartões grandes com selo na borda. Sem preço: no lugar dele, o que cada versão é. -->
+      <!-- (3) "Pricing" do modelo: três cartões iguais, com selo na borda. Sem preço: no lugar dele, o que cada versão é. -->
       <section id="versoes" class="section section-mesh" aria-labelledby="versoes-title">
         <div class="section-glow" aria-hidden="true"></div>
         <div class="container">
           <div class="section-head">
             <p class="tag">Versões</p>
             <h2 id="versoes-title">Três versões, <span class="accent">um mesmo núcleo.</span></h2>
-            <p>O Plus e o Pro compartilham a coleta, as evidências, a auditoria e a exportação. O Pro acrescenta o copiloto de IA. O Lab acrescenta sete abas de estimativa e está em testes.</p>
+            <p>O Plus, o Pro e o Lab compartilham a coleta, as evidências, a auditoria e a exportação. O Pro acrescenta o copiloto de IA. O Lab acrescenta ao Pro sete abas de estimativa para a equipe.</p>
           </div>
           <div class="plans">
             <article class="card plan">
@@ -198,9 +198,9 @@
                 <li>{{ICON_CHECK}}Exportação em seis formatos</li>
               </ul>
               <div class="actions plan-actions"><a class="btn btn-primary btn-arrow btn-block" href="plus/">Conhecer o Plus</a></div>
-              <p class="plan-note">Funciona no navegador, sem instalação.</p>
+              <p class="plan-note">Funciona no navegador, sem instalação. <a href="{{ROOT}}guias/plus/">Guia e vídeos do Plus</a>.</p>
             </article>
-            <article class="card plan plan-featured">
+            <article class="card plan">
               <p class="plan-badge">{{ICON_SPARKLES}}Gestão + IA</p>
               <div class="plan-head">
                 <div class="plan-icon">{{ICON_CHAT}}</div>
@@ -209,6 +209,11 @@
                 <p class="plan-kind">Gestão + IA</p>
                 <p class="plan-sub">O Plus com copiloto de IA</p>
               </div>
+              <a class="shot plan-shot" href="{{AROOT}}assets/telas/propostas.webp" data-full="{{AROOT}}assets/telas/propostas.webp"
+                 data-caption="A fila de propostas, vista pelo especialista (empresa ILUSTRATIVA)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/propostas.webp" width="{{IW_PROPOSTAS}}" height="{{IH_PROPOSTAS}}" loading="lazy"
+                     decoding="async" alt="Fila de propostas do Evidentia com os botões Aceitar e Rejeitar." />
+              </a>
               <ul class="checks">
                 <li>{{ICON_CHECK}}Tudo do Plus</li>
                 <li>{{ICON_CHECK}}Copiloto restrito aos dados da empresa</li>
@@ -217,18 +222,33 @@
                 <li>{{ICON_CHECK}}Plano conferido no servidor a cada pedido</li>
               </ul>
               <div class="actions plan-actions"><a class="btn btn-primary btn-arrow btn-block" href="pro/">Conhecer o Pro</a></div>
-              <p class="plan-note">O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+              <p class="plan-note">O servidor confere o plano da empresa a cada pedido ao copiloto. <a href="{{ROOT}}guias/pro/">Guia e vídeos do Pro</a>.</p>
             </article>
-          </div>
-
-          <!-- a caixa "caminho recomendado" do modelo: aqui, o Lab (em testes) e os três passos do trabalho -->
-          <div id="lab" class="lab-strip">
-            <div class="plan-icon">{{ICON_FLASK}}</div>
-            <div>
-              <p class="tag tag-soft">Evidentia Lab · em testes</p>
-              <h3>O Lab é o Pro com sete abas de estimativa.</h3>
-              <p>Os modelos de pesquisa das versões anteriores do Evidentia saíram do Plus e do Pro e estão no Lab, em testes e sem data de lançamento. <a href="{{ROOT}}lab/">Ver o que o Lab faz</a>.</p>
-            </div>
+            <article id="lab" class="card plan">
+              <p class="plan-badge">{{ICON_FLASK}}Gestão + IA + estimativas</p>
+              <div class="plan-head">
+                <div class="plan-icon">{{ICON_FLASK}}</div>
+                <h3>Evidentia Lab</h3>
+                <p>Tudo do Pro e sete abas de estimativa para a equipe: o que está em jogo em cada projeto, com a conta à vista.</p>
+                <p class="plan-kind">Estimativas</p>
+                <p class="plan-sub">O Pro com sete abas de estimativa</p>
+              </div>
+              <a class="shot plan-shot" href="{{AROOT}}assets/telas/lab-risco.webp" data-full="{{AROOT}}assets/telas/lab-risco.webp"
+                 data-caption="Risco de glosa por projeto, com o valor em jogo (empresa ILUSTRATIVA, dados ilustrativos)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/lab-risco.webp" width="{{IW_LAB_RISCO}}" height="{{IH_LAB_RISCO}}" loading="lazy"
+                     decoding="async" alt="Tabela de risco de glosa de dois projetos ilustrativos, com risco de 87 % e de 31 %, nível, valor elegível e valor em jogo." />
+              </a>
+              <ul class="checks">
+                <li>{{ICON_CHECK}}Tudo do Pro</li>
+                <li>{{ICON_CHECK}}Risco de glosa por projeto e cenários fiscais</li>
+                <li>{{ICON_CHECK}}Novidade frente ao estado da técnica e grafo de conhecimento</li>
+                <li>{{ICON_CHECK}}TRL e MRL no início e no fim do ano-base</li>
+                <li>{{ICON_CHECK}}Ingestão de notas fiscais e apontamentos, aceita item a item por uma pessoa</li>
+                <li>{{ICON_CHECK}}Revisor simulado, em modo local ou com o modelo do Pro</li>
+              </ul>
+              <div class="actions plan-actions"><a class="btn btn-primary btn-arrow btn-block" href="{{ROOT}}lab/">Conhecer o Lab</a></div>
+              <p class="plan-note">As estimativas apoiam a equipe e não são parecer do MCTI. <a href="{{ROOT}}guias/lab/">Guia e vídeos do Lab</a>.</p>
+            </article>
           </div>
 
           <div id="como-funciona" class="path-box">
@@ -296,7 +316,7 @@
               <div class="icon-box icon-box-lg">{{ICON_SERVER}}</div>
               <h3>Plano no servidor</h3>
               <p>O plano é conferido no servidor: esconder um botão na tela não libera nem bloqueia nada.</p>
-              <span class="chip">Plus e Pro</span>
+              <span class="chip">Plus, Pro e Lab</span>
             </div>
           </div>
           <div class="highlight-wrap">
@@ -310,7 +330,7 @@
         <div class="container">
           <div class="section-head">
             <h2 id="comparar-title">Compare <span class="accent">as versões.</span></h2>
-            <p>O Pro inclui tudo o que o Plus faz. O plano é conferido no servidor: esconder um botão na tela não libera nem bloqueia nada.</p>
+            <p>O Pro inclui tudo o que o Plus faz, e o Lab inclui tudo o que o Pro faz. O plano é conferido no servidor: esconder um botão na tela não libera nem bloqueia nada.</p>
           </div>
           <div class="card table-card">
             <div class="table-scroll" role="region" aria-labelledby="comparar-title" tabindex="0">
@@ -319,18 +339,24 @@
                   <tr><th scope="col">Recurso</th><th scope="col">Plus</th><th scope="col">Pro</th><th scope="col">Lab</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Cadastro de projetos e de dispêndios por formulário (pessoas e alocações, por CSV)</th><td>{{YES}}</td><td>{{YES}}</td>
-                    <td rowspan="11" class="lab-cell">Em testes, sem data de lançamento: o Pro com sete abas de estimativa. <a href="{{ROOT}}lab/">Saiba mais</a>.</td></tr>
-                  <tr><th scope="row">Importação de planilhas CSV e de NF-e (XML)</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Evidências com versões, conferidas pelo SHA-256 no download</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Trilha de auditoria: quem inseriu, alterou ou exportou, e quando</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Perfis da empresa, da consultoria e do especialista</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Busca nos dados da empresa</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Exportação em xlsx, csv, json, docx, pdf e pptx</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Slides de reunião com os indicadores escolhidos</th><td>{{YES}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Copiloto de IA sobre o ano-base da empresa</th><td>{{NO}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Rascunho dos textos do FORMP&amp;D como proposta ao especialista</th><td>{{NO}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Aceite da empresa (ou do administrador da plataforma) antes do primeiro uso do copiloto, e cota mensal de uso</th><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Cadastro de projetos e de dispêndios por formulário (pessoas e alocações, por CSV)</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Importação de planilhas CSV e de NF-e (XML)</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Evidências com versões, conferidas pelo SHA-256 no download</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Trilha de auditoria: quem inseriu, alterou ou exportou, e quando</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Perfis da empresa, da consultoria e do especialista</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Busca nos dados da empresa</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Exportação em xlsx, csv, json, docx, pdf e pptx</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Slides de reunião com os indicadores escolhidos</th><td>{{YES}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Copiloto de IA sobre o ano-base da empresa</th><td>{{NO}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Rascunho dos textos do FORMP&amp;D como proposta ao especialista</th><td>{{NO}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Aceite da empresa (ou do administrador da plataforma) antes do primeiro uso do copiloto, e cota mensal de uso</th><td>{{NO}}</td><td>{{YES}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Risco de glosa por projeto, a partir de dez fatores explicáveis, e calibração com os casos da empresa</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Cenários fiscais: faixa do benefício e ações que mais mudam o número</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Novidade frente a patentes e artigos que a empresa importa</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Grafo de conhecimento de projetos, pessoas, tecnologias e fornecedores</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">TRL e MRL no início e no fim do ano-base, com avisos de inconsistência</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Ingestão de notas fiscais e apontamentos de horas, aceita item a item por uma pessoa</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Revisor simulado: fragilidades e perguntas prováveis, em modo local ou com o modelo do Pro</th><td>{{NO}}</td><td>{{NO}}</td><td>{{YES}}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -348,15 +374,15 @@
           <div class="faq">
             <details>
               <summary>Preciso instalar alguma coisa?</summary>
-              <p>Não. O Evidentia Plus e o Evidentia Pro funcionam no navegador. A empresa e a consultoria entram com o próprio login.</p>
+              <p>Não. O Evidentia Plus, o Evidentia Pro e o Evidentia Lab funcionam no navegador. A empresa e a consultoria entram com o próprio login.</p>
             </details>
             <details>
-              <summary>Qual é a diferença entre o Plus e o Pro?</summary>
-              <p>O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+              <summary>Qual é a diferença entre o Plus, o Pro e o Lab?</summary>
+              <p>O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O Lab tem tudo o que o Pro tem e acrescenta sete abas de estimativa para a equipe. O servidor confere o plano da empresa a cada pedido.</p>
             </details>
             <details>
               <summary>O que é o Evidentia Lab?</summary>
-              <p>O Lab é o Pro com sete abas de estimativa para a equipe (o que cada uma faz está na página do Lab). Está em testes, sem data de lançamento, e as estimativas apoiam a equipe: não são parecer do MCTI. <a href="{{ROOT}}lab/">Ver o que o Lab faz</a>.</p>
+              <p>O Lab é o Pro com sete abas de estimativa para a equipe: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, ingestão de notas fiscais e apontamentos, e revisor simulado. As estimativas apoiam a equipe e não são parecer do MCTI; os pesos são escolhas do projeto e não foram comparados com pareceres reais. <a href="{{ROOT}}lab/">Ver o que o Lab faz</a>.</p>
             </details>
             <details>
               <summary>O Evidentia substitui o especialista em Lei do Bem?</summary>
@@ -376,7 +402,7 @@
             </details>
             <details>
               <summary>Existe um guia de uso?</summary>
-              <p>Sim. O guia do usuário do Evidentia Plus (PDF) e tutoriais em vídeo, com legendas e transcrição, estão em <a href="{{ROOT}}guias/">Guias e vídeos</a>. Há também {{N_VIDEOS_PRO}} vídeos do Pro e {{N_VIDEOS_LAB}} do Lab, e os guias do Pro e do Lab em PDF, que são versões de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas.</p>
+              <p>Sim. O guia do usuário do Evidentia Plus (PDF) e tutoriais em vídeo, com legendas e transcrição, estão em <a href="{{ROOT}}guias/">Guias e vídeos</a>. Há também {{N_VIDEOS_PRO}} vídeos do Pro e {{N_VIDEOS_LAB}} do Lab, e os guias do Pro e do Lab em PDF. As figuras com a resposta do modelo de IA instalado no servidor serão acrescentadas ao guia.</p>
             </details>
           </div>
         </div>
@@ -391,7 +417,7 @@
             <ul class="dots dots-lg">
               <li>Evidentia Plus: gestão dos dados da Lei do Bem</li>
               <li>Evidentia Pro: o Plus com copiloto de IA</li>
-              <li>Evidentia Lab: em testes</li>
+              <li>Evidentia Lab: o Pro com sete abas de estimativa</li>
             </ul>
             <ul class="facts">
               <li>{{ICON_GLOBE}}Funciona no navegador, sem instalação.</li>

@@ -1,12 +1,12 @@
 # Site do Evidentia
 
-O site público do Evidentia (Fase 4): a linha **Evidentia Plus**, **Evidentia Pro** e **Evidentia Lab** (em testes, sem data),
+O site público do Evidentia (Fase 4): a linha **Evidentia Plus**, **Evidentia Pro** e **Evidentia Lab** (os três no mesmo patamar),
 em português do Brasil, estático, sem cookies e sem recurso de terceiros.
 
 | Pasta ou arquivo | O que guarda |
 |---|---|
 | `src/` | Os modelos das páginas (`index.html`, `plus.html`, `pro.html`, `lab.html`, `guias.html`, `guias-produto.html`, `404.html`), os trechos comuns (`_partials/`), estilos, script e imagens |
-| `src/assets/guias/` | Os guias do Evidentia Plus, Pro e Lab em PDF (publicados em `guias/`; páginas e tamanho lidos do arquivo na montagem). Os do Pro e do Lab são versões de teste, copiados de `guias/_pro/` e `guias/_lab/`; a montagem falha com qualquer PDF fora de `PDFS_ACEITOS` (nome e SHA-256) |
+| `src/assets/guias/` | Os guias do Evidentia Plus, Pro e Lab em PDF (publicados em `guias/`; páginas e tamanho lidos do arquivo na montagem). Os do Pro e do Lab, ainda sem as figuras com a resposta do modelo de IA, são copiados de `guias/_pro/` e `guias/_lab/`; a montagem falha com qualquer PDF fora de `PDFS_ACEITOS` (nome e SHA-256) |
 | `src/assets/videos/` | Os vídeos narrados (`.mp4`, legenda `.vtt`, pôster `.jpg` de 1280×720, transcrição `.md`) e `videos.json`, de onde a montagem gera os cartões das páginas `guias/<plano>/` na mesma ordem (campo `plano`: `plus`, `pro` ou `lab`). `posters/` tem os pôsteres reduzidos (640×360, WebP), que contam no orçamento da página |
 | `guias/`, `videos/` | As fontes do guia e dos vídeos (roteiros, capturas, narração). Não são publicadas |
 | `src/assets/telas/` | Capturas reais da interface web, com dados ILUSTRATIVOS (`tests/web/test_site_screens.py`) |
@@ -44,7 +44,7 @@ sem players. Os players ficam em `guias/plus/`, `guias/pro/` e `guias/lab/` (um 
 três), com legendas em português e a transcrição completa em cada cartão (funciona sem JS). A divisão existe por causa
 do orçamento de 450 kB por página: o pôster de um `<video>` sempre baixa, e os 19 pôsteres juntos estouravam o limite. Os vídeos usam `preload="none"`: só o pôster reduzido baixa ao
 abrir a página; o vídeo baixa quando a pessoa clica em reproduzir. A narração é uma voz sintetizada, gerada localmente
-(Kokoro), e o site diz isso. Os guias do Pro e do Lab em PDF são versões de teste (ainda sem as capturas com a resposta do modelo de IA). As telas do Lab para o site saem de
+(Kokoro), e o site diz isso. Os guias do Pro e do Lab em PDF ainda não têm as figuras com a resposta do modelo de IA instalado no servidor, e o site diz que elas serão acrescentadas. As telas do Lab para o site saem de
 `guias/make_telas_lab.py`; as do Plus e do Pro, de `EVIDENTIA_SITE_SHOTS=1 pytest tests/web/test_site_screens.py`.
 
 ## Lighthouse (20/12/2026)

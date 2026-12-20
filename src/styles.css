@@ -928,18 +928,20 @@ h2 {
 }
 
 /* --------------------------------------------------------------------------
-   Versões (pricing do modelo): dois cartões grandes, selo sobre a borda
+   Versões (pricing do modelo): três cartões iguais (Plus, Pro, Lab), selo sobre a borda
    -------------------------------------------------------------------------- */
 .plans {
   display: grid;
   gap: 2rem;
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
 }
 
+/* uma coluna no celular; três a partir de 1024 px (Plus, Pro e Lab no mesmo patamar) */
 @media (min-width: 1024px) {
   .plans {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
@@ -1065,8 +1067,7 @@ h2 {
   text-align: center;
 }
 
-/* a caixa larga do modelo ("caminho recomendado"): aqui o Lab e os três passos */
-.lab-strip,
+/* a caixa larga do modelo ("caminho recomendado"): aqui, os três passos do trabalho */
 .path-box {
   max-width: 56rem;
   margin: 4rem auto 0;
@@ -1076,38 +1077,7 @@ h2 {
   background: var(--panel);
 }
 
-.lab-strip {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.lab-strip .plan-icon {
-  margin: 0;
-}
-
-.lab-strip .tag {
-  margin-bottom: 0.5rem;
-}
-
-.lab-strip h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-}
-
-.lab-strip p:not(.tag) {
-  color: var(--muted);
-}
-
-@media (max-width: 639.98px) {
-  .lab-strip {
-    flex-direction: column;
-  }
-}
-
 .path-box {
-  margin-top: 1.5rem;
   text-align: center;
 }
 
@@ -1273,8 +1243,7 @@ h2 {
   font-weight: 600;
 }
 
-.compare thead th:nth-child(2),
-.compare thead th:nth-child(3) {
+.compare thead th:nth-child(n + 2) {
   color: var(--accent);
 }
 
@@ -1297,15 +1266,7 @@ h2 {
   font-weight: 700;
 }
 
-.compare .lab-cell {
-  max-width: 200px;
-  border-left: 1px solid var(--border);
-  background: var(--alt);
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-/* celular: a tabela cabe na tela (as colunas Plus e Pro ficam à vista, sem depender de rolar de lado) */
+/* celular: a tabela cabe na tela (as colunas Plus, Pro e Lab ficam à vista, sem depender de rolar de lado) */
 @media (max-width: 639.98px) {
   .compare {
     min-width: 0;
@@ -1315,12 +1276,6 @@ h2 {
   .compare th,
   .compare td {
     padding: 0.625rem 0.5rem;
-  }
-
-  .compare .lab-cell {
-    width: 6.5rem;
-    max-width: none;
-    font-size: 0.8125rem;
   }
 }
 
