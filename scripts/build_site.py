@@ -241,7 +241,11 @@ def values(dst: str, title: str, description: str) -> dict[str, object]:
          "OWNER_NOTE": "" if OWNER else " (razão social e CNPJ)",
          # células da tabela comparativa: o símbolo para quem vê, a palavra para o leitor de tela
          "YES": '<span aria-hidden="true">✓</span><span class="sr-only">Incluído</span>',
-         "NO": '<span aria-hidden="true">–</span><span class="sr-only">Não incluído</span>'}
+         "NO": '<span aria-hidden="true">–</span><span class="sr-only">Não incluído</span>',
+         # versão no endereço do CSS e do JS (8 primeiros hex do SHA-256): o Pages manda max-age=600 e o navegador
+         # misturava HTML novo com CSS antigo (cartão do Lab sem estilo); com o hash no endereço, mudou o arquivo, muda o link
+         "CSS_V": hashlib.sha256((SRC / "styles.css").read_bytes()).hexdigest()[:8],
+         "JS_V": hashlib.sha256((SRC / "site.js").read_bytes()).hexdigest()[:8]}
     v.update({f"ICON_{k.upper()}": icon(k) for k in ICONS})
     for f in sorted((SRC / "assets" / "telas").glob("*.webp")):  # IW_PAINEL, IH_PAINEL, ...
         with Image.open(f) as pic:
