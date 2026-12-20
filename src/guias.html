@@ -2,73 +2,135 @@
 <html lang="pt-BR">
   <head>
 {{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "{{SITE_URL}}guias/#pagina",
+        "url": "{{SITE_URL}}guias/",
+        "name": "Guias e vídeos do Evidentia",
+        "inLanguage": "pt-BR",
+        "hasPart": [
+          {"@type": "WebPage", "name": "Guia e vídeos do Evidentia Plus", "url": "{{SITE_URL}}guias/plus/"},
+          {"@type": "WebPage", "name": "Vídeos do Evidentia Pro", "url": "{{SITE_URL}}guias/pro/"},
+          {"@type": "WebPage", "name": "Vídeos do Evidentia Lab", "url": "{{SITE_URL}}guias/lab/"}
+        ]
+      }
+    </script>
   </head>
 
   <body>
 {{> header}}
 
-    <!-- Guias e vídeos. O PDF e os vídeos são arquivos deste site (nada de YouTube nem CDN); os cartões dos vídeos, o
-         tamanho e as páginas do PDF são gerados pela montagem (media() em scripts/build_site.py), não escritos aqui. -->
+    <!-- Índice dos guias e dos vídeos, por versão. Sem players: eles ficam em guias/plus/, guias/pro/ e guias/lab/ (os
+         pôsteres dos 19 vídeos juntos passavam do orçamento de tamanho de uma página). O PDF e os vídeos são arquivos deste
+         site (nada de YouTube nem CDN); as listas, o tamanho e as páginas do PDF vêm da montagem (media() em
+         scripts/build_site.py), não são escritos aqui. -->
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="container hero-inner">
-          <p class="pill">{{ICON_FILE_CHECK}}<span>Evidentia Plus · guia e tutoriais</span></p>
+          <p class="pill">{{ICON_FILE_CHECK}}<span>Plus, Pro e Lab · guias e tutoriais</span></p>
           <h1 id="hero-title">Guias e <span class="accent">vídeos.</span></h1>
-          <p class="hero-lead">O guia do usuário do Evidentia Plus em PDF e vídeos curtos, com legendas e transcrição, que mostram o uso passo a passo. Tudo neste site, para ler ou baixar.</p>
+          <p class="hero-lead">Os guias do Evidentia Plus, Pro e Lab em PDF e vídeos curtos de cada versão, com legendas e transcrição, que mostram o uso passo a passo. Tudo neste site, para ler ou baixar. Os guias do Pro e do Lab são versões de teste.</p>
+          <nav class="actions actions-center" aria-label="Ir para uma versão">
+            <a class="btn btn-outline" href="#plus">Plus</a>
+            <a class="btn btn-outline" href="#pro">Pro</a>
+            <a class="btn btn-outline" href="#lab">Lab</a>
+          </nav>
         </div>
       </section>
 
-      <section id="guia" class="section section-alt" aria-labelledby="guia-title">
+      <section id="plus" class="section section-alt" aria-labelledby="plus-title">
         <div class="container">
           <div class="section-head">
-            <p class="tag">Guia em PDF</p>
-            <h2 id="guia-title">O Evidentia Plus, <span class="accent">do primeiro acesso à exportação.</span></h2>
+            <p class="tag">Evidentia Plus</p>
+            <h2 id="plus-title">Guia em PDF <span class="accent">e {{N_VIDEOS_PLUS}} vídeos.</span></h2>
+            <p>Do primeiro acesso à exportação: projetos, dispêndios, evidências, importação, busca, propostas e FORMP&amp;D.</p>
           </div>
           <div class="split guides">
             <article class="card feature-card">
               <span class="icon-box">{{ICON_DOWNLOAD}}</span>
               <h3>Guia do usuário do Evidentia Plus</h3>
               <p class="video-meta">{{GUIDE_META}}</p>
-              <p>O que ele cobre:</p>
-              <ul class="dots guide-chapters">
-                <li>como usar o guia e os conceitos em linguagem simples (ano-base, projeto, dispêndio, evidência, proposta);</li>
-                <li>primeiro acesso e como conhecer a tela; o painel e as pendências;</li>
-                <li>projetos e a análise preliminar; dispêndios e importação de arquivos (CSV e NF-e);</li>
-                <li>evidências com versões e SHA-256; busca; propostas; exportar;</li>
-                <li>roteiros por papel (empresa, consultoria, especialista, administrador);</li>
-                <li>segurança e privacidade; perguntas frequentes; solução de problemas; glossário e consulta rápida.</li>
-              </ul>
-              <p>As figuras do guia mostram dados ILUSTRATIVOS.</p>
+              <p>Cobre as telas, os campos do FORMP&amp;D com os limites de caracteres, a importação de arquivos, os papéis, a segurança e a solução de problemas. As figuras mostram dados ILUSTRATIVOS.</p>
               <div class="actions">
                 <a class="btn btn-primary" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+                <a class="btn btn-outline" href="{{ROOT}}guias/plus/#guia">Ver o conteúdo</a>
               </div>
             </article>
             <article class="card feature-card">
-              <span class="icon-box">{{ICON_CHAT}}</span>
-              <h3>Guia do Evidentia Pro</h3>
-              <p>O guia do Pro está em preparação e será publicado quando o copiloto de IA estiver configurado e revisado. Até lá, o guia do Plus vale para o Pro em tudo o que não é o copiloto: o Pro tem todas as funções do Plus.</p>
+              <span class="icon-box">{{ICON_LAYERS}}</span>
+              <h3>Vídeos do Plus</h3>
+{{VIDEO_LIST_PLUS}}
               <div class="actions">
-                <a class="btn btn-outline" href="{{ROOT}}pro/">Conhecer o Pro</a>
+                <a class="btn btn-primary" href="{{ROOT}}guias/plus/#videos">Assistir aos vídeos do Plus</a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="videos" class="section" aria-labelledby="videos-title">
+      <section id="pro" class="section" aria-labelledby="pro-title">
         <div class="container">
           <div class="section-head">
-            <p class="tag">Vídeos</p>
-            <h2 id="videos-title">O Evidentia Plus <span class="accent">em uso.</span></h2>
-            <p>Cada vídeo tem legendas em português e a transcrição completa logo abaixo. O vídeo só começa a baixar quando você clica em reproduzir.</p>
+            <p class="tag">Evidentia Pro</p>
+            <h2 id="pro-title">O copiloto, o aceite <span class="accent">e as propostas.</span></h2>
+            <p>O guia do Pro é uma versão de teste. Os {{N_VIDEOS_PRO}} vídeos abaixo já estão disponíveis; nenhum deles mostra uma resposta do copiloto.</p>
           </div>
-          {{VIDEO_FEATURED}}
-          <p class="tag videos-label">Tutoriais</p>
-          <div class="grid-3 videos-grid">
-          {{VIDEO_CARDS}}
+          <div class="split guides">
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do Evidentia Pro (versão de teste)</h3>
+              <p class="video-meta">{{GUIDE_META_PRO}}</p>
+              <p>Cobre a aba Copiloto. Versão de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas, e nenhuma resposta foi simulada. O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Pro em tudo o que não é o copiloto.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF_PRO}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+                <a class="btn btn-outline" href="{{ROOT}}guias/pro/#guia">Ver o conteúdo</a>
+                <a class="btn btn-outline" href="{{ROOT}}pro/">Conhecer o Pro</a>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_CHAT}}</span>
+              <h3>Vídeos do Pro</h3>
+{{VIDEO_LIST_PRO}}
+              <div class="actions">
+                <a class="btn btn-primary" href="{{ROOT}}guias/pro/#videos">Assistir aos vídeos do Pro</a>
+              </div>
+            </article>
           </div>
-          <p class="notice videos-note">A narração é uma voz sintetizada por computador (gerada localmente); as telas são de uma instalação ILUSTRATIVA do Evidentia Plus.</p>
+        </div>
+      </section>
+
+      <section id="lab" class="section section-alt" aria-labelledby="lab-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Evidentia Lab · em testes</p>
+            <h2 id="lab-title">As estimativas, <span class="accent">aba por aba.</span></h2>
+            <p>O Lab está em testes, sem data de lançamento, e o guia é uma versão de teste. Os {{N_VIDEOS_LAB}} vídeos abaixo mostram as sete abas com dados ilustrativos.</p>
+          </div>
+          <div class="split guides">
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do Evidentia Lab (versão de teste)</h3>
+              <p class="video-meta">{{GUIDE_META_LAB}}</p>
+              <p>Diz, aba por aba, o que cada cálculo faz e o que ele não prova. Versão de teste: o Lab segue em testes, sem data de lançamento, o guia pode mudar e a captura do revisor com modelo de IA ainda será acrescentada. O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Lab em tudo o que não são as abas de estimativa.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF_LAB}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+                <a class="btn btn-outline" href="{{ROOT}}guias/lab/#guia">Ver o conteúdo</a>
+                <a class="btn btn-outline" href="{{ROOT}}lab/">Conhecer o Lab</a>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="icon-box">{{ICON_FLASK}}</span>
+              <h3>Vídeos do Lab</h3>
+{{VIDEO_LIST_LAB}}
+              <div class="actions">
+                <a class="btn btn-primary" href="{{ROOT}}guias/lab/#videos">Assistir aos vídeos do Lab</a>
+              </div>
+            </article>
+          </div>
+          <p class="notice videos-note">A narração dos vídeos é uma voz sintetizada por computador (gerada localmente); as telas são de instalações ILUSTRATIVAS do Evidentia.</p>
         </div>
       </section>
 

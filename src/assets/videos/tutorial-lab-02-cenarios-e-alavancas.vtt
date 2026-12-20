@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.484
+Neste tutorial, você vai simular o
+benefício do ano-base e comparar as
+
+2
+00:00:04.484 --> 00:00:05.375
+alavancas.
+
+3
+00:00:06.183 --> 00:00:11.020
+A aba Lab: Cenários simula o benefício do
+ano-base milhares de vezes, pelo método de
+
+4
+00:00:11.020 --> 00:00:12.011
+Monte Carlo.
+
+5
+00:00:12.161 --> 00:00:17.071
+A cada sorteio, variam o lucro real, a
+execução de cada projeto e a glosa de cada
+
+6
+00:00:17.071 --> 00:00:17.856
+projeto.
+
+7
+00:00:18.006 --> 00:00:22.816
+O benefício de cada cenário sai do mesmo
+motor fiscal do núcleo do Evidentia.
+
+8
+00:00:22.966 --> 00:00:26.809
+É uma estimativa: não prevê o benefício
+que a empresa vai obter.
+
+9
+00:00:27.817 --> 00:00:32.391
+Os parâmetros são o número de cenários, a
+semente e as incertezas do lucro e da
+
+10
+00:00:32.391 --> 00:00:33.212
+execução.
+
+11
+00:00:33.362 --> 00:00:36.396
+A mesma semente dá sempre os mesmos
+números.
+
+12
+00:00:36.546 --> 00:00:41.727
+Os valores padrão das incertezas, 0,2 e
+0,1, são escolha de projeto, sem dado
+
+13
+00:00:41.727 --> 00:00:43.306
+histórico por trás.
+
+14
+00:00:43.456 --> 00:00:46.981
+Aqui, vamos pedir dois mil cenários e
+clicar em Simular.
+
+15
+00:00:47.783 --> 00:00:52.551
+O resultado mostra o benefício
+determinístico, sem sorteio, a média e a
+
+16
+00:00:52.551 --> 00:00:57.082
+mediana dos cenários, e a faixa do
+percentil 5 ao percentil 95.
+
+17
+00:00:57.232 --> 00:01:02.365
+Mostra também a chance de ficar abaixo de
+80 % do determinístico, e a chance de o
+
+18
+00:01:02.365 --> 00:01:04.250
+lucro limitar a exclusão.
+
+19
+00:01:04.400 --> 00:01:07.699
+Os valores desta tela são do exemplo
+ilustrativo.
+
+20
+00:01:08.717 --> 00:01:12.592
+O histograma mostra a distribuição do
+benefício nos cenários.
+
+21
+00:01:12.742 --> 00:01:17.741
+As linhas marcam p5, p50, p95 e o valor
+determinístico.
+
+22
+00:01:17.891 --> 00:01:22.413
+A distribuição pode ter muitos cenários em
+valores baixos, quando um projeto é
+
+23
+00:01:22.413 --> 00:01:23.873
+glosado por inteiro.
+
+24
+00:01:24.023 --> 00:01:27.348
+Por isso, ela nem sempre se parece com uma
+curva normal.
+
+25
+00:01:28.350 --> 00:01:32.859
+A tabela de perda esperada mostra, por
+projeto, o valor elegível, a chance de
+
+26
+00:01:32.859 --> 00:01:34.623
+glosa e a perda esperada.
+
+27
+00:01:34.773 --> 00:01:38.597
+Um projeto com parecer já registrado não
+tem risco de glosa.
+
+28
+00:01:39.617 --> 00:01:42.447
+Em Alavancas, clique em Calcular
+alavancas.
+
+29
+00:01:42.597 --> 00:01:47.283
+Cada ação é medida por uma simulação com a
+mesma semente, e o ganho esperado é a
+
+30
+00:01:47.283 --> 00:01:48.813
+diferença das médias.
+
+31
+00:01:48.963 --> 00:01:54.517
+As ações são baixar o risco de um projeto
+a 10 %, e contratar mais pesquisadores,
+
+32
+00:01:54.517 --> 00:01:56.737
+até o aumento passar de 5 %.
+
+33
+00:01:56.887 --> 00:02:01.012
+Compare o ganho com o custo da
+contratação: o Evidentia não conhece esse
+
+34
+00:02:01.012 --> 00:02:01.656
+custo.
+
+35
+00:02:02.683 --> 00:02:04.152
+Recapitulando:
+
+36
+00:02:04.302 --> 00:02:07.180
+o Monte Carlo sorteia milhares de
+cenários,
+
+37
+00:02:07.330 --> 00:02:09.835
+a mesma semente repete os números,
+
+38
+00:02:09.985 --> 00:02:13.623
+a faixa de p5 a p95 mostra a incerteza,
+
+39
+00:02:13.773 --> 00:02:17.043
+e as alavancas comparam o ganho esperado
+de cada ação.
+
+40
+00:02:17.193 --> 00:02:19.938
+No próximo tutorial: novidade e grafo.

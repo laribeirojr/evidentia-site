@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": "{{SITE_URL}}lab/#app",
+        "name": "Evidentia Lab",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "{{SITE_URL}}lab/",
+        "inLanguage": "pt-BR",
+        "description": "O Evidentia Pro com sete abas de estimativa para a Lei do Bem: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, ingestão e revisor simulado. Em testes, sem data de lançamento.",
+        "softwareHelp": {"@type": "CreativeWork", "name": "Vídeos do Evidentia Lab", "url": "{{SITE_URL}}guias/lab/"}
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_FLASK}}<span>Evidentia Lab · o Pro com a ciência por trás</span></p>
+          <h1 id="hero-title">Estimativas para a Lei do Bem, <span class="accent">com a conta à vista.</span></h1>
+          <p class="hero-lead">O Evidentia Lab tem tudo do <a href="{{ROOT}}pro/">Evidentia Pro</a> e acrescenta sete abas que estimam o risco de glosa, o benefício fiscal, a novidade e a maturidade dos projetos. Cada aba mostra como calculou e avisa que é uma estimativa para a equipe, e não um parecer do MCTI.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+            <a class="btn btn-outline" href="{{ROOT}}pro/">{{ICON_LAYERS}}Conhecer o Pro</a>
+          </div>
+          <ul class="hero-stats">
+            <li><p class="stat">{{ICON_GAUGE}}<strong>Sete abas</strong></p><p>risco, cenários, novidade, grafo, TRL/MRL, ingestão e revisor</p></li>
+            <li><p class="stat">{{ICON_SERVER}}<strong>No servidor</strong></p><p>os cálculos rodam no servidor da instalação, sem enviar texto para fora</p></li>
+            <li><p class="stat">{{ICON_CHECK_CIRCLE}}<strong>Uma pessoa decide</strong></p><p>a ingestão só sugere: cada item é aceito por uma pessoa</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="situacao" class="section" aria-labelledby="situacao-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Situação</p>
+            <h2 id="situacao-title">O Lab ainda está em testes, <span class="accent">sem data de lançamento.</span></h2>
+            <p>As sete abas mostradas nesta página funcionam na versão atual, com dados ilustrativos, e estão em teste pela equipe do laboratório. A data de disponibilidade e as condições de contratação ainda não foram definidas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="risco" class="section section-alt" aria-labelledby="risco-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Risco de glosa e cenários</p>
+            <h2 id="risco-title">Onde corrigir primeiro, <span class="accent">e quanto está em jogo.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>Risco por projeto</strong> a partir de dez fatores explicáveis, como texto curto, falta de comprovante ou de caderno assinado. Cada fator mostra a sua contribuição.</li>
+              <li><strong>Calibração</strong> com os casos da própria empresa, feita em processo separado, com limites de tempo e de CPU. A acurácia mostrada é a da amostra de treino.</li>
+              <li><strong>Cenários fiscais:</strong> milhares de sorteios do lucro, da execução e da glosa, com a mesma semente para repetir o resultado, e a lista de ações que mais mudam o número.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-risco.webp" data-full="{{AROOT}}assets/telas/lab-risco.webp"
+                 data-caption="Risco de glosa por projeto, com o valor em jogo (empresa ILUSTRATIVA, dados ilustrativos)." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-risco.webp" width="{{IW_LAB_RISCO}}" height="{{IH_LAB_RISCO}}" loading="lazy"
+                     decoding="async" alt="Tabela de risco de glosa de dois projetos ilustrativos, com risco de 87 % e de 31 %, nível, valor elegível e valor em jogo." />
+              </a>
+            </div>
+            <figcaption>O risco de cada projeto e o valor em jogo. Os números são de uma empresa ilustrativa.</figcaption>
+          </figure>
+        </div>
+        <div class="container split split-reverse">
+          <div class="split-copy">
+            <h3>Cenários: uma faixa, e não um número só</h3>
+            <p>A tela mostra o benefício sem sorteio, a média, a mediana e a faixa de 5 % a 95 %, e a chance de ficar abaixo de 80 % do valor sem sorteio. Os desvios usados nos sorteios são escolhas do projeto e podem ser mudados na própria tela.</p>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-cenarios.webp" data-full="{{AROOT}}assets/telas/lab-cenarios.webp"
+                 data-caption="Cenários fiscais de 5 000 sorteios, com histograma do benefício (dados ilustrativos)." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-cenarios.webp" width="{{IW_LAB_CENARIOS}}" height="{{IH_LAB_CENARIOS}}" loading="lazy"
+                     decoding="async" alt="Indicadores do benefício fiscal e histograma da distribuição dos cenários, com marcas da mediana e do valor sem sorteio." />
+              </a>
+            </div>
+            <figcaption>Cenários de uma empresa ilustrativa: a distribuição tem um bloco em zero porque, em muitos sorteios, os projetos são glosados.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="novidade" class="section" aria-labelledby="novidade-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Novidade e grafo</p>
+            <h2 id="novidade-title">Compare com o que a empresa importou, <span class="accent">e veja as ligações.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>Novidade frente ao estado da técnica:</strong> o texto de cada projeto é comparado, no servidor, com patentes e artigos que a empresa importa de arquivos CSV, RIS ou BibTeX, e com os outros projetos.</li>
+              <li><strong>Grafo de conhecimento</strong> de projetos, pessoas, tecnologias e fornecedores, com observações para conferir, como uma pessoa em vários projetos.</li>
+              <li><strong>Sem busca externa:</strong> o Lab não consulta bases de patentes. Ele lê só o que a equipe importa, e o índice não substitui a busca de anterioridade.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-novidade.webp" data-full="{{AROOT}}assets/telas/lab-novidade.webp"
+                 data-caption="Novidade de um projeto ilustrativo frente a documentos de exemplo." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-novidade.webp" width="{{IW_LAB_NOVIDADE}}" height="{{IH_LAB_NOVIDADE}}" loading="lazy"
+                     decoding="async" alt="Índice de novidade de um projeto ilustrativo e a tabela dos documentos mais parecidos, com similaridade e termos em comum." />
+              </a>
+            </div>
+            <figcaption>O índice de novidade e os documentos mais parecidos, todos ilustrativos.</figcaption>
+          </figure>
+        </div>
+        <div class="container split split-reverse">
+          <div class="split-copy">
+            <h3>O grafo aponta padrões para conferir</h3>
+            <p>As ligações vêm do cadastro: palavras-chave, alocações e dispêndios. A posição no desenho não tem significado, vale quem está ligado a quem.</p>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-grafo.webp" data-full="{{AROOT}}assets/telas/lab-grafo.webp"
+                 data-caption="Grafo de conhecimento de uma empresa ilustrativa." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-grafo.webp" width="{{IW_LAB_GRAFO}}" height="{{IH_LAB_GRAFO}}" loading="lazy"
+                     decoding="async" alt="Grafo de projetos, pessoas, tecnologias, fornecedores e documentos do estado da técnica de uma empresa ilustrativa." />
+              </a>
+            </div>
+            <figcaption>O grafo de uma empresa ilustrativa, com a legenda por tipo de nó.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="maturidade" class="section section-alt" aria-labelledby="maturidade-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">TRL/MRL, ingestão e revisor</p>
+            <h2 id="maturidade-title">Maturidade, rastros de trabalho <span class="accent">e um revisor para a equipe.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>TRL de 1 a 9 e MRL de 1 a 10</strong> no início e no fim do ano-base, por lista de verificação, com avisos de inconsistência, como falta de avanço no ano.</li>
+              <li><strong>Ingestão automática:</strong> tickets, apontamentos de horas, notas fiscais e mensagens de commit coladas viram uma caixa de entrada com sugestão de P&amp;D ou rotina. Nada entra sem que uma pessoa revise e aceite.</li>
+              <li><strong>Revisor simulado:</strong> lista fragilidades, perguntas prováveis e dispêndios que o avaliador provavelmente questionaria. O modo local usa regras fixas, sem IA, e não envia nada para fora do servidor. O modo com modelo usa o consentimento e a cota do Pro.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-trl.webp" data-full="{{AROOT}}assets/telas/lab-trl.webp"
+                 data-caption="Maturidade tecnológica e de manufatura de projetos ilustrativos." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-trl.webp" width="{{IW_LAB_TRL}}" height="{{IH_LAB_TRL}}" loading="lazy"
+                     decoding="async" alt="Quadro de TRL e MRL no início e no fim do ano de dois projetos ilustrativos, com o avanço de cada um." />
+              </a>
+            </div>
+            <figcaption>O quadro de TRL e MRL de projetos ilustrativos.</figcaption>
+          </figure>
+        </div>
+        <div class="container split split-reverse">
+          <div class="split-copy">
+            <h3>O parecer simulado, em modo local</h3>
+            <p>O resultado provável sai do risco estimado e traz pontos fortes, pontos fracos, dispêndios questionáveis e o que fazer antes do envio. É uma lista de revisão para a equipe, e não uma previsão.</p>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/lab-revisor.webp" data-full="{{AROOT}}assets/telas/lab-revisor.webp"
+                 data-caption="Parecer simulado em modo local de um projeto ilustrativo." data-gallery="lab">
+                <img src="{{AROOT}}assets/telas/lab-revisor.webp" width="{{IW_LAB_REVISOR}}" height="{{IH_LAB_REVISOR}}" loading="lazy"
+                     decoding="async" alt="Parecer simulado de um projeto ilustrativo com resultado provável, pontos fortes, dispêndios questionáveis e recomendações." />
+              </a>
+            </div>
+            <figcaption>O parecer local de um projeto ilustrativo.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="limites" class="section" aria-labelledby="limites-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Honestidade</p>
+            <h2 id="limites-title">O que o Lab sabe, <span class="accent">e o que ele não prova.</span></h2>
+            <p>Os pesos de risco, os desvios dos cenários, as faixas de TRL por natureza e as listas de palavras da ingestão são escolhas de quem programou. Nenhuma delas foi comparada com pareceres reais do MCTI. O <a href="{{GUIDE_HREF_LAB}}">guia do Evidentia Lab</a> (PDF, versão de teste) diz aba por aba o que tem base e o que não tem, e pode mudar; veja também os <a href="{{ROOT}}guias/lab/">vídeos do Lab</a>.</p>
+          </div>
+          <div class="grid-4 benefits">
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_FLASK}}</div>
+              <h3>Estimativa</h3>
+              <p>Toda aba avisa que o resultado apoia a equipe: não é parecer do MCTI nem prevê a decisão dele.</p>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_CHECK_CIRCLE}}</div>
+              <h3>Revisão</h3>
+              <p>A ingestão só sugere. Uma pessoa revisa e aceita cada item antes de ele virar dado.</p>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_LOCK}}</div>
+              <h3>Privacidade</h3>
+              <p>Os cálculos rodam no servidor da instalação. O revisor com modelo segue o consentimento e a cota do Pro, e números no formato de CPF são removidos do texto.</p>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_GAUGE}}</div>
+              <h3>Limites</h3>
+              <p>Tempo e tamanho de cada cálculo têm teto no servidor, para que um pedido grande não trave os colegas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guia-e-videos" class="section section-alt" aria-labelledby="guia-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Guia e vídeos</p>
+            <h2 id="guia-title">Guia em PDF <span class="accent">e vídeos.</span></h2>
+            <p>O guia do Lab ({{GUIDE_META_LAB}}) explica cada aba. Versão de teste: o Lab está em testes, sem data de lançamento, e o guia pode mudar. Os {{N_VIDEOS_LAB}} vídeos do Lab mostram cada aba com dados ilustrativos, com legendas e transcrição. O revisor aparece no modo local, com regras fixas e sem IA: o modo com modelo de IA não foi gravado. O Lab segue em testes, sem data de lançamento.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="{{GUIDE_HREF_LAB}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+              <a class="btn btn-outline" href="{{ROOT}}guias/lab/#videos">Assistir aos vídeos</a>
+            </div>
+          </div>
+          <div class="card feature-card">
+            <h3>Vídeos do Lab</h3>
+{{VIDEO_LIST_LAB}}
+          </div>
+        </div>
+      </section>
+
+{{> versoes}}
+
+      <section class="section final" aria-labelledby="final-title">
+        <div class="container">
+          <div class="path-box cta-box">
+            <h2 id="final-title">Quer acompanhar <span class="accent">o Evidentia Lab?</span></h2>
+            <p>O Plus organiza e audita os dados da Lei do Bem. O Pro acrescenta o copiloto de IA. O Lab, ainda em testes, acrescenta as estimativas desta página.</p>
+            <div class="actions actions-center">
+              <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+              <a class="btn btn-outline" href="{{ROOT}}pro/">{{ICON_LAYERS}}Conhecer o Pro</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

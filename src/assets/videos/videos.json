@@ -4,6 +4,7 @@
     "titulo": "Evidentia em 60 segundos",
     "descricao": "Um minuto sobre o Evidentia Plus: projetos, dispêndios e evidências de PD&I da Lei do Bem num só lugar, com SHA-256, trilha de auditoria e exportação em seis formatos.",
     "tipo": "propaganda",
+    "plano": "plus",
     "duracao_s": 67.5,
     "tamanho_bytes": 3052182,
     "arquivos": {
@@ -18,8 +19,9 @@
     "titulo": "Primeiros passos no Evidentia Plus",
     "descricao": "Como entrar, escolher a empresa e o ano-base, ler o painel e sair.",
     "tipo": "tutorial",
-    "duracao_s": 124.2,
-    "tamanho_bytes": 5070893,
+    "plano": "plus",
+    "duracao_s": 127.0,
+    "tamanho_bytes": 5306857,
     "arquivos": {
       "mp4": "tutorial-01-primeiros-passos.mp4",
       "vtt": "tutorial-01-primeiros-passos.vtt",
@@ -32,8 +34,9 @@
     "titulo": "Cadastrar projetos e dispêndios",
     "descricao": "Como cadastrar um projeto, pedir a análise preliminar, decidir a proposta e lançar um dispêndio.",
     "tipo": "tutorial",
-    "duracao_s": 129.6,
-    "tamanho_bytes": 5504643,
+    "plano": "plus",
+    "duracao_s": 135.3,
+    "tamanho_bytes": 6587617,
     "arquivos": {
       "mp4": "tutorial-02-projetos-e-dispendios.mp4",
       "vtt": "tutorial-02-projetos-e-dispendios.vtt",
@@ -46,6 +49,7 @@
     "titulo": "Evidências e integridade com SHA-256",
     "descricao": "Como enviar uma evidência, guardar uma nova versão, baixar e conferir a integridade dos arquivos.",
     "tipo": "tutorial",
+    "plano": "plus",
     "duracao_s": 102.0,
     "tamanho_bytes": 4224630,
     "arquivos": {
@@ -60,6 +64,7 @@
     "titulo": "Importar planilhas CSV e notas fiscais",
     "descricao": "Como importar dispêndios de uma planilha CSV e onde entram pessoas, alocações e notas fiscais em XML.",
     "tipo": "tutorial",
+    "plano": "plus",
     "duracao_s": 126.0,
     "tamanho_bytes": 5279711,
     "arquivos": {
@@ -74,6 +79,7 @@
     "titulo": "Buscar nos dados da empresa",
     "descricao": "Como encontrar projetos, textos do FORMP&D, evidências, dispêndios e eventos da agenda pela busca.",
     "tipo": "tutorial",
+    "plano": "plus",
     "duracao_s": 106.4,
     "tamanho_bytes": 3656119,
     "arquivos": {
@@ -88,6 +94,7 @@
     "titulo": "Exportar relatórios em seis formatos",
     "descricao": "Como gerar os arquivos do ano-base em CSV, JSON, XLSX, DOCX, PDF ou PPTX, e o que traz o relatório em PDF.",
     "tipo": "tutorial",
+    "plano": "plus",
     "duracao_s": 95.7,
     "tamanho_bytes": 4818332,
     "arquivos": {
@@ -95,6 +102,186 @@
       "vtt": "tutorial-06-exportar-relatorios.vtt",
       "jpg": "tutorial-06-exportar-relatorios.jpg",
       "md": "tutorial-06-exportar-relatorios.md"
+    }
+  },
+  {
+    "slug": "tutorial-07-formpd-do-ano-e-relatorio",
+    "titulo": "FORMP&D do ano e relatório de preenchimento",
+    "descricao": "Como preencher as seções da empresa no ano-base, na ordem do FORMP&D, e como ler o relatório que mostra o que ainda falta.",
+    "tipo": "tutorial",
+    "plano": "plus",
+    "duracao_s": 127.4,
+    "tamanho_bytes": 10429613,
+    "arquivos": {
+      "mp4": "tutorial-07-formpd-do-ano-e-relatorio.mp4",
+      "vtt": "tutorial-07-formpd-do-ano-e-relatorio.vtt",
+      "jpg": "tutorial-07-formpd-do-ano-e-relatorio.jpg",
+      "md": "tutorial-07-formpd-do-ano-e-relatorio.md"
+    }
+  },
+  {
+    "slug": "tutorial-08-subsecoes-do-projeto-e-csv",
+    "titulo": "Subseções do projeto e importação por CSV",
+    "descricao": "Como preencher as subseções de cada projeto no FORMP&D e como incluir registros por planilha CSV, no modelo do Evidentia.",
+    "tipo": "tutorial",
+    "plano": "plus",
+    "duracao_s": 139.2,
+    "tamanho_bytes": 8566240,
+    "arquivos": {
+      "mp4": "tutorial-08-subsecoes-do-projeto-e-csv.mp4",
+      "vtt": "tutorial-08-subsecoes-do-projeto-e-csv.vtt",
+      "jpg": "tutorial-08-subsecoes-do-projeto-e-csv.jpg",
+      "md": "tutorial-08-subsecoes-do-projeto-e-csv.md"
+    }
+  },
+  {
+    "slug": "propaganda-evidentia-pro-em-60-segundos",
+    "titulo": "Evidentia Pro em 60 segundos",
+    "descricao": "Um minuto sobre o Evidentia Pro: o copiloto de PD&I que organiza informações e redige rascunhos, com consentimento da empresa, cota mensal e decisão do especialista. Este vídeo não mostra respostas do copiloto.",
+    "tipo": "propaganda",
+    "plano": "pro",
+    "duracao_s": 48.8,
+    "tamanho_bytes": 1924927,
+    "arquivos": {
+      "mp4": "propaganda-evidentia-pro-em-60-segundos.mp4",
+      "vtt": "propaganda-evidentia-pro-em-60-segundos.vtt",
+      "jpg": "propaganda-evidentia-pro-em-60-segundos.jpg",
+      "md": "propaganda-evidentia-pro-em-60-segundos.md"
+    }
+  },
+  {
+    "slug": "tutorial-pro-01-ativar-o-copiloto",
+    "titulo": "Ativar o copiloto do Evidentia Pro",
+    "descricao": "Como a empresa consente com o uso do copiloto, onde ficam a cota mensal e o uso, e o que aparece na aba depois do consentimento. Este vídeo não faz perguntas nem mostra respostas do copiloto.",
+    "tipo": "tutorial",
+    "plano": "pro",
+    "duracao_s": 139.0,
+    "tamanho_bytes": 4541864,
+    "arquivos": {
+      "mp4": "tutorial-pro-01-ativar-o-copiloto.mp4",
+      "vtt": "tutorial-pro-01-ativar-o-copiloto.vtt",
+      "jpg": "tutorial-pro-01-ativar-o-copiloto.jpg",
+      "md": "tutorial-pro-01-ativar-o-copiloto.md"
+    }
+  },
+  {
+    "slug": "tutorial-pro-02-propostas-aceitar-ou-rejeitar",
+    "titulo": "Propostas: aceitar ou rejeitar",
+    "descricao": "Onde ficam as propostas de texto e de decisão, e como o especialista aceita ou rejeita cada uma. As propostas mostradas vêm da análise preliminar; este vídeo não mostra propostas do copiloto.",
+    "tipo": "tutorial",
+    "plano": "pro",
+    "duracao_s": 91.3,
+    "tamanho_bytes": 3586841,
+    "arquivos": {
+      "mp4": "tutorial-pro-02-propostas-aceitar-ou-rejeitar.mp4",
+      "vtt": "tutorial-pro-02-propostas-aceitar-ou-rejeitar.vtt",
+      "jpg": "tutorial-pro-02-propostas-aceitar-ou-rejeitar.jpg",
+      "md": "tutorial-pro-02-propostas-aceitar-ou-rejeitar.md"
+    }
+  },
+  {
+    "slug": "propaganda-evidentia-lab-em-60-segundos",
+    "titulo": "Evidentia Lab em 60 segundos",
+    "descricao": "Um minuto sobre o Evidentia Lab, a ciência por trás dos números: risco de glosa, cenários de Monte Carlo, novidade, grafo, TRL e MRL, ingestão e revisor simulado. Tudo são estimativas, e não pareceres do MCTI.",
+    "tipo": "propaganda",
+    "plano": "lab",
+    "duracao_s": 60.0,
+    "tamanho_bytes": 5810824,
+    "arquivos": {
+      "mp4": "propaganda-evidentia-lab-em-60-segundos.mp4",
+      "vtt": "propaganda-evidentia-lab-em-60-segundos.vtt",
+      "jpg": "propaganda-evidentia-lab-em-60-segundos.jpg",
+      "md": "propaganda-evidentia-lab-em-60-segundos.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-01-risco-de-glosa-e-calibracao",
+    "titulo": "Risco de glosa e calibração",
+    "descricao": "Como ler o risco de glosa de cada projeto, os fatores que pesam nele e como calibrar o modelo com uma base de casos. Estimativa para apoiar a equipe, e não parecer do MCTI.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 146.3,
+    "tamanho_bytes": 7498440,
+    "arquivos": {
+      "mp4": "tutorial-lab-01-risco-de-glosa-e-calibracao.mp4",
+      "vtt": "tutorial-lab-01-risco-de-glosa-e-calibracao.vtt",
+      "jpg": "tutorial-lab-01-risco-de-glosa-e-calibracao.jpg",
+      "md": "tutorial-lab-01-risco-de-glosa-e-calibracao.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-02-cenarios-e-alavancas",
+    "titulo": "Cenários de Monte Carlo e alavancas",
+    "descricao": "Como simular o benefício do ano-base milhares de vezes, ler a faixa de resultados e comparar as alavancas que mais mudam o ganho esperado. Estimativa, e não previsão do benefício.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 140.4,
+    "tamanho_bytes": 5754829,
+    "arquivos": {
+      "mp4": "tutorial-lab-02-cenarios-e-alavancas.mp4",
+      "vtt": "tutorial-lab-02-cenarios-e-alavancas.vtt",
+      "jpg": "tutorial-lab-02-cenarios-e-alavancas.jpg",
+      "md": "tutorial-lab-02-cenarios-e-alavancas.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-03-novidade-e-grafo",
+    "titulo": "Novidade e grafo de conhecimento",
+    "descricao": "Como o Lab compara o texto de cada projeto com o estado da técnica importado, e como ler o grafo de conhecimento da empresa. Índices de similaridade de texto, e não parecer de patenteabilidade.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 144.6,
+    "tamanho_bytes": 8186878,
+    "arquivos": {
+      "mp4": "tutorial-lab-03-novidade-e-grafo.mp4",
+      "vtt": "tutorial-lab-03-novidade-e-grafo.vtt",
+      "jpg": "tutorial-lab-03-novidade-e-grafo.jpg",
+      "md": "tutorial-lab-03-novidade-e-grafo.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-04-trl-e-mrl",
+    "titulo": "Maturidade tecnológica: TRL e MRL",
+    "descricao": "Como avaliar o nível de maturidade tecnológica (TRL, de 1 a 9) e de manufatura (MRL, de 1 a 10) de cada projeto no início e no fim do ano-base, por uma lista de verificação.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 107.1,
+    "tamanho_bytes": 5628809,
+    "arquivos": {
+      "mp4": "tutorial-lab-04-trl-e-mrl.mp4",
+      "vtt": "tutorial-lab-04-trl-e-mrl.vtt",
+      "jpg": "tutorial-lab-04-trl-e-mrl.jpg",
+      "md": "tutorial-lab-04-trl-e-mrl.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-05-ingestao-nfe-apontamentos-classificacao",
+    "titulo": "Ingestão: tickets, horas, NF-e e classificação",
+    "descricao": "Como o Lab lê tickets, apontamentos de horas e notas fiscais eletrônicas para uma caixa de entrada, sugere P&D ou rotina com o motivo, e como uma pessoa revisa e aceita cada item.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 122.3,
+    "tamanho_bytes": 5893281,
+    "arquivos": {
+      "mp4": "tutorial-lab-05-ingestao-nfe-apontamentos-classificacao.mp4",
+      "vtt": "tutorial-lab-05-ingestao-nfe-apontamentos-classificacao.vtt",
+      "jpg": "tutorial-lab-05-ingestao-nfe-apontamentos-classificacao.jpg",
+      "md": "tutorial-lab-05-ingestao-nfe-apontamentos-classificacao.md"
+    }
+  },
+  {
+    "slug": "tutorial-lab-06-revisor-simulado",
+    "titulo": "Revisor simulado (modo local)",
+    "descricao": "Como pedir o parecer simulado de um projeto no modo local, que usa regras fixas, e como ler as fragilidades, as diligências prováveis e o que fazer antes do envio. Este vídeo não usa modelo de IA.",
+    "tipo": "tutorial",
+    "plano": "lab",
+    "duracao_s": 126.6,
+    "tamanho_bytes": 6659015,
+    "arquivos": {
+      "mp4": "tutorial-lab-06-revisor-simulado.mp4",
+      "vtt": "tutorial-lab-06-revisor-simulado.vtt",
+      "jpg": "tutorial-lab-06-revisor-simulado.jpg",
+      "md": "tutorial-lab-06-revisor-simulado.md"
     }
   }
 ]

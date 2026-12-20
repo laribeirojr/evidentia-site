@@ -1814,3 +1814,38 @@ body.lightbox-open {
     padding-top: 2rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Índice dos vídeos (guias/) e páginas de guia por versão (guias/<plano>/)
+   -------------------------------------------------------------------------- */
+.video-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.video-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  justify-content: space-between;
+}
+
+.video-list a {
+  color: var(--accent);
+}
+
+.guide-one {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.guide-one .actions {
+  margin-top: 1.5rem;
+}
+
+.split-copy > .actions {
+  margin-top: 1.25rem;
+}

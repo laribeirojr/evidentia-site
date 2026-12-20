@@ -10,16 +10,20 @@ Origem: o gerador do site anterior (``laribeirojr/evidentia-site`` @ 4bc1f4b, ``
 guia do programa de desktop (Markdown, PDF e telas), que não descreve mais o produto (ADR da Fase 4 em
 ``.dev-senior/state.json``, decisões de 13/12/2026).
 
-A página ``guias/`` publica o guia do usuário do Evidentia Plus (``src/assets/guias/*.pdf``; páginas e tamanho lidos
-do arquivo na montagem) e os vídeos narrados de ``src/assets/videos/`` (cartões gerados de ``videos.json``, com a
-transcrição de cada ``.md``; pôsteres reduzidos de ``scripts/make_posters.py``). O guia do Evidentia Pro ainda não é
-publicado.
+A página ``guias/`` é o índice: os guias em PDF do Evidentia Plus, Pro e Lab (``src/assets/guias/*.pdf``; páginas e
+tamanho lidos do arquivo na montagem) e a lista dos vídeos de ``src/assets/videos/`` agrupados pelo campo ``plano`` de ``videos.json``
+(sem players). Os players ficam em ``guias/plus/``, ``guias/pro/`` e ``guias/lab/`` (cartões gerados de ``videos.json``,
+com a transcrição de cada ``.md``; pôsteres reduzidos de ``scripts/make_posters.py``): uma página por produto, porque
+os pôsteres dos 19 vídeos juntos estouravam o orçamento de 450 kB de uma página só. Os PDFs do Pro e do Lab são
+versões de teste (as telas com a resposta do modelo de IA ainda serão capturadas no servidor); as fontes e a geração
+ficam em ``site/guias/`` (``build_guias.py``), e ``PDFS_ACEITOS`` fixa nome e SHA-256 dos três PDFs publicados.
 
 A montagem falha com: link local quebrado (inclui ``poster``, ``<source>`` e ``<track>``), imagem ausente, imagem sem
 ``alt`` ou com ``width``/``height`` diferentes do arquivo, JSON-LD inválido, recurso de terceiros (script, folha de
 estilo, imagem, vídeo, legenda), página acima do orçamento de tamanho (os pôsteres contam; a 404 também é conferida,
-numa cópia com caminhos relativos), vídeo de ``videos.json`` sem ``.mp4``/``.vtt``/``.jpg``/``.md``, ``.mp4`` acima de
-25 MB, ``.vtt`` que não começa por ``WEBVTT``, ``videos.json`` e a pasta divergentes, guia do Pro em ``_site/``, ou
+numa cópia com caminhos relativos), vídeo de ``videos.json`` sem ``plano``, ``.mp4``/``.vtt``/``.jpg``/``.md``, ``.mp4`` acima de
+25 MB, ``.vtt`` que não começa por ``WEBVTT`` ou sem nenhuma fala, ``videos.json`` e a pasta divergentes, PDF em ``_site/`` que
+não seja um dos três aceitos (por nome e SHA-256), ou
 trecho da lista de confidencialidade (``site/scripts/banned.txt``, uma expressão regular por linha, fora do git; sem
 ele a conferência é pulada e o resumo diz isso). Os testes em ``tests/site/`` rodam esta montagem e conferem a página
 num Chrome real.
@@ -38,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import html
 import json
 import os
@@ -67,26 +72,54 @@ PHONE = re.sub(r"\D", "", CONFIG["evidentia"].get("contact_phone", ""))  # só d
 #: campo sem dado real (versão piloto): selo visível para os colegas; a montagem conta e lista os que sobram
 XXX = '<span class="xxx">XXX</span>'
 
-#: modelo → (destino, título, descrição). O destino define a rota: ``plus/index.html`` é servido em ``/plus/``.
-PAGES = {
-    "index.html": ("index.html",
-                   "Evidentia: dados da Lei do Bem organizados, auditados e prontos para entregar",
-                   "Evidentia Plus e Evidentia Pro: coleta, evidências, trilha de auditoria e exportação dos dados "
-                   "da Lei do Bem, na web, para empresas e consultorias. Evidentia Lab em breve."),
-    "plus.html": ("plus/index.html",
-                  "Evidentia Plus: gestão dos dados da Lei do Bem na web",
-                  "Projetos, dispêndios, evidências com versões e SHA-256, importação de planilhas e NF-e, trilha "
-                  "de auditoria e exportação em seis formatos, com cada empresa isolada no banco de dados."),
-    "pro.html": ("pro/index.html",
-                 "Evidentia Pro: o Evidentia Plus com copiloto de IA",
-                 "Tudo do Evidentia Plus e um copiloto de IA que responde sobre o ano-base e rascunha os textos do "
-                 "FORMP&D como propostas, com aceite da empresa e cota mensal de uso."),
-    "guias.html": ("guias/index.html",
-                   "Guias e vídeos do Evidentia Plus",
-                   "O guia do usuário do Evidentia Plus em PDF e vídeos narrados com legendas e transcrição: primeiros "
-                   "passos, projetos e dispêndios, evidências, importação, busca e exportação."),
-}
+#: (modelo, destino, título, descrição, valores próprios da página). O destino define a rota: ``plus/index.html`` é
+#: servido em ``/plus/``. Os três ``guias/<plano>/`` usam o mesmo modelo (``guias-produto.html``) e existem por causa do
+#: orçamento de tamanho: os pôsteres dos 19 vídeos juntos estouravam os 450 kB de uma página só, então a página
+#: ``guias/`` é o índice (guias e lista dos vídeos, sem players) e cada produto tem a sua página com os players.
+PAGES = [
+    ("index.html", "index.html",
+     "Evidentia: dados da Lei do Bem organizados, auditados e prontos para entregar",
+     "Evidentia Plus e Evidentia Pro: coleta, evidências, trilha de auditoria e exportação dos dados "
+     "da Lei do Bem, na web, para empresas e consultorias. Evidentia Lab em testes, sem data.", {}),
+    ("plus.html", "plus/index.html",
+     "Evidentia Plus: gestão dos dados da Lei do Bem na web",
+     "Projetos, dispêndios, evidências com versões e SHA-256, importação de planilhas e NF-e, trilha "
+     "de auditoria e exportação em seis formatos, com cada empresa isolada no banco de dados.", {}),
+    ("pro.html", "pro/index.html",
+     "Evidentia Pro: o Evidentia Plus com copiloto de IA",
+     "Tudo do Evidentia Plus e um copiloto de IA, feito para rodar com modelo no próprio servidor, que responde sobre o "
+     "ano-base e rascunha os textos do FORMP&D como propostas, com aceite da empresa e cota mensal.", {}),
+    ("lab.html", "lab/index.html",
+     "Evidentia Lab: o Evidentia Pro com sete abas de estimativa",
+     "O Evidentia Pro com sete abas de estimativa: risco de glosa, cenários fiscais, novidade, grafo, TRL/MRL, "
+     "ingestão e revisor simulado. Em testes, sem data de lançamento.", {}),
+    ("guias.html", "guias/index.html",
+     "Guias e vídeos do Evidentia: Plus, Pro e Lab",
+     "Os guias em PDF do Evidentia Plus, Pro e Lab e os vídeos narrados, com legendas e transcrição, agrupados por "
+     "versão. Os guias do Pro e do Lab são versões de teste.", {}),
+    ("guias-produto.html", "guias/plus/index.html",
+     "Guia e vídeos do Evidentia Plus",
+     "O guia do usuário do Evidentia Plus em PDF e os vídeos do Plus, com legendas e transcrição: primeiros passos, "
+     "projetos e dispêndios, evidências, importação, busca, exportação e FORMP&D.", {"PLANO": "plus"}),
+    ("guias-produto.html", "guias/pro/index.html",
+     "Guia e vídeos do Evidentia Pro: copiloto, consentimento e propostas",
+     "O guia do Evidentia Pro em PDF (versão de teste) e vídeos narrados, com legendas e transcrição: o consentimento "
+     "da empresa, a cota de uso e as propostas.", {"PLANO": "pro"}),
+    ("guias-produto.html", "guias/lab/index.html",
+     "Guia e vídeos do Evidentia Lab: estimativas para a Lei do Bem",
+     "O guia do Evidentia Lab em PDF (versão de teste) e vídeos narrados, com legendas e transcrição: risco de glosa, "
+     "cenários, novidade, grafo, TRL/MRL, ingestão e revisor simulado. O Lab está em testes, sem data de lançamento.",
+     {"PLANO": "lab"}),
+]
 GUIDE = SRC / "assets" / "guias" / "Evidentia-Plus-guia-do-usuario.pdf"
+#: os ÚNICOS PDFs publicados, por nome e SHA-256 (pack_publish.py repete esta tabela; tests/site confere que são iguais).
+#: Um PDF novo, ou um destes regerado (o WeasyPrint não é determinístico), só entra depois de o responsável conferir o
+#: arquivo e trocar o hash aqui e em pack_publish.py: é a trava contra publicar um PDF com o conteúdo errado.
+PDFS_ACEITOS = {
+    "Evidentia-Plus-guia-do-usuario.pdf": "accc7afdee1d7ed65322f2af3611f1404ce0af6e69b3755873fc2a97c621c8a4",
+    "Evidentia-Pro-guia-do-usuario.pdf": "bf294d30476260953ff2f023ced21b36130b97449311c12cde232ee7e1acd69e",
+    "Evidentia-Lab-guia-do-usuario.pdf": "8e3f8b1e600de2715ceb6a85accd0bd218e81b924ecc0ad5d04abdcc605d9e48",
+}
 VIDEOS = SRC / "assets" / "videos"
 MAX_MP4 = 25_000_000  # bytes: cada vídeo baixa sob demanda, mas um arquivo grande assim indica codificação errada
 
@@ -285,18 +318,130 @@ def video_card(v: dict, mp4_size: int, md: str, featured: bool) -> str:
           </article>"""
 
 
+PLANOS = ("plus", "pro", "lab")
+#: textos das três páginas ``guias/<plano>/``: nome, ícone, destaque do título, abertura, cartão do guia e nota dos vídeos
+PLANO_TEXTO = {
+    "plus": {
+        "nome": "Evidentia Plus", "icon": "layers",
+        "h1": 'Guia e vídeos do <span class="accent">Evidentia Plus.</span>',
+        "lead": "O guia do usuário do Evidentia Plus em PDF e vídeos curtos, com legendas e transcrição, que mostram o uso passo a passo, "
+                "do primeiro acesso à exportação. Tudo neste site, para ler ou baixar.",
+        "videos_h2": 'O Evidentia Plus <span class="accent">em uso.</span>',
+        "nota": "",
+        "guia": """<article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do usuário do Evidentia Plus</h3>
+              <p class="video-meta">{{GUIDE_META}}</p>
+              <p>O que ele cobre:</p>
+              <ul class="dots guide-chapters">
+                <li>como usar o guia e os conceitos em linguagem simples (ano-base, projeto, dispêndio, evidência, proposta);</li>
+                <li>primeiro acesso e como conhecer a tela; o painel e as pendências;</li>
+                <li>projetos, com os campos do FORMP&amp;D, os limites de caracteres e as subseções (cooperação, universidade e instituição de pesquisa, inventor, micro e pequena empresa, serviços, material), e a análise preliminar;</li>
+                <li>dispêndios e importação de arquivos (CSV e NF-e); as abas &ldquo;FORMP&amp;D do ano&rdquo; e &ldquo;Relatório FORMP&amp;D&rdquo;;</li>
+                <li>evidências com versões e SHA-256; busca; propostas; exportar;</li>
+                <li>roteiros por papel (empresa, consultoria, especialista, administrador);</li>
+                <li>segurança e privacidade; perguntas frequentes; solução de problemas; glossário e consulta rápida.</li>
+              </ul>
+              <p>As figuras do guia mostram dados ILUSTRATIVOS.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+              </div>
+            </article>""",
+    },
+    "pro": {
+        "nome": "Evidentia Pro", "icon": "chat",
+        "h1": 'Guia e vídeos do <span class="accent">Evidentia Pro.</span>',
+        "lead": "O guia do Pro em PDF (versão de teste) e vídeos curtos, com legendas e transcrição, sobre o que o Pro "
+                "acrescenta ao Plus: o consentimento da empresa, a cota de uso e as propostas.",
+        "videos_h2": 'O copiloto, o aceite <span class="accent">e as propostas.</span>',
+        "nota": "Nenhum destes vídeos mostra uma resposta do copiloto: a instalação usada na gravação não tem o modelo "
+                "instalado, e uma resposta simulada enganaria você sobre o que esperar.",
+        "guia": """<article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do Evidentia Pro (versão de teste)</h3>
+              <p class="video-meta">{{GUIDE_META_PRO}}</p>
+              <p>Cobre a aba Copiloto: o consentimento, a cota mensal, as perguntas, os rascunhos do FORMP&amp;D e o que chega ao modelo. As figuras mostram dados ILUSTRATIVOS.</p>
+              <p class="notice videos-note">Versão de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas. Onde elas faltam, o guia traz um quadro &ldquo;Captura a fazer no servidor&rdquo;; nenhuma resposta foi simulada.</p>
+              <p>O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Pro em tudo o que não é o copiloto: o Pro tem todas as funções do Plus.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF_PRO}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+                <a class="btn btn-outline" href="{{ROOT}}pro/">Conhecer o Pro</a>
+                <a class="btn btn-outline" href="{{ROOT}}guias/plus/">Guia do Plus</a>
+              </div>
+            </article>""",
+    },
+    "lab": {
+        "nome": "Evidentia Lab", "icon": "flask",
+        "h1": 'Guia e vídeos do <span class="accent">Evidentia Lab.</span>',
+        "lead": "O guia do Lab em PDF (versão de teste) e vídeos curtos, com legendas e transcrição, sobre as sete abas "
+                "de estimativa. O Lab está em testes, sem data de lançamento.",
+        "videos_h2": 'As estimativas, <span class="accent">aba por aba.</span>',
+        "nota": "As telas são de uma instalação ILUSTRATIVA, com dados ilustrativos. O revisor simulado aparece no modo "
+                "local, com regras fixas e sem IA; o modo com modelo de IA não foi gravado. Tudo no Lab é estimativa "
+                "para a equipe, e não parecer do MCTI.",
+        "guia": """<article class="card feature-card">
+              <span class="icon-box">{{ICON_DOWNLOAD}}</span>
+              <h3>Guia do Evidentia Lab (versão de teste)</h3>
+              <p class="video-meta">{{GUIDE_META_LAB}}</p>
+              <p>Aba por aba, o que cada cálculo faz e o que ele não prova. As figuras mostram dados ILUSTRATIVOS.</p>
+              <p class="notice videos-note">Versão de teste: o Lab está em testes, sem data de lançamento, e o guia pode mudar. A captura do revisor com modelo de IA no servidor ainda será acrescentada; nenhuma resposta foi simulada.</p>
+              <p>O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Lab em tudo o que não são as abas de estimativa: o Lab tem todas as funções do Plus e do Pro.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="{{GUIDE_HREF_LAB}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+                <a class="btn btn-outline" href="{{ROOT}}lab/">Conhecer o Lab</a>
+                <a class="btn btn-outline" href="{{ROOT}}guias/plus/">Guia do Plus</a>
+              </div>
+            </article>""",
+    },
+}
+
+
+def iso_duration(seconds: float) -> str:
+    m, s = divmod(round(seconds), 60)
+    return f"PT{m}M{s:02d}S"
+
+
+def video_list(entries: list[dict]) -> str:
+    """Lista simples (título, duração, link para o cartão na página do produto): o índice dos vídeos, sem players."""
+    items = "".join(f'<li><a href="{{{{AROOT}}}}guias/{v["plano"]}/#{v["slug"]}">{html.escape(v["titulo"])}</a> '
+                    f'<span class="video-meta">{duration(v["duracao_s"])}</span></li>\n' for v in entries)
+    return f'<ul class="video-list">\n{items}</ul>'
+
+
+def video_jsonld(plano: str, entries: list[dict]) -> str:
+    """``VideoObject`` de cada vídeo da página (sem ``uploadDate``: o projeto não registra a data de publicação e a
+    montagem não a inventa) e o ``BreadcrumbList``. Em JSON válido: a montagem confere."""
+    base = f"{SITE_URL}guias/{plano}/"
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE_URL},
+        {"@type": "ListItem", "position": 2, "name": "Guias e vídeos", "item": f"{SITE_URL}guias/"},
+        {"@type": "ListItem", "position": 3, "name": PLANO_TEXTO[plano]["nome"], "item": base}]}]
+    for v in entries:
+        graph.append({"@type": "VideoObject", "@id": f"{base}#{v['slug']}", "name": v["titulo"],
+                      "description": v["descricao"], "inLanguage": "pt-BR", "duration": iso_duration(v["duracao_s"]),
+                      "thumbnailUrl": f"{SITE_URL}assets/videos/posters/{v['slug']}.webp",
+                      "contentUrl": f"{SITE_URL}assets/videos/{v['arquivos']['mp4']}"})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+
+
 def media() -> dict[str, str]:
-    """Valores da página ``guias/``: o guia do Plus (tamanho e páginas lidos do arquivo) e os cartões dos vídeos, na
-    ordem de ``videos.json``. Confere aqui o que o navegador só descobriria tarde: arquivos faltando ou sobrando,
-    ``.mp4`` grande demais e ``.vtt`` que não é WebVTT."""
+    """Valores das páginas de guias: os três guias em PDF (tamanho e páginas lidos do arquivo), o índice de vídeos de cada
+    plano (``VIDEO_LIST_<PLANO>``, para ``guias/`` e para as páginas dos produtos) e, por plano, os cartões dos players
+    (``CARDS``), na ordem de ``videos.json`` (a propaganda é o destaque). Confere aqui o que o navegador só descobriria
+    tarde: arquivos faltando ou sobrando, ``.mp4`` grande demais, ``.vtt`` que não é WebVTT (ou sem nenhuma fala) e
+    vídeo sem ``plano``."""
     entries = json.loads((VIDEOS / "videos.json").read_text(encoding="utf-8"))
     listed = {f for v in entries for f in v["arquivos"].values()}
     present = {p.name for p in VIDEOS.iterdir() if p.is_file() and p.name != "videos.json"}  # posters/ é pasta
     check(listed == present, "videos.json e a pasta de vídeos têm os mesmos arquivos"
           + (f" — sem entrada {sorted(present - listed)}, sem arquivo {sorted(listed - present)}"
              if listed != present else ""))
-    problems, featured, cards = [], [], []
+    problems = [f"{v['slug']} com plano {v.get('plano')!r}" for v in entries if v.get("plano") not in PLANOS]
+    by_plan: dict[str, list[dict]] = {k: [] for k in PLANOS}
+    cards: dict[str, tuple[list[str], list[str]]] = {k: ([], []) for k in PLANOS}
     for v in entries:
+        if v.get("plano") not in PLANOS:
+            continue
         files = {k: v["arquivos"].get(k, "") for k in ("mp4", "vtt", "jpg", "md")}
         missing = [k for k, name in files.items() if not name or not (VIDEOS / name).is_file()]
         if missing:
@@ -305,16 +450,44 @@ def media() -> dict[str, str]:
         size = (VIDEOS / files["mp4"]).stat().st_size
         if size > MAX_MP4:
             problems.append(f"{files['mp4']} tem {mb(size)} (máximo {mb(MAX_MP4)})")
-        if not (VIDEOS / files["vtt"]).read_text(encoding="utf-8").lstrip("﻿").startswith("WEBVTT"):
+        vtt = (VIDEOS / files["vtt"]).read_text(encoding="utf-8").lstrip("\ufeff")
+        if not vtt.startswith("WEBVTT"):
             problems.append(f"{files['vtt']} não começa por WEBVTT")
+        elif "-->" not in vtt:
+            problems.append(f"{files['vtt']} não tem nenhuma fala (marca de tempo -->)")
         card = video_card(v, size, (VIDEOS / files["md"]).read_text(encoding="utf-8"), v.get("tipo") == "propaganda")
-        (featured if v.get("tipo") == "propaganda" else cards).append(card)
-    check(not problems, f"{len(entries)} vídeos: mp4 (até {mb(MAX_MP4)}), vtt (WEBVTT), jpg e md presentes"
+        by_plan[v["plano"]].append(v)
+        cards[v["plano"]][0 if v.get("tipo") == "propaganda" else 1].append(card)
+    check(not problems, f"{len(entries)} vídeos: plano, mp4 (até {mb(MAX_MP4)}), vtt (WEBVTT com falas), jpg e md presentes"
           + (f" — {problems}" if problems else ""))
-    pages = pdf_pages(GUIDE)
-    meta = " · ".join(["PDF"] + ([f"{pages} páginas"] if pages else []) + [mb(GUIDE.stat().st_size)])
-    return {"VIDEO_FEATURED": "\n".join(featured), "VIDEO_CARDS": "\n".join(cards),
-            "GUIDE_HREF": "{{AROOT}}assets/guias/" + GUIDE.name, "GUIDE_META": meta}
+    out = {"_ENTRIES": by_plan, "_CARDS": cards}
+    for k in PLANOS:  # GUIDE_HREF_<PLANO> e GUIDE_META_<PLANO> ("PDF · 26 páginas · 1,6 MB"), lidos do arquivo
+        pdf = SRC / "assets" / "guias" / f"Evidentia-{k.capitalize()}-guia-do-usuario.pdf"
+        pages = pdf_pages(pdf)
+        out[f"GUIDE_HREF_{k.upper()}"] = "{{AROOT}}assets/guias/" + pdf.name
+        out[f"GUIDE_META_{k.upper()}"] = " · ".join(["PDF"] + ([f"{pages} páginas"] if pages else []) + [mb(pdf.stat().st_size)])
+    out["GUIDE_HREF"], out["GUIDE_META"] = out["GUIDE_HREF_PLUS"], out["GUIDE_META_PLUS"]  # nomes antigos: o guia do Plus
+    for k in PLANOS:
+        out[f"VIDEO_LIST_{k.upper()}"] = video_list(by_plan[k])
+        out[f"N_VIDEOS_{k.upper()}"] = str(len(by_plan[k]))
+    return out  # type: ignore[return-value]  (_ENTRIES e _CARDS levam estruturas, não texto: só plan_values() as lê)
+
+
+def plan_values(plano: str, extra: dict) -> dict[str, object]:
+    """Valores de ``guias-produto.html`` para o plano: textos, cartão do guia e os players (``extra`` vem de media())."""
+    txt = PLANO_TEXTO[plano]
+    featured, grid = extra["_CARDS"][plano]
+    n = len(extra["_ENTRIES"][plano])
+    switch = "\n".join(
+        f'                <a class="btn {"btn-primary" if k == plano else "btn-outline"}" href="{{{{ROOT}}}}guias/{k}/"'
+        f'{" aria-current=\"page\"" if k == plano else ""}>{PLANO_TEXTO[k]["nome"].removeprefix("Evidentia ")}</a>'
+        for k in PLANOS)
+    note = f'<p class="notice videos-note">{html.escape(txt["nota"])}</p>\n          ' if txt["nota"] else ""
+    return {"PLANO_NOME": txt["nome"], "PLANO_H1": txt["h1"], "PLANO_LEAD": txt["lead"], "PLANO_PILL_ICON": f"{{{{ICON_{txt['icon'].upper()}}}}}",
+            "PLANO_GUIA": txt["guia"], "PLANO_VIDEOS_H2": txt["videos_h2"], "PLANO_NOTA": note,
+            "PLANO_SWITCH": switch, "PLANO_URL": "{{ROOT}}" + plano + "/", "N_VIDEOS": str(n),
+            "VIDEO_FEATURED": "\n".join(featured), "VIDEO_CARDS": "\n".join(grid),
+            "JSONLD": video_jsonld(plano, extra["_ENTRIES"][plano])}
 
 
 # ------------------------------------------------------------------ conferências
@@ -460,6 +633,21 @@ def confidentiality(pages: dict[str, str]) -> None:
 
 
 # ------------------------------------------------------------------ montagem
+def leaked(out: Path) -> list[str]:
+    """O que NÃO pode estar em ``out``: pasta ``_pro``/``_lab``; PDF que não seja um dos três de :data:`PDFS_ACEITOS` em
+    ``assets/guias/`` com o SHA-256 fixado; e qualquer arquivo, com qualquer nome ou extensão, que repita o conteúdo de um
+    deles em outro caminho (renomear não burla a trava). A mesma regra de ``pack_publish.py``."""
+    canon = {out / "assets" / "guias" / n: h for n, h in PDFS_ACEITOS.items()}
+    hashes = set(PDFS_ACEITOS.values())
+    bad = []
+    for p in out.rglob("*"):
+        sha = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None  # ~120 MB: uma fração de segundo
+        if (p.name in ("_pro", "_lab") or (p.suffix.lower() == ".pdf" and canon.get(p) != sha)
+                or (sha in hashes and canon.get(p) != sha)):
+            bad.append(str(p.relative_to(out)))
+    return bad
+
+
 def build() -> int:
     failures.clear()
     skipped.clear()
@@ -470,14 +658,16 @@ def build() -> int:
             continue
         (shutil.copytree if item.is_dir() else shutil.copy2)(item, OUT / item.name)
     shutil.copy2(ROOT / "LICENSE-MDraft.txt", OUT / "assets" / "LICENSE-MDraft.txt")
-    # o guia do Pro é rascunho (site/guias/_pro/, fora de src/): se um dia for copiado para cá por engano, a montagem para
-    leak = [str(p.relative_to(OUT)) for p in OUT.rglob("*") if "Pro-guia" in p.name or p.name == "_pro"
-            or (p.suffix.lower() == ".pdf" and p.name != GUIDE.name)]
-    check(not leak, "nenhum guia do Evidentia Pro em _site/" + (f" — {leak}" if leak else ""))
-    extra = media()  # uma vez só: confere os vídeos e gera os cartões (só guias.html usa)
+    # só os três PDFs de PDFS_ACEITOS (nome e SHA-256) saem; um PDF regerado e ainda não conferido para a
+    # publicação, ou qualquer outro PDF, para a montagem
+    leak = leaked(OUT)
+    check(not leak, "PDFs de _site/ são só os três guias aceitos (nome e SHA-256)"
+          + (f" — fora da regra: {leak} (guia regerado? confira o PDF e troque o hash em PDFS_ACEITOS e em pack_publish.py)" if leak else ""))
+    extra = media()  # uma vez só: confere os vídeos e gera os índices e os cartões (as páginas de guias e dos produtos usam)
     pages: dict[str, str] = {}
-    for tpl, (dst, title, desc) in PAGES.items():
-        pages[dst] = fill((SRC / tpl).read_text(encoding="utf-8"), {**values(dst, title, desc), **extra})
+    for tpl, dst, title, desc, own in PAGES:
+        vals = {**values(dst, title, desc), **extra, **(plan_values(own["PLANO"], extra) if "PLANO" in own else {})}
+        pages[dst] = fill((SRC / tpl).read_text(encoding="utf-8"), vals)
     # 404: servida em qualquer profundidade, então caminhos absolutos sob a base
     r = f"{BASE}/"
     v404 = values("404.html", "Página não encontrada · Evidentia", "Esta página não existe.")

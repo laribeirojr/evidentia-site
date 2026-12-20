@@ -2,7 +2,7 @@
 
 Como cadastrar um projeto, pedir a análise preliminar, decidir a proposta e lançar um dispêndio.
 
-Duração: 2 min 10 s. Narração com voz sintética feminina, gerada no próprio computador (Kokoro, voz pf_dora). Todos os dados mostrados são ILUSTRATIVOS.
+Duração: 2 min 15 s. Narração com voz sintética feminina, gerada no próprio computador (Kokoro, voz pf_dora). Todos os dados mostrados são ILUSTRATIVOS.
 
 Neste tutorial, você vai cadastrar um projeto, pedir a análise preliminar e lançar um dispêndio.
 
@@ -12,7 +12,7 @@ Na aba Projetos fica a lista de projetos da empresa. Cada linha mostra o código
 
 ## Um projeto novo
 
-Para cadastrar um projeto novo, use o formulário logo abaixo da lista. Comece pelo código e pelo título. Só o título é obrigatório.
+Para cadastrar um projeto novo, use o formulário logo abaixo da lista. Comece pelo código e pelo título. Só o título é obrigatório. Cada campo mostra o seu limite de caracteres, como no FORMP&D.
 
 ## Os textos do projeto
 

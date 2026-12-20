@@ -2,7 +2,7 @@
 
 Como entrar, escolher a empresa e o ano-base, ler o painel e sair.
 
-Duração: 2 min 04 s. Narração com voz sintética feminina, gerada no próprio computador (Kokoro, voz pf_dora). Todos os dados mostrados são ILUSTRATIVOS.
+Duração: 2 min 07 s. Narração com voz sintética feminina, gerada no próprio computador (Kokoro, voz pf_dora). Todos os dados mostrados são ILUSTRATIVOS.
 
 Neste tutorial, você vai entrar no Evidentia Plus, escolher a empresa e o ano-base, e conhecer o painel.
 
@@ -32,7 +32,7 @@ Logo abaixo, as pendências mostram o que falta: comprovantes não anexados e pr
 
 ## As abas
 
-As abas levam às outras funções: projetos, dispêndios, evidências, busca, propostas e exportação. As principais têm o seu tutorial nesta série.
+As abas levam às outras funções: projetos, dispêndios, o FORMP&D do ano e o seu relatório de preenchimento, evidências, busca, propostas e exportação. As principais têm o seu tutorial nesta série.
 
 ## Quem vê o quê
 

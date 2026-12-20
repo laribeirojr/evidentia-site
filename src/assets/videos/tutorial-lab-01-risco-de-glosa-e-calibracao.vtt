@@ -1,0 +1,192 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.251
+Neste tutorial, você vai ler o risco de
+glosa de cada projeto e calibrar o modelo
+
+2
+00:00:05.251 --> 00:00:06.882
+com uma base de casos.
+
+3
+00:00:07.683 --> 00:00:12.145
+A aba Lab: Risco lista os projetos do
+ano-base, com o risco de glosa, o nível, o
+
+4
+00:00:12.145 --> 00:00:14.286
+valor elegível e o valor em jogo.
+
+5
+00:00:14.436 --> 00:00:20.715
+O risco é uma estimativa. Abaixo de 25 %,
+o nível é baixo. Abaixo de 50 %, é médio.
+
+6
+00:00:20.715 --> 00:00:22.150
+O resto é alto.
+
+7
+00:00:22.300 --> 00:00:25.549
+Os números desta tela são do exemplo
+ilustrativo.
+
+8
+00:00:26.550 --> 00:00:30.506
+O aviso no alto lembra: é uma estimativa
+para apoiar a equipe.
+
+9
+00:00:30.656 --> 00:00:34.151
+Não é parecer do MCTI e não prevê a
+decisão dele.
+
+10
+00:00:35.183 --> 00:00:38.067
+Abra um projeto para ver o que pesa no
+risco.
+
+11
+00:00:38.217 --> 00:00:42.726
+São dez fatores explicáveis, cada um de
+zero a um: textos curtos, critérios de
+
+12
+00:00:42.726 --> 00:00:47.593
+Frascati pouco demonstrados, falta de
+evidência e de comprovante, entre outros.
+
+13
+00:00:47.743 --> 00:00:50.923
+O gráfico mostra a contribuição de cada
+fator.
+
+14
+00:00:51.073 --> 00:00:55.387
+E a tabela traz o valor, o peso e a
+contribuição, com uma lista do que fazer
+
+15
+00:00:55.387 --> 00:00:56.822
+para baixar o risco.
+
+16
+00:00:57.850 --> 00:01:02.076
+Mais abaixo, a lista de dispêndios que um
+avaliador costuma questionar.
+
+17
+00:01:02.226 --> 00:01:07.296
+Cada um traz os motivos, como falta de
+comprovante ligado, falta de número de
+
+18
+00:01:07.296 --> 00:01:10.229
+documento fiscal ou fornecedor sem CNPJ.
+
+19
+00:01:11.250 --> 00:01:15.508
+Os pesos iniciais são juízo de
+especialista, e não foram ajustados a
+
+20
+00:01:15.508 --> 00:01:16.184
+dados.
+
+21
+00:01:16.334 --> 00:01:21.301
+A calibração ajusta os pesos à experiência
+da própria empresa. Só a consultoria, o
+
+22
+00:01:21.301 --> 00:01:24.024
+especialista e o administrador calibram.
+
+23
+00:01:24.174 --> 00:01:29.246
+Envie uma base de casos em CSV: uma coluna
+por fator, de zero a um, e a coluna glosa,
+
+24
+00:01:29.246 --> 00:01:30.441
+com zero ou um.
+
+25
+00:01:30.591 --> 00:01:33.549
+Aqui, uma base inventada, de quarenta
+casos.
+
+26
+00:01:33.699 --> 00:01:36.039
+Depois, clique em Calibrar o modelo.
+
+27
+00:01:36.189 --> 00:01:40.770
+A calibração roda em segundo plano, com
+limite de tempo e de processamento, e uma
+
+28
+00:01:40.770 --> 00:01:41.749
+por empresa.
+
+29
+00:01:42.550 --> 00:01:47.166
+Concluída. O painel mostra os pesos em
+uso, a acurácia na amostra e os casos na
+
+30
+00:01:47.166 --> 00:01:51.782
+calibração: quarenta da base enviada, mais
+dois projetos de anos com parecer da
+
+31
+00:01:51.782 --> 00:01:53.017
+própria empresa.
+
+32
+00:01:53.167 --> 00:01:57.611
+Atenção: essa acurácia é a da própria
+amostra de calibração, sem validação
+
+33
+00:01:57.611 --> 00:01:58.391
+cruzada.
+
+34
+00:01:58.541 --> 00:02:02.289
+Com uma base inventada, como esta, ela não
+significa nada.
+
+35
+00:02:02.439 --> 00:02:06.440
+Ao reabrir a aba, o risco de cada projeto
+usa os pesos novos.
+
+36
+00:02:07.450 --> 00:02:08.919
+Recapitulando:
+
+37
+00:02:09.069 --> 00:02:12.589
+o risco é uma estimativa, e não um parecer
+do MCTI,
+
+38
+00:02:12.739 --> 00:02:15.008
+vem de dez fatores explicáveis,
+
+39
+00:02:15.158 --> 00:02:18.908
+e pode ser calibrado com uma base de casos
+em CSV.
+
+40
+00:02:19.058 --> 00:02:22.417
+Lembre que a acurácia mostrada é a da
+própria amostra.
+
+41
+00:02:22.567 --> 00:02:25.807
+No próximo tutorial: os cenários de Monte
+Carlo.

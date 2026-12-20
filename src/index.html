@@ -29,7 +29,16 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "url": "{{SITE_URL}}pro/",
-            "description": "O Evidentia Plus com um copiloto de IA restrito aos dados de cada empresa."
+            "description": "O Evidentia Plus com um copiloto de IA restrito aos dados de cada empresa, feito para rodar com modelo no próprio servidor; o aceite informa para onde os dados vão."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}lab/#app",
+            "name": "Evidentia Lab",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "{{SITE_URL}}lab/",
+            "description": "O Evidentia Pro com sete abas de estimativa para a Lei do Bem. Em testes, sem data de lançamento."
           },
           {
             "@type": "FAQPage",
@@ -38,7 +47,9 @@
               {"@type": "Question", "name": "Preciso instalar alguma coisa?",
                "acceptedAnswer": {"@type": "Answer", "text": "Não. O Evidentia Plus e o Evidentia Pro funcionam no navegador. A empresa e a consultoria entram com o próprio login."}},
               {"@type": "Question", "name": "Qual é a diferença entre o Plus e o Pro?",
-               "acceptedAnswer": {"@type": "Answer", "text": "O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA. O servidor confere o plano da empresa a cada pedido ao copiloto."}},
+               "acceptedAnswer": {"@type": "Answer", "text": "O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O servidor confere o plano da empresa a cada pedido ao copiloto."}},
+              {"@type": "Question", "name": "O que é o Evidentia Lab?",
+               "acceptedAnswer": {"@type": "Answer", "text": "O Lab é o Pro com sete abas de estimativa para a equipe (o que cada uma faz está na página do Lab). Está em testes, sem data de lançamento, e as estimativas apoiam a equipe: não são parecer do MCTI."}},
               {"@type": "Question", "name": "O Evidentia substitui o especialista em Lei do Bem?",
                "acceptedAnswer": {"@type": "Answer", "text": "Não. A análise preliminar de um projeto e os rascunhos do copiloto chegam como propostas. Um especialista (ou o administrador) aceita ou recusa, e a decisão fica na trilha de auditoria."}}
             ]
@@ -161,7 +172,7 @@
           <div class="section-head">
             <p class="tag">Versões</p>
             <h2 id="versoes-title">Três versões, <span class="accent">um mesmo núcleo.</span></h2>
-            <p>O Plus e o Pro compartilham a coleta, as evidências, a auditoria e a exportação. O Pro acrescenta o copiloto de IA. O Lab guarda a camada científica para a próxima fase.</p>
+            <p>O Plus e o Pro compartilham a coleta, as evidências, a auditoria e a exportação. O Pro acrescenta o copiloto de IA. O Lab acrescenta sete abas de estimativa e está em testes.</p>
           </div>
           <div class="plans">
             <article class="card plan">
@@ -194,15 +205,10 @@
               <div class="plan-head">
                 <div class="plan-icon">{{ICON_CHAT}}</div>
                 <h3>Evidentia Pro</h3>
-                <p>Tudo do Plus, com um copiloto de IA que responde sobre o ano-base e rascunha os textos do FORMP&amp;D.</p>
+                <p>Tudo do Plus, com um copiloto de IA que responde sobre o ano-base e rascunha os textos do FORMP&amp;D. O modelo fica instalado no servidor da instalação.</p>
                 <p class="plan-kind">Gestão + IA</p>
                 <p class="plan-sub">O Plus com copiloto de IA</p>
               </div>
-              <a class="shot plan-shot" href="{{AROOT}}assets/telas/copiloto.webp" data-full="{{AROOT}}assets/telas/copiloto.webp"
-                 data-caption="O copiloto do Evidentia Pro, com uma resposta de exemplo (empresa ILUSTRATIVA)." data-gallery="inicio">
-                <img src="{{AROOT}}assets/telas/copiloto.webp" width="{{IW_COPILOTO}}" height="{{IH_COPILOTO}}" loading="lazy"
-                     decoding="async" alt="Página do copiloto do Evidentia Pro com uma pergunta e uma resposta ILUSTRATIVAS." />
-              </a>
               <ul class="checks">
                 <li>{{ICON_CHECK}}Tudo do Plus</li>
                 <li>{{ICON_CHECK}}Copiloto restrito aos dados da empresa</li>
@@ -215,13 +221,13 @@
             </article>
           </div>
 
-          <!-- a caixa "caminho recomendado" do modelo: aqui, o Lab (em breve) e os três passos do trabalho -->
+          <!-- a caixa "caminho recomendado" do modelo: aqui, o Lab (em testes) e os três passos do trabalho -->
           <div id="lab" class="lab-strip">
             <div class="plan-icon">{{ICON_FLASK}}</div>
             <div>
-              <p class="tag tag-soft">Evidentia Lab · em breve</p>
-              <h3>A camada científica fica para a próxima fase.</h3>
-              <p>Os modelos de pesquisa das versões anteriores do Evidentia saíram do Plus e do Pro e estão preservados para o Lab. A data e a lista de recursos ainda não foram definidas.</p>
+              <p class="tag tag-soft">Evidentia Lab · em testes</p>
+              <h3>O Lab é o Pro com sete abas de estimativa.</h3>
+              <p>Os modelos de pesquisa das versões anteriores do Evidentia saíram do Plus e do Pro e estão no Lab, em testes e sem data de lançamento. <a href="{{ROOT}}lab/">Ver o que o Lab faz</a>.</p>
             </div>
           </div>
 
@@ -314,7 +320,7 @@
                 </thead>
                 <tbody>
                   <tr><th scope="row">Cadastro de projetos e de dispêndios por formulário (pessoas e alocações, por CSV)</th><td>{{YES}}</td><td>{{YES}}</td>
-                    <td rowspan="11" class="lab-cell">Em breve. A camada científica do Evidentia, com recursos a anunciar.</td></tr>
+                    <td rowspan="11" class="lab-cell">Em testes, sem data de lançamento: o Pro com sete abas de estimativa. <a href="{{ROOT}}lab/">Saiba mais</a>.</td></tr>
                   <tr><th scope="row">Importação de planilhas CSV e de NF-e (XML)</th><td>{{YES}}</td><td>{{YES}}</td></tr>
                   <tr><th scope="row">Evidências com versões, conferidas pelo SHA-256 no download</th><td>{{YES}}</td><td>{{YES}}</td></tr>
                   <tr><th scope="row">Trilha de auditoria: quem inseriu, alterou ou exportou, e quando</th><td>{{YES}}</td><td>{{YES}}</td></tr>
@@ -324,7 +330,7 @@
                   <tr><th scope="row">Slides de reunião com os indicadores escolhidos</th><td>{{YES}}</td><td>{{YES}}</td></tr>
                   <tr><th scope="row">Copiloto de IA sobre o ano-base da empresa</th><td>{{NO}}</td><td>{{YES}}</td></tr>
                   <tr><th scope="row">Rascunho dos textos do FORMP&amp;D como proposta ao especialista</th><td>{{NO}}</td><td>{{YES}}</td></tr>
-                  <tr><th scope="row">Aceite da empresa (ou do administrador da plataforma) antes do envio ao fornecedor de IA, e cota mensal de uso</th><td>{{NO}}</td><td>{{YES}}</td></tr>
+                  <tr><th scope="row">Aceite da empresa (ou do administrador da plataforma) antes do primeiro uso do copiloto, e cota mensal de uso</th><td>{{NO}}</td><td>{{YES}}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -346,7 +352,11 @@
             </details>
             <details>
               <summary>Qual é a diferença entre o Plus e o Pro?</summary>
-              <p>O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA. O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+              <p>O Pro tem tudo o que o Plus tem e acrescenta o copiloto de IA, feito para rodar com modelo no próprio servidor; o aceite da empresa informa para onde os dados vão. O servidor confere o plano da empresa a cada pedido ao copiloto.</p>
+            </details>
+            <details>
+              <summary>O que é o Evidentia Lab?</summary>
+              <p>O Lab é o Pro com sete abas de estimativa para a equipe (o que cada uma faz está na página do Lab). Está em testes, sem data de lançamento, e as estimativas apoiam a equipe: não são parecer do MCTI. <a href="{{ROOT}}lab/">Ver o que o Lab faz</a>.</p>
             </details>
             <details>
               <summary>O Evidentia substitui o especialista em Lei do Bem?</summary>
@@ -357,8 +367,8 @@
               <p>O banco de dados aplica o isolamento por empresa em cada consulta (segurança por linha do PostgreSQL). A consultoria vê as empresas que atende; a empresa vê só a própria.</p>
             </details>
             <details>
-              <summary>O que o copiloto do Pro envia ao fornecedor de IA?</summary>
-              <p>Em cada pergunta da conversa, o nome e o setor da empresa, o ano-base, os dispêndios por categoria, o benefício estimado, as pendências e os projetos do ano (código, título e decisão), mais a pergunta e as mensagens anteriores da conversa (no máximo as 10 últimas). Quando o pedido é rascunhar o FORMP&amp;D de um projeto, vão também o registro desse projeto e os títulos das suas evidências, não os arquivos. O Evidentia não envia nome, CPF nem salário por pessoa, e remove do texto qualquer número no formato de CPF antes do envio. O que estiver escrito nos textos dos projetos ou na conversa, como um nome, vai junto. Nada é enviado antes do aceite da empresa (ou do administrador da plataforma).</p>
+              <summary>O que o copiloto do Pro recebe, e para onde isso vai?</summary>
+              <p>Em cada pergunta da conversa, o modelo recebe o nome e o setor da empresa, o ano-base, os dispêndios por categoria, o benefício estimado, as pendências e os projetos do ano (código, título e decisão), mais a pergunta e as mensagens anteriores da conversa (no máximo as 10 últimas). Quando o pedido é rascunhar o FORMP&amp;D de um projeto, vão também o registro desse projeto e os títulos das suas evidências, não os arquivos. O Evidentia não envia nome, CPF nem salário por pessoa, e remove do texto qualquer número no formato de CPF. O que estiver escrito nos textos dos projetos ou na conversa, como um nome, vai junto. Com o modelo instalado no servidor da instalação, cujo endereço só pode ser o da própria máquina, esse texto não sai do servidor. Se quem administra configurar um fornecedor externo de IA, o aviso de consentimento diz isso e a empresa aceita de novo. Nada é enviado antes do aceite da empresa (ou do administrador da plataforma).</p>
             </details>
             <details>
               <summary>Posso importar os dados que já tenho?</summary>
@@ -366,7 +376,7 @@
             </details>
             <details>
               <summary>Existe um guia de uso?</summary>
-              <p>Sim. O guia do usuário do Evidentia Plus (PDF) e tutoriais em vídeo, com legendas e transcrição, estão em <a href="{{ROOT}}guias/">Guias e vídeos</a>. O guia do Pro está em preparação e será publicado quando o copiloto estiver configurado e revisado.</p>
+              <p>Sim. O guia do usuário do Evidentia Plus (PDF) e tutoriais em vídeo, com legendas e transcrição, estão em <a href="{{ROOT}}guias/">Guias e vídeos</a>. Há também {{N_VIDEOS_PRO}} vídeos do Pro e {{N_VIDEOS_LAB}} do Lab, e os guias do Pro e do Lab em PDF, que são versões de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas.</p>
             </details>
           </div>
         </div>
@@ -381,7 +391,7 @@
             <ul class="dots dots-lg">
               <li>Evidentia Plus: gestão dos dados da Lei do Bem</li>
               <li>Evidentia Pro: o Plus com copiloto de IA</li>
-              <li>Evidentia Lab: em breve</li>
+              <li>Evidentia Lab: em testes</li>
             </ul>
             <ul class="facts">
               <li>{{ICON_GLOBE}}Funciona no navegador, sem instalação.</li>

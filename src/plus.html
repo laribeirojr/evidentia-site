@@ -12,7 +12,8 @@
         "operatingSystem": "Web",
         "url": "{{SITE_URL}}plus/",
         "inLanguage": "pt-BR",
-        "description": "Coleta, evidências, trilha de auditoria e exportação dos dados da Lei do Bem, na web."
+        "description": "Coleta, evidências, trilha de auditoria e exportação dos dados da Lei do Bem, na web.",
+        "softwareHelp": {"@type": "CreativeWork", "name": "Guia e vídeos do Evidentia Plus", "url": "{{SITE_URL}}guias/plus/"}
       }
     </script>
   </head>
@@ -26,7 +27,7 @@
         <div class="container hero-inner">
           <p class="pill">{{ICON_LAYERS}}<span>Evidentia Plus · gestão dos dados da Lei do Bem</span></p>
           <h1 id="hero-title">O ano-base inteiro, <span class="accent">organizado.</span></h1>
-          <p class="hero-lead">Projetos, dispêndios, pessoas e evidências de PD&amp;I num só lugar, com a trilha de auditoria de cada mudança e a exportação em seis formatos. Para a empresa que usa a Lei do Bem e para a consultoria que a acompanha.</p>
+          <p class="hero-lead">Projetos, dispêndios, pessoas e evidências de PD&amp;I num só lugar, com os campos do FORMP&amp;D, a trilha de auditoria de cada mudança e a exportação em seis formatos. Para a empresa que usa a Lei do Bem e para a consultoria que a acompanha.</p>
           <div class="actions actions-center">
             <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
             <a class="btn btn-outline" href="{{ROOT}}pro/">{{ICON_CHAT}}Conhecer o Pro</a>
@@ -75,7 +76,33 @@
         </div>
       </section>
 
-      <section id="evidencias" class="section" aria-labelledby="evidencias-title">
+      <section id="formpd" class="section" aria-labelledby="formpd-title">
+        <div class="container split split-reverse">
+          <div class="split-copy">
+            <p class="tag">FORMP&amp;D</p>
+            <h2 id="formpd-title">Os campos do formulário, <span class="accent">com limites e contadores.</span></h2>
+            <ul class="dots dots-lg feature-list">
+              <li><strong>Campos do projeto e textos de cada ano</strong> com os limites de caracteres do formulário e um contador em cada campo, mais TRL, palavras-chave e ODS.</li>
+              <li><strong>Subseções do projeto</strong> (cooperação, universidade e instituição de pesquisa, inventor, micro e pequena empresa, serviços e material), cada uma com o seu PDF. O valor fica ligado ao dispêndio já lançado, para não contar duas vezes.</li>
+              <li><strong>Planilha CSV das subseções</strong> no modelo do Evidentia, a conferir com o modelo do MCTI, que só existe dentro do sistema do FORMP&amp;D. O arquivo entra inteiro ou não entra.</li>
+              <li><strong>Relatório de Preenchimento</strong> com o que falta e o que impede de finalizar. Os totais dos incentivos são calculados pelo FORMP&amp;D; o Evidentia mostra só referências. O envio é feito no sistema do MCTI.</li>
+            </ul>
+          </div>
+          <figure class="card shot-card">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <a class="shot" href="{{AROOT}}assets/telas/formpd-relatorio.webp" data-full="{{AROOT}}assets/telas/formpd-relatorio.webp"
+                 data-caption="O Relatório de Preenchimento do FORMP&amp;D (empresa ILUSTRATIVA)." data-gallery="plus">
+                <img src="{{AROOT}}assets/telas/formpd-relatorio.webp" width="{{IW_FORMPD_RELATORIO}}" height="{{IH_FORMPD_RELATORIO}}" loading="lazy"
+                     decoding="async" alt="Relatório de Preenchimento do FORMP&amp;D com a situação de cada seção e os avisos de uma empresa ILUSTRATIVA." />
+              </a>
+            </div>
+            <figcaption>O Relatório de Preenchimento: situação de cada seção do FORMP&amp;D e a lista de avisos.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="evidencias" class="section section-alt" aria-labelledby="evidencias-title">
         <div class="container split split-reverse">
           <div class="split-copy">
             <p class="tag">Evidências e auditoria</p>
@@ -101,7 +128,7 @@
         </div>
       </section>
 
-      <section id="exportacao" class="section section-alt" aria-labelledby="exportacao-title">
+      <section id="exportacao" class="section" aria-labelledby="exportacao-title">
         <div class="container split">
           <div class="split-copy">
             <p class="tag">Exportação</p>
@@ -127,15 +154,34 @@
         </div>
       </section>
 
+      <section id="guia-e-videos" class="section" aria-labelledby="guia-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Guia e vídeos</p>
+            <h2 id="guia-title">Aprenda <span class="accent">vendo o uso.</span></h2>
+            <p>O guia do usuário do Evidentia Plus ({{GUIDE_META}}) e {{N_VIDEOS_PLUS}} vídeos curtos, com legendas em português e transcrição, do primeiro acesso à exportação.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+              <a class="btn btn-outline" href="{{ROOT}}guias/plus/#videos">Assistir aos vídeos</a>
+            </div>
+          </div>
+          <div class="card feature-card">
+            <h3>Vídeos do Plus</h3>
+{{VIDEO_LIST_PLUS}}
+          </div>
+        </div>
+      </section>
+
+{{> versoes}}
+
       <section class="section final" aria-labelledby="final-title">
         <div class="container">
           <div class="path-box cta-box">
             <h2 id="final-title">Precisa de ajuda <span class="accent">para escrever?</span></h2>
-            <p>O Evidentia Pro traz tudo do Plus e um copiloto de IA que rascunha os textos do FORMP&amp;D como propostas.</p>
+            <p>O Evidentia Pro traz tudo do Plus e um copiloto de IA, com o modelo instalado no servidor da instalação, que rascunha os textos do FORMP&amp;D como propostas.</p>
             <div class="actions actions-center">
               <a class="btn btn-primary btn-arrow" href="{{ROOT}}pro/">Conhecer o Pro</a>
               <a class="btn btn-outline" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
-              <a class="btn btn-outline" href="{{ROOT}}guias/">Ver o guia e os vídeos</a>
             </div>
           </div>
         </div>

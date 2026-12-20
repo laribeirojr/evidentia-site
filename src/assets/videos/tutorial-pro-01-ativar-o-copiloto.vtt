@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.762
+Neste tutorial, você vai ver como a
+empresa ativa o copiloto, e onde ficam a
+
+2
+00:00:04.762 --> 00:00:06.224
+cota do mês e o uso.
+
+3
+00:00:07.050 --> 00:00:10.272
+A aba Copiloto aparece nas empresas do
+plano Pro.
+
+4
+00:00:10.422 --> 00:00:14.595
+No alto, a linha Uso do mês mostra os
+tokens usados e a cota mensal.
+
+5
+00:00:14.745 --> 00:00:18.012
+Tokens são as unidades em que o modelo
+conta o texto.
+
+6
+00:00:18.162 --> 00:00:22.657
+Neste exemplo, a cota é de dois milhões de
+tokens, e nada foi usado ainda.
+
+7
+00:00:22.807 --> 00:00:27.811
+A cota é definida por quem administra a
+instalação. Quando ela acaba, o copiloto
+
+8
+00:00:27.811 --> 00:00:29.425
+recusa novos pedidos.
+
+9
+00:00:30.450 --> 00:00:34.043
+Antes de qualquer pergunta, a empresa
+precisa consentir.
+
+10
+00:00:34.193 --> 00:00:38.967
+O aviso explica que o modelo de IA roda no
+servidor desta instalação, e que nenhum
+
+11
+00:00:38.967 --> 00:00:40.838
+dado é enviado a terceiros.
+
+12
+00:00:40.988 --> 00:00:44.192
+Por isso, não há transferência
+internacional de dados.
+
+13
+00:00:44.342 --> 00:00:49.088
+Diz também que o Evidentia não inclui
+nomes de pessoas nem salários, e remove
+
+14
+00:00:49.088 --> 00:00:50.991
+números no formato de CPF.
+
+15
+00:00:51.141 --> 00:00:55.989
+Mas o que estiver escrito nos textos dos
+projetos e na conversa é tratado junto.
+
+16
+00:00:56.139 --> 00:01:00.558
+O aviso traz a versão dos termos, e o
+consentimento vale para essa versão.
+
+17
+00:01:01.583 --> 00:01:04.814
+Só a empresa, ou um administrador, pode
+consentir.
+
+18
+00:01:04.964 --> 00:01:09.501
+Os outros perfis veem a mensagem:
+aguardando o consentimento da empresa.
+
+19
+00:01:09.651 --> 00:01:12.807
+Para consentir, clique em Consentir em
+nome da empresa.
+
+20
+00:01:13.817 --> 00:01:16.412
+O servidor grava quem aceitou e quando.
+
+21
+00:01:16.562 --> 00:01:21.311
+A aba passa a mostrar essa linha: quem
+consentiu, a data, o fornecedor e a versão
+
+22
+00:01:21.311 --> 00:01:22.256
+dos termos.
+
+23
+00:01:22.406 --> 00:01:27.228
+Se o modelo ou os termos mudarem, o aviso
+volta, e a empresa precisa consentir de
+
+24
+00:01:27.228 --> 00:01:27.826
+novo.
+
+25
+00:01:27.976 --> 00:01:31.919
+Para retirar o consentimento, a empresa
+clica no botão e confirma.
+
+26
+00:01:32.069 --> 00:01:36.601
+A partir daí, o copiloto para de
+responder, até a empresa consentir outra
+
+27
+00:01:36.601 --> 00:01:37.150
+vez.
+
+28
+00:01:37.950 --> 00:01:42.829
+Depois do consentimento, a aba passa a
+mostrar o campo Pergunta e o botão Enviar.
+
+29
+00:01:42.979 --> 00:01:47.674
+O copiloto responde com o modelo instalado
+no servidor desta instalação.
+
+30
+00:01:47.824 --> 00:01:52.248
+Ele organiza as informações do ano-base e
+redige rascunhos de texto.
+
+31
+00:01:52.398 --> 00:01:57.095
+Neste vídeo, nenhuma pergunta é enviada,
+porque esta demonstração não tem o modelo
+
+32
+00:01:57.095 --> 00:01:57.968
+instalado.
+
+33
+00:01:58.118 --> 00:02:02.448
+Cada texto que ele redige entra como
+proposta pendente, e quem decide é o
+
+34
+00:02:02.448 --> 00:02:03.519
+especialista.
+
+35
+00:02:04.550 --> 00:02:06.019
+Recapitulando:
+
+36
+00:02:06.169 --> 00:02:08.281
+leia o aviso de consentimento,
+
+37
+00:02:08.431 --> 00:02:10.197
+a empresa consente,
+
+38
+00:02:10.347 --> 00:02:12.540
+confira a cota e o uso do mês,
+
+39
+00:02:12.690 --> 00:02:15.821
+e deixe o especialista decidir as
+propostas.
+
+40
+00:02:15.971 --> 00:02:18.528
+No próximo tutorial: as propostas.

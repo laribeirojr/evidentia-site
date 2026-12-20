@@ -1,0 +1,159 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.033
+Neste tutorial, você vai pedir o parecer
+simulado de um projeto, no modo local.
+
+2
+00:00:05.850 --> 00:00:09.575
+A aba Lab: Revisor lê um projeto como um
+avaliador cético.
+
+3
+00:00:09.725 --> 00:00:14.217
+Ela lista fragilidades, perguntas, que são
+as diligências, e os dispêndios que
+
+4
+00:00:14.217 --> 00:00:16.475
+provavelmente seriam questionados.
+
+5
+00:00:16.625 --> 00:00:21.348
+É um relatório para a equipe: não escreve
+nada no projeto nem no FORMP&D.
+
+6
+00:00:21.498 --> 00:00:23.994
+E não prevê o parecer do MCTI.
+
+7
+00:00:25.017 --> 00:00:26.397
+Há dois modos.
+
+8
+00:00:26.547 --> 00:00:31.884
+O modo local usa regras determinísticas.
+Nada sai do servidor, e não gasta cota.
+
+9
+00:00:32.034 --> 00:00:36.908
+O modo com modelo precisa de um modelo de
+linguagem instalado e do consentimento da
+
+10
+00:00:36.908 --> 00:00:37.677
+empresa.
+
+11
+00:00:37.827 --> 00:00:42.486
+Esta demonstração não tem modelo, e por
+isso essa opção aparece desligada.
+
+12
+00:00:42.636 --> 00:00:45.027
+Este vídeo mostra só o modo local.
+
+13
+00:00:46.050 --> 00:00:47.606
+Escolha o projeto.
+
+14
+00:00:47.756 --> 00:00:51.701
+Deixe o modo local marcado e clique em
+Gerar parecer simulado.
+
+15
+00:00:52.517 --> 00:00:58.279
+O resultado provável vem do risco de glosa
+estimado: abaixo de 25 %, recomendado,
+
+16
+00:00:58.279 --> 00:01:03.487
+abaixo de 50 %, recomendado em parte, e
+acima disso, não recomendado.
+
+17
+00:01:03.637 --> 00:01:08.481
+A síntese cita as principais fragilidades,
+e a linha seguinte traz o risco, o valor
+
+18
+00:01:08.481 --> 00:01:10.357
+elegível e o valor em jogo.
+
+19
+00:01:10.507 --> 00:01:12.960
+Os números são do exemplo ilustrativo.
+
+20
+00:01:13.983 --> 00:01:18.632
+Em Pontos fracos e diligências prováveis,
+cada campo com texto curto demais, ou
+
+21
+00:01:18.632 --> 00:01:21.757
+critério pouco demonstrado, vira um ponto
+fraco.
+
+22
+00:01:21.907 --> 00:01:26.002
+E vem acompanhado da pergunta que o
+avaliador provavelmente faria.
+
+23
+00:01:26.152 --> 00:01:30.067
+Os pontos fortes são os critérios com
+indícios claros no texto.
+
+24
+00:01:31.083 --> 00:01:35.627
+A tabela seguinte lista os dispêndios que
+o avaliador provavelmente questionaria,
+
+25
+00:01:35.627 --> 00:01:36.768
+com os motivos.
+
+26
+00:01:36.918 --> 00:01:40.444
+E a lista O que fazer antes do envio
+resume as correções.
+
+27
+00:01:40.594 --> 00:01:44.835
+Use o parecer simulado como uma lista de
+tarefas para a equipe, e não como
+
+28
+00:01:44.835 --> 00:01:45.650
+previsão.
+
+29
+00:01:46.683 --> 00:01:48.152
+Recapitulando:
+
+30
+00:01:48.302 --> 00:01:51.872
+no modo local, são regras fixas, e nada
+sai do servidor,
+
+31
+00:01:52.022 --> 00:01:55.607
+o parecer lista fragilidades e perguntas
+prováveis,
+
+32
+00:01:55.757 --> 00:01:58.366
+e os dispêndios que seriam questionados.
+
+33
+00:01:58.516 --> 00:02:02.687
+É uma lista de tarefas para a equipe, e
+não uma previsão do MCTI.
+
+34
+00:02:02.837 --> 00:02:06.147
+Com isso, você conhece as abas do
+Evidentia Lab.

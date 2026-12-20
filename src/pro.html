@@ -12,7 +12,8 @@
         "operatingSystem": "Web",
         "url": "{{SITE_URL}}pro/",
         "inLanguage": "pt-BR",
-        "description": "O Evidentia Plus com um copiloto de IA restrito aos dados de cada empresa."
+        "description": "O Evidentia Plus com um copiloto de IA restrito aos dados de cada empresa, feito para rodar com modelo no próprio servidor; o aceite informa para onde os dados vão.",
+        "softwareHelp": {"@type": "CreativeWork", "name": "Vídeos do Evidentia Pro", "url": "{{SITE_URL}}guias/pro/"}
       }
     </script>
   </head>
@@ -26,27 +27,16 @@
         <div class="container hero-inner">
           <p class="pill">{{ICON_CHAT}}<span>Evidentia Pro · o Plus com copiloto de IA</span></p>
           <h1 id="hero-title">Pergunte ao <span class="accent">seu ano-base.</span></h1>
-          <p class="hero-lead">O Evidentia Pro tem tudo do <a href="{{ROOT}}plus/">Evidentia Plus</a> e um copiloto de IA que conhece os dados de uma empresa por vez. Ele responde sobre o ano-base, e as respostas aparecem só na conversa. Os rascunhos dos textos do FORMP&amp;D chegam como proposta, e um especialista decide.</p>
+          <p class="hero-lead">O Evidentia Pro tem tudo do <a href="{{ROOT}}plus/">Evidentia Plus</a> e um copiloto de IA que conhece os dados de uma empresa por vez. Com o modelo instalado no servidor da instalação, o texto do ano-base não sai desse servidor. O copiloto responde sobre o ano-base, e as respostas aparecem só na conversa. Os rascunhos dos textos do FORMP&amp;D chegam como proposta, e um especialista decide.</p>
           <div class="actions actions-center">
             <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
             <a class="btn btn-outline" href="{{ROOT}}plus/">{{ICON_LAYERS}}Conhecer o Plus</a>
           </div>
           <ul class="hero-stats">
-            <li><p class="stat">{{ICON_LOCK}}<strong>Aceite</strong></p><p>da empresa (ou do administrador da plataforma) antes do envio ao fornecedor de IA</p></li>
+            <li><p class="stat">{{ICON_LOCK}}<strong>Aceite</strong></p><p>da empresa (ou do administrador) antes do primeiro uso do modelo de IA</p></li>
             <li><p class="stat">{{ICON_GAUGE}}<strong>Cota</strong></p><p>limite mensal de uso de IA por empresa</p></li>
             <li><p class="stat">{{ICON_CLIPBOARD}}<strong>Propostas</strong></p><p>rascunhos chegam como proposta</p></li>
           </ul>
-          <div class="hero-visual">
-            <div class="window">
-              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Copiloto do Evidentia Pro</span></div>
-              <a class="shot hero-shot" href="{{AROOT}}assets/telas/copiloto.webp" data-full="{{AROOT}}assets/telas/copiloto.webp"
-                 data-caption="O copiloto do Evidentia Pro, com uma resposta de exemplo (empresa ILUSTRATIVA)." data-gallery="pro">
-                <img src="{{AROOT}}assets/telas/copiloto.webp" width="{{IW_COPILOTO}}" height="{{IH_COPILOTO}}" fetchpriority="high"
-                     decoding="async" alt="Página do copiloto do Evidentia Pro com uma pergunta e uma resposta ILUSTRATIVAS." />
-              </a>
-            </div>
-            <p class="zoom-hint">Clique na imagem para ampliar (dados ILUSTRATIVOS).</p>
-          </div>
         </div>
       </section>
 
@@ -58,7 +48,7 @@
             <ul class="dots dots-lg feature-list">
               <li><strong>Perguntas sobre o ano-base:</strong> dispêndios por categoria, benefício estimado, pendências e projetos da empresa.</li>
               <li><strong>Rascunho por projeto</strong> dos textos do FORMP&amp;D. O copiloto é instruído a marcar o que falta completar.</li>
-              <li><strong>Propostas, nunca alterações:</strong> o rascunho do FORMP&amp;D entra na fila de propostas, e só um especialista (ou o administrador) o aceita. As respostas às perguntas ficam só na conversa.</li>
+              <li><strong>Rascunhos viram propostas:</strong> o rascunho do FORMP&amp;D entra na fila de propostas, e só um especialista (ou o administrador) o aceita. As respostas às perguntas ficam só na conversa.</li>
             </ul>
           </div>
           <figure class="card shot-card">
@@ -75,7 +65,35 @@
         </div>
       </section>
 
-      <section id="controle" class="section section-alt" aria-labelledby="controle-title">
+      <section id="modelo" class="section section-alt" aria-labelledby="modelo-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Modelo</p>
+            <h2 id="modelo-title">O modelo roda <span class="accent">no servidor da instalação.</span></h2>
+            <p>O copiloto foi feito para um modelo de IA instalado no próprio servidor da instalação.</p>
+          </div>
+          <div class="grid-3 benefits">
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_SERVER}}</div>
+              <h3>Endereço da própria máquina</h3>
+              <p>O endereço do modelo só pode ser o do próprio servidor. O Evidentia recusa qualquer outro, a menos que quem administra o libere de propósito. Quem garante que o modelo está de fato ali é quem administra o servidor.</p>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_LOCK}}</div>
+              <h3>Consentimento que diz onde</h3>
+              <p>O texto que a empresa lê muda conforme o caso. Com o modelo no servidor, diz que nenhum dado vai a terceiros. Com um fornecedor externo, diz que vai, e o aceite é pedido de novo.</p>
+            </div>
+            <div class="benefit">
+              <div class="icon-box icon-box-lg">{{ICON_CHECK_CIRCLE}}</div>
+              <h3>Todo rascunho é uma proposta</h3>
+              <p>O especialista lê, edita e decide. A qualidade das respostas depende do modelo instalado, e este site não a promete.</p>
+            </div>
+          </div>
+          <p class="notice videos-note">Situação: o copiloto com o modelo no servidor está implementado e coberto por testes automáticos. As capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas ao guia do Pro, que por isso é uma versão de teste.</p>
+        </div>
+      </section>
+
+      <section id="controle" class="section" aria-labelledby="controle-title">
         <div class="container">
           <div class="section-head">
             <p class="tag">Controle</p>
@@ -85,12 +103,12 @@
             <div class="benefit">
               <div class="icon-box icon-box-lg">{{ICON_LOCK}}</div>
               <h3>Aceite</h3>
-              <p>A empresa (ou o administrador da plataforma) autoriza o envio ao fornecedor de IA antes do primeiro uso, e pode revogar.</p>
+              <p>A empresa (ou o administrador) consente antes do primeiro uso, para um modelo e uma versão dos termos. Mudou o modelo ou os termos, o aceite é pedido de novo.</p>
             </div>
             <div class="benefit">
               <div class="icon-box icon-box-lg">{{ICON_SHIELD}}</div>
               <h3>Isolamento</h3>
-              <p>O contexto enviado sai só da empresa do pedido, sem CPF e sem salário por pessoa.</p>
+              <p>O resumo enviado ao modelo traz só dados da empresa do pedido, sem nomes nem salário por pessoa, e números no formato de CPF são removidos.</p>
             </div>
             <div class="benefit">
               <div class="icon-box icon-box-lg">{{ICON_GAUGE}}</div>
@@ -100,11 +118,31 @@
             <div class="benefit">
               <div class="icon-box icon-box-lg">{{ICON_SERVER}}</div>
               <h3>Plano</h3>
-              <p>O servidor confere o plano Pro a cada pedido; no Plus, o copiloto não existe.</p>
+              <p>O servidor confere o plano (Pro ou Lab) a cada pedido; no Plus, o copiloto não existe.</p>
             </div>
           </div>
         </div>
       </section>
+
+      <section id="guia-e-videos" class="section section-alt" aria-labelledby="guia-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Guia e vídeos</p>
+            <h2 id="guia-title">Guia em PDF <span class="accent">e vídeos.</span></h2>
+            <p>O guia do Pro ({{GUIDE_META_PRO}}) cobre a aba Copiloto. Versão de teste: as capturas com a resposta do modelo de IA no servidor ainda serão acrescentadas. Os {{N_VIDEOS_PRO}} vídeos do Pro mostram o consentimento, a cota e as propostas, com legendas e transcrição; nenhum deles mostra uma resposta do copiloto. O <a href="{{ROOT}}guias/plus/">guia do Plus</a> vale para o Pro em tudo o que não é o copiloto.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="{{GUIDE_HREF_PRO}}">{{ICON_DOWNLOAD}}Baixar o guia (PDF)</a>
+              <a class="btn btn-outline" href="{{ROOT}}guias/pro/#videos">Assistir aos vídeos</a>
+            </div>
+          </div>
+          <div class="card feature-card">
+            <h3>Vídeos do Pro</h3>
+{{VIDEO_LIST_PRO}}
+          </div>
+        </div>
+      </section>
+
+{{> versoes}}
 
       <section class="section final" aria-labelledby="final-title">
         <div class="container">

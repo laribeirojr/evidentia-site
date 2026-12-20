@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.160
+Neste tutorial, você vai ver a novidade de
+cada projeto frente ao estado da técnica,
+
+2
+00:00:05.160 --> 00:00:06.948
+e o grafo de conhecimento.
+
+3
+00:00:07.750 --> 00:00:12.316
+A aba Lab: Novidade compara o texto de
+cada projeto com os documentos do estado
+
+4
+00:00:12.316 --> 00:00:15.968
+da técnica importados e com os outros
+projetos da empresa.
+
+5
+00:00:16.118 --> 00:00:21.497
+O cálculo usa vetores TF-IDF e cosseno,
+feitos neste servidor. Nenhum texto sai do
+
+6
+00:00:21.497 --> 00:00:22.519
+computador.
+
+7
+00:00:22.669 --> 00:00:26.229
+A novidade é cem menos a maior
+similaridade, em pontos.
+
+8
+00:00:26.379 --> 00:00:30.674
+Setenta ou mais é alta, quarenta ou mais é
+média, e abaixo disso é baixa.
+
+9
+00:00:31.683 --> 00:00:35.567
+É um índice de similaridade de texto, e
+não capta sinônimos.
+
+10
+00:00:35.718 --> 00:00:40.387
+Não substitui a busca de anterioridade,
+nem opina sobre patenteabilidade.
+
+11
+00:00:40.538 --> 00:00:45.101
+Novidade alta pode só significar que o
+estado da técnica importado é pequeno ou
+
+12
+00:00:45.101 --> 00:00:46.383
+de outro assunto.
+
+13
+00:00:47.383 --> 00:00:51.326
+Para cada projeto, a tabela lista os
+documentos mais próximos, com a
+
+14
+00:00:51.326 --> 00:00:53.598
+similaridade e os termos em comum.
+
+15
+00:00:53.748 --> 00:00:57.519
+Os termos em comum mostram por que dois
+textos se parecem.
+
+16
+00:00:57.669 --> 00:01:02.326
+Similaridade alta com um documento não é
+veredito: é um ponto para conferir.
+
+17
+00:01:03.350 --> 00:01:08.680
+O estado da técnica entra por importação:
+arquivos CSV, RIS ou BibTeX.
+
+18
+00:01:08.830 --> 00:01:13.386
+O arquivo entra inteiro ou não entra, e há
+um limite de documentos por empresa.
+
+19
+00:01:13.536 --> 00:01:18.245
+Os nomes Lens, Espacenet e Scopus só
+indicam de onde se exportam os arquivos. O
+
+20
+00:01:18.245 --> 00:01:20.631
+Evidentia não consulta essas bases.
+
+21
+00:01:21.650 --> 00:01:23.664
+Agora, a aba Lab: Grafo.
+
+22
+00:01:23.814 --> 00:01:28.098
+Ela desenha a rede do P&D da empresa:
+projetos, pessoas, tecnologias,
+
+23
+00:01:28.098 --> 00:01:32.991
+fornecedores e documentos do estado da
+técnica parecidos com cada projeto.
+
+24
+00:01:33.141 --> 00:01:37.436
+A posição é só uma disposição por forças,
+de Fruchterman e Reingold: vale a
+
+25
+00:01:37.436 --> 00:01:39.512
+vizinhança, e não a coordenada.
+
+26
+00:01:39.662 --> 00:01:42.181
+A legenda conta os nós de cada tipo.
+
+27
+00:01:43.183 --> 00:01:47.833
+As observações apontam padrões para
+conferir, como uma tecnologia que aparece
+
+28
+00:01:47.833 --> 00:01:52.904
+em dois projetos, uma pessoa em vários
+projetos ou um fornecedor compartilhado.
+
+29
+00:01:53.054 --> 00:01:55.871
+São pontos para conferir, e não
+conclusões.
+
+30
+00:01:56.021 --> 00:02:00.723
+Marque Todos os anos para ver todos os
+anos, e Incluir o estado da técnica para
+
+31
+00:02:00.723 --> 00:02:02.214
+ligar os documentos.
+
+32
+00:02:02.364 --> 00:02:07.057
+E o botão Baixar GraphML salva o grafo
+para abrir em outros programas.
+
+33
+00:02:08.083 --> 00:02:09.552
+Recapitulando:
+
+34
+00:02:09.702 --> 00:02:12.654
+a novidade é cem menos a maior
+similaridade,
+
+35
+00:02:12.804 --> 00:02:14.785
+calculada neste servidor,
+
+36
+00:02:14.935 --> 00:02:17.755
+e não substitui a busca de anterioridade.
+
+37
+00:02:17.905 --> 00:02:20.851
+No grafo, vale a vizinhança, e não a
+posição.
+
+38
+00:02:21.001 --> 00:02:24.146
+No próximo tutorial: TRL e MRL.

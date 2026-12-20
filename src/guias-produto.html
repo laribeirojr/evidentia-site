@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+{{JSONLD}}
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <!-- Guia e vídeos de UM produto (Plus, Pro ou Lab). O modelo é o mesmo para os três: os textos, o cartão do guia e os
+         cartões dos vídeos vêm da montagem (plan_values() e media() em scripts/build_site.py). As três páginas existem
+         separadas por causa do orçamento de tamanho: os pôsteres dos 19 vídeos juntos passavam dos 450 kB. -->
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{PLANO_PILL_ICON}}<span>{{PLANO_NOME}} · guia e vídeos</span></p>
+          <h1 id="hero-title">{{PLANO_H1}}</h1>
+          <p class="hero-lead">{{PLANO_LEAD}}</p>
+          <nav class="actions actions-center" aria-label="Guias e vídeos por versão">
+{{PLANO_SWITCH}}
+          </nav>
+        </div>
+      </section>
+
+      <section id="guia" class="section section-alt" aria-labelledby="guia-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Guia</p>
+            <h2 id="guia-title">O guia do <span class="accent">{{PLANO_NOME}}.</span></h2>
+          </div>
+          <div class="guide-one">
+            {{PLANO_GUIA}}
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="section" aria-labelledby="videos-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Vídeos ({{N_VIDEOS}})</p>
+            <h2 id="videos-title">{{PLANO_VIDEOS_H2}}</h2>
+            <p>Cada vídeo tem legendas em português e a transcrição completa logo abaixo. O vídeo só começa a baixar quando você clica em reproduzir.</p>
+          </div>
+          {{VIDEO_FEATURED}}
+          <p class="tag videos-label">Tutoriais</p>
+          <div class="grid-3 videos-grid">
+          {{VIDEO_CARDS}}
+          </div>
+          {{PLANO_NOTA}}<p class="notice videos-note">A narração é uma voz sintetizada por computador (gerada localmente); as telas são de uma instalação ILUSTRATIVA do {{PLANO_NOME}}.</p>
+        </div>
+      </section>
+
+      <section class="section final" aria-labelledby="final-title">
+        <div class="container">
+          <div class="path-box cta-box">
+            <h2 id="final-title">Quer ver <span class="accent">com os seus projetos?</span></h2>
+            <p>{{CONTACT_LEAD}}</p>
+            <div class="actions actions-center">
+              <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+              <a class="btn btn-outline" href="{{PLANO_URL}}">Conhecer o {{PLANO_NOME}}</a>
+              <a class="btn btn-outline" href="{{ROOT}}guias/">Todos os guias e vídeos</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>
